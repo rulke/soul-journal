@@ -1,0 +1,84 @@
+<view class="page fade-in" style="padding-top: {{statusBarHeight + 10}}px;">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="header-title">成长历程</text>
+    <text class="header-sub">追踪您的心理健康</text>
+  </view>
+
+  <view class="content">
+    <!-- 心情波动图 -->
+    <view class="chart-card glass shadow-xl">
+      <view class="chart-header">
+        <view class="chart-info">
+          <text class="chart-title">心情波动</text>
+          <text class="chart-sub">最近7天</text>
+        </view>
+        <view class="chart-badge">
+          <text class="badge-arrow">↗</text>
+          <text class="badge-label">稳定</text>
+        </view>
+      </view>
+
+      <view class="chart-area">
+        <canvas
+          wx:if="{{hasData}}"
+          id="moodChart"
+          type="2d"
+          class="mood-canvas"
+        />
+        <view wx:else class="chart-empty">
+          <text class="chart-empty-text">暂无数据，写下第一篇日记后查看</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 统计卡片网格 -->
+    <view class="stats-grid">
+      <!-- 总日记数 -->
+      <view class="stat-card glass shadow-xl">
+        <view class="stat-top">
+          <view class="stat-icon-wrapper indigo">
+            <text class="stat-icon">📖</text>
+          </view>
+          <view class="stat-change green">
+            <text class="change-text">+5%</text>
+          </view>
+        </view>
+        <view class="stat-bottom">
+          <text class="stat-value">{{totalEntries}}</text>
+          <text class="stat-label">总计日记</text>
+        </view>
+      </view>
+
+      <!-- 连续天数 -->
+      <view class="stat-card glass shadow-xl">
+        <view class="stat-top">
+          <view class="stat-icon-wrapper orange">
+            <text class="stat-icon">🔥</text>
+          </view>
+          <view class="stat-change orange-badge">
+            <text class="change-text">活跃</text>
+          </view>
+        </view>
+        <view class="stat-bottom">
+          <text class="stat-value">{{streak}}</text>
+          <text class="stat-label">连续天数</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 常用词 -->
+    <view class="word-card glass shadow-xl">
+      <view class="word-icon-wrapper">
+        <text class="word-icon">🧠</text>
+      </view>
+      <view class="word-info">
+        <text class="word-title">最常使用的词</text>
+        <text class="word-sub">基于您最近的内容</text>
+      </view>
+      <view class="word-badge">
+        <text class="word-text">"{{mostUsedWord}}"</text>
+      </view>
+    </view>
+  </view>
+</view>

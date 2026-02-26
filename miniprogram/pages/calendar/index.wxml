@@ -1,0 +1,76 @@
+<view class="page fade-in" style="padding-top: {{statusBarHeight + 10}}px;">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="header-sub">日记</text>
+    <text class="header-title">日历</text>
+  </view>
+
+  <!-- 日历卡片 -->
+  <view class="calendar-card glass shadow-xl">
+    <!-- 月份切换 -->
+    <view class="month-nav">
+      <view class="month-arrow" bindtap="prevMonth">
+        <text class="arrow-text">‹</text>
+      </view>
+      <text class="month-title">{{monthTitle}}</text>
+      <view class="month-arrow" bindtap="nextMonth">
+        <text class="arrow-text">›</text>
+      </view>
+    </view>
+
+    <!-- 星期头 -->
+    <view class="weekday-row">
+      <text wx:for="{{weekdays}}" wx:key="*this" class="weekday-cell">{{item}}</text>
+    </view>
+
+    <!-- 日期网格 -->
+    <view class="days-grid">
+      <view
+        wx:for="{{calendarDays}}"
+        wx:key="date"
+        class="day-cell {{!item.isCurrentMonth ? 'out-month' : ''}} {{item.isSelected ? 'selected' : ''}} {{item.isToday && !item.isSelected ? 'today' : ''}}"
+        data-date="{{item.date}}"
+        data-current="{{item.isCurrentMonth}}"
+        bindtap="onSelectDate"
+      >
+        <text class="day-num">{{item.day}}</text>
+        <view wx:if="{{item.hasEntry}}" class="entry-dot {{item.isToday ? 'dot-white' : ''}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 已选日记 -->
+  <view class="selected-section">
+    <text class="section-label">已选日记</text>
+
+    <view wx:if="{{selectedEntry}}" class="entry-card shadow-xl">
+      <image
+        wx:if="{{selectedEntry.imagePath}}"
+        class="entry-bg"
+        src="{{selectedEntry.imagePath}}"
+        mode="aspectFill"
+      />
+      <image
+        wx:else
+        class="entry-bg"
+        src="https://picsum.photos/seed/journal/800/600"
+        mode="aspectFill"
+      />
+      <view class="entry-overlay"></view>
+
+      <view class="entry-date-badge glass">
+        <text class="badge-icon">📅</text>
+        <text class="badge-text">{{selectedEntry.date}}</text>
+      </view>
+
+      <view class="entry-content">
+        <text class="entry-title">{{selectedEntry.title}}</text>
+        <text class="entry-excerpt">{{selectedEntry.content}}</text>
+      </view>
+    </view>
+
+    <view wx:else class="empty-card">
+      <text class="empty-text">这一天没有记录</text>
+    </view>
+  </view>
+</view>

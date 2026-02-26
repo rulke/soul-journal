@@ -1,0 +1,259 @@
+/* ========================================
+   统计页样式
+   ======================================== */
+
+.page {
+  min-height: 100vh;
+  padding-bottom: 180rpx;
+}
+
+/* 头部 */
+.header {
+  padding: 48rpx 48rpx 24rpx;
+}
+
+.header-title {
+  display: block;
+  font-size: 64rpx;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+}
+
+.header-sub {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-top: 4rpx;
+}
+
+/* 内容区 */
+.content {
+  padding: 0 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+/* 心情波动图卡片 */
+.chart-card {
+  padding: 40rpx;
+  border-radius: 64rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 40rpx;
+}
+
+.chart-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.chart-sub {
+  font-size: 20rpx;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-top: 4rpx;
+}
+
+.chart-badge {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  background: rgba(75, 0, 130, 0.06);
+  padding: 8rpx 16rpx;
+  border-radius: 32rpx;
+}
+
+.badge-arrow {
+  font-size: 22rpx;
+  color: var(--primary);
+}
+
+.badge-label {
+  font-size: 20rpx;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* Canvas 图表 */
+.chart-area {
+  height: 300rpx;
+  width: 100%;
+}
+
+.mood-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.chart-empty {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chart-empty-text {
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+}
+
+/* 统计卡片网格 */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24rpx;
+}
+
+.stat-card {
+  padding: 36rpx;
+  border-radius: 64rpx;
+  height: 280rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.stat-icon-wrapper {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-icon-wrapper.indigo {
+  background: rgba(75, 0, 130, 0.08);
+}
+
+.stat-icon-wrapper.orange {
+  background: rgba(249, 115, 22, 0.08);
+}
+
+.stat-icon {
+  font-size: 36rpx;
+}
+
+.stat-change {
+  padding: 6rpx 14rpx;
+  border-radius: 32rpx;
+}
+
+.stat-change.green {
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.stat-change.orange-badge {
+  background: rgba(249, 115, 22, 0.1);
+}
+
+.change-text {
+  font-size: 20rpx;
+  font-weight: 700;
+}
+
+.stat-change.green .change-text {
+  color: #10b981;
+}
+
+.stat-change.orange-badge .change-text {
+  color: #f97316;
+}
+
+.stat-bottom {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  font-size: 60rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+}
+
+.stat-label {
+  font-size: 20rpx;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-top: 2rpx;
+}
+
+/* 常用词卡片 */
+.word-card {
+  padding: 32rpx 36rpx;
+  border-radius: 64rpx;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.word-icon-wrapper {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: rgba(75, 0, 130, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.word-icon {
+  font-size: 40rpx;
+}
+
+.word-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.word-title {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.word-sub {
+  font-size: 20rpx;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.word-badge {
+  padding: 12rpx 24rpx;
+  background: var(--bg-card-solid);
+  border-radius: 48rpx;
+  border: 1rpx solid var(--divider);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.word-text {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: var(--primary);
+}

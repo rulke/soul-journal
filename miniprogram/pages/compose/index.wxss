@@ -1,0 +1,170 @@
+/* ========================================
+   写日记页样式
+   ======================================== */
+
+.page {
+  min-height: 100vh;
+  background-color: var(--bg);
+}
+
+/* 顶部操作栏 */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+}
+
+.nav-btn {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+.nav-btn:active {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.nav-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.save-btn {
+  color: var(--primary);
+}
+
+.save-btn.disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* 编辑区域 */
+.editor {
+  padding: 0 48rpx 48rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+}
+
+/* 标题输入 */
+.title-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.title-input {
+  font-size: 52rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.title-divider {
+  height: 2rpx;
+  background-color: var(--divider);
+}
+
+/* 心情 + 图片行 */
+.mood-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.mood-picker {
+  flex: 1;
+  padding: 20rpx 24rpx;
+  border-radius: 32rpx;
+}
+
+.mood-list {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 16rpx;
+}
+
+.mood-item {
+  font-size: 36rpx;
+  transition: transform 0.2s;
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
+.mood-item.selected {
+  transform: scale(1.5);
+  opacity: 1;
+  filter: grayscale(0);
+}
+
+.mood-emoji {
+  display: block;
+}
+
+/* 图片按钮 */
+.image-btn {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.image-btn.has-image {
+  background: rgba(75, 0, 130, 0.1);
+  border-color: rgba(75, 0, 130, 0.3);
+}
+
+.image-icon {
+  font-size: 36rpx;
+}
+
+/* 图片预览 */
+.image-preview {
+  position: relative;
+  border-radius: 48rpx;
+  overflow: hidden;
+  box-shadow: 0 16rpx 48rpx rgba(0, 0, 0, 0.1);
+}
+
+.preview-img {
+  width: 100%;
+  height: 360rpx;
+}
+
+.remove-btn {
+  position: absolute;
+  top: 24rpx;
+  right: 24rpx;
+  width: 64rpx;
+  height: 64rpx;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12rpx);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.remove-icon {
+  font-size: 28rpx;
+}
+
+/* 内容输入 */
+.content-input {
+  width: 100%;
+  min-height: 300rpx;
+  font-size: 32rpx;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  background: transparent;
+}

@@ -1,0 +1,60 @@
+<view class="page fade-in-up" style="padding-top: {{statusBarHeight + 10}}px;">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="header-sub">日记</text>
+    <text class="header-title">您的空间</text>
+  </view>
+
+  <!-- 空状态：引导卡片 -->
+  <view wx:if="{{!hasEntries}}" class="empty-state">
+    <view class="cards-stack">
+      <view class="abstract-card card-back"></view>
+      <view class="abstract-card card-mid"></view>
+      <view class="abstract-card card-front">
+        <view class="card-icon">📖</view>
+        <text class="card-text">从今天开始您的旅程</text>
+      </view>
+    </view>
+
+    <view class="empty-hint">
+      <text class="hint-text">您的日记本是空的。花点时间思考并写下您的第一个想法。</text>
+    </view>
+
+    <view class="cta-wrapper">
+      <view class="cta-glow"></view>
+      <button class="cta-btn" bindtap="onStartWriting">
+        <text class="cta-icon">✏️</text>
+        <text class="cta-text">开启第一篇日记</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 有日记：最近列表 -->
+  <view wx:else class="entries-state">
+    <view class="section-header">
+      <text class="section-title">最近日记</text>
+    </view>
+
+    <view class="entry-list">
+      <view
+        wx:for="{{recentEntries}}"
+        wx:key="id"
+        class="entry-item glass shadow-md"
+      >
+        <view class="entry-mood">{{item.moodEmoji}}</view>
+        <view class="entry-info">
+          <text class="entry-title">{{item.title}}</text>
+          <text class="entry-date">{{item.date}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 浮动写日记按钮 -->
+    <view class="fab-wrapper">
+      <view class="fab-glow"></view>
+      <button class="fab-btn" bindtap="onStartWriting">
+        <text class="fab-icon">✏️</text>
+      </button>
+    </view>
+  </view>
+</view>

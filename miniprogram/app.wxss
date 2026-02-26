@@ -1,0 +1,162 @@
+/* ========================================
+   心语日记 — 全局样式
+   ======================================== */
+
+/* CSS 变量 */
+page {
+  --primary: #4B0082;
+  --primary-light: rgba(75, 0, 130, 0.1);
+  --primary-shadow: rgba(75, 0, 130, 0.3);
+  --bg: #f7f5f8;
+  --bg-card: rgba(255, 255, 255, 0.7);
+  --bg-card-solid: #ffffff;
+  --border-card: rgba(255, 255, 255, 0.4);
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --text-tertiary: #94a3b8;
+  --text-inverse: #ffffff;
+  --divider: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  font-size: 28rpx;
+  color: var(--text-primary);
+  background-color: var(--bg);
+}
+
+/* 暗色模式 */
+@media (prefers-color-scheme: dark) {
+  page {
+    --bg: #1b0f23;
+    --bg-card: rgba(30, 41, 59, 0.7);
+    --bg-card-solid: #1e293b;
+    --border-card: rgba(255, 255, 255, 0.1);
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-tertiary: #64748b;
+    --divider: #334155;
+  }
+}
+
+/* ========================================
+   玻璃形态 (Glassmorphism)
+   ======================================== */
+.glass {
+  background: var(--bg-card);
+  backdrop-filter: blur(24rpx);
+  -webkit-backdrop-filter: blur(24rpx);
+  border: 1rpx solid var(--border-card);
+}
+
+/* ========================================
+   通用工具类
+   ======================================== */
+
+/* 布局 */
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.flex-row { display: flex; flex-direction: row; }
+.flex-1 { flex: 1; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.text-center { text-align: center; }
+
+/* 间距 */
+.px-sm { padding-left: 24rpx; padding-right: 24rpx; }
+.px-md { padding-left: 32rpx; padding-right: 32rpx; }
+.px-lg { padding-left: 48rpx; padding-right: 48rpx; }
+.py-sm { padding-top: 16rpx; padding-bottom: 16rpx; }
+.py-md { padding-top: 24rpx; padding-bottom: 24rpx; }
+.py-lg { padding-top: 48rpx; padding-bottom: 48rpx; }
+.mb-sm { margin-bottom: 16rpx; }
+.mb-md { margin-bottom: 24rpx; }
+.mb-lg { margin-bottom: 48rpx; }
+.mt-sm { margin-top: 16rpx; }
+.mt-md { margin-top: 24rpx; }
+.mt-lg { margin-top: 48rpx; }
+
+/* 圆角 */
+.rounded-lg { border-radius: 24rpx; }
+.rounded-xl { border-radius: 32rpx; }
+.rounded-2xl { border-radius: 48rpx; }
+.rounded-3xl { border-radius: 64rpx; }
+.rounded-full { border-radius: 9999rpx; }
+
+/* 阴影 */
+.shadow-md {
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+}
+.shadow-lg {
+  box-shadow: 0 16rpx 48rpx rgba(0, 0, 0, 0.1);
+}
+.shadow-xl {
+  box-shadow: 0 24rpx 64rpx rgba(0, 0, 0, 0.12);
+}
+
+/* 文字 */
+.text-xs { font-size: 22rpx; }
+.text-sm { font-size: 24rpx; }
+.text-base { font-size: 28rpx; }
+.text-lg { font-size: 32rpx; }
+.text-xl { font-size: 36rpx; }
+.text-2xl { font-size: 42rpx; }
+.text-3xl { font-size: 52rpx; }
+.text-4xl { font-size: 64rpx; }
+.text-5xl { font-size: 80rpx; }
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.font-extrabold { font-weight: 800; }
+.tracking-tight { letter-spacing: -0.02em; }
+.tracking-wide { letter-spacing: 0.05em; }
+.tracking-widest { letter-spacing: 0.1em; }
+.uppercase { text-transform: uppercase; }
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* 颜色 */
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-tertiary { color: var(--text-tertiary); }
+.text-brand { color: var(--primary); }
+.text-white { color: #ffffff; }
+.bg-primary { background-color: var(--primary); }
+
+/* ========================================
+   入场动画
+   ======================================== */
+.fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.slide-up {
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}

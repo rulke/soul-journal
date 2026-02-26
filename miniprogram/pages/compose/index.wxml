@@ -1,0 +1,68 @@
+<view class="page slide-up" style="padding-top: {{statusBarHeight + 10}}px;">
+  <!-- 顶部操作栏 -->
+  <view class="nav-bar">
+    <view class="nav-btn" bindtap="onClose">✕</view>
+    <text class="nav-title">新日记</text>
+    <view
+      class="nav-btn save-btn {{canSave ? '' : 'disabled'}}"
+      bindtap="onSave"
+    >💾</view>
+  </view>
+
+  <!-- 编辑区域 -->
+  <view class="editor">
+    <!-- 标题 -->
+    <view class="title-section">
+      <input
+        class="title-input"
+        placeholder="标题"
+        placeholder-style="color: var(--text-tertiary);"
+        value="{{title}}"
+        bindinput="onTitleInput"
+      />
+      <view class="title-divider"></view>
+    </view>
+
+    <!-- 心情 + 图片 -->
+    <view class="mood-row">
+      <view class="mood-picker glass">
+        <view class="mood-list">
+          <view
+            wx:for="{{moods}}"
+            wx:key="value"
+            class="mood-item {{mood === item.value ? 'selected' : ''}}"
+            data-mood="{{item.value}}"
+            bindtap="onMoodSelect"
+          >
+            <text class="mood-emoji">{{item.emoji}}</text>
+          </view>
+        </view>
+      </view>
+      <view
+        class="image-btn {{imagePath ? 'has-image' : ''}} glass"
+        bindtap="onChooseImage"
+      >
+        <text class="image-icon">🖼️</text>
+      </view>
+    </view>
+
+    <!-- 图片预览 -->
+    <view wx:if="{{imagePath}}" class="image-preview">
+      <image class="preview-img" src="{{imagePath}}" mode="aspectFill" />
+      <view class="remove-btn" bindtap="onRemoveImage">
+        <text class="remove-icon">🗑️</text>
+      </view>
+    </view>
+
+    <!-- 内容 -->
+    <textarea
+      class="content-input"
+      placeholder="记录下您的想法..."
+      placeholder-style="color: var(--text-tertiary);"
+      value="{{content}}"
+      bindinput="onContentInput"
+      auto-height
+      maxlength="-1"
+    />
+  </view>
+</view>

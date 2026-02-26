@@ -1,0 +1,140 @@
+/* ========================================
+   悬浮胶囊 TabBar
+   ======================================== */
+
+.tab-bar-wrapper {
+  position: fixed;
+  bottom: 32rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 88%;
+  max-width: 640rpx;
+  z-index: 999;
+}
+
+.tab-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 8rpx;
+  border-radius: 80rpx;
+  box-shadow: 0 16rpx 48rpx rgba(0, 0, 0, 0.12);
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  padding: 20rpx 0;
+  border-radius: 80rpx;
+  transition: all 0.3s ease;
+}
+
+.tab-item.active {
+  background-color: var(--primary);
+  padding: 20rpx 32rpx;
+  box-shadow: 0 8rpx 24rpx var(--primary-shadow);
+}
+
+.tab-text {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* ========================================
+   CSS 图标
+   ======================================== */
+.tab-icon {
+  width: 44rpx;
+  height: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 主页图标 */
+.icon-home {
+  position: relative;
+  width: 36rpx;
+  height: 32rpx;
+}
+.icon-home-body {
+  position: absolute;
+  bottom: 0;
+  left: 4rpx;
+  width: 28rpx;
+  height: 20rpx;
+  border: 3rpx solid var(--text-tertiary);
+  border-radius: 4rpx;
+  border-top: none;
+}
+.icon-home-roof {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 18rpx solid transparent;
+  border-right: 18rpx solid transparent;
+  border-bottom: 14rpx solid var(--text-tertiary);
+}
+.tab-item.active .icon-home-body {
+  border-color: #ffffff;
+}
+.tab-item.active .icon-home-roof {
+  border-bottom-color: #ffffff;
+}
+
+/* 日历图标 */
+.icon-calendar {
+  position: relative;
+  width: 32rpx;
+  height: 32rpx;
+}
+.icon-cal-top {
+  position: absolute;
+  top: 0;
+  left: 2rpx;
+  width: 28rpx;
+  height: 6rpx;
+  background-color: var(--text-tertiary);
+  border-radius: 3rpx 3rpx 0 0;
+}
+.icon-cal-body {
+  position: absolute;
+  top: 6rpx;
+  left: 2rpx;
+  width: 28rpx;
+  height: 22rpx;
+  border: 3rpx solid var(--text-tertiary);
+  border-top: none;
+  border-radius: 0 0 4rpx 4rpx;
+}
+.tab-item.active .icon-cal-top {
+  background-color: #ffffff;
+}
+.tab-item.active .icon-cal-body {
+  border-color: #ffffff;
+}
+
+/* 统计图标 */
+.icon-stats {
+  display: flex;
+  align-items: flex-end;
+  gap: 4rpx;
+  height: 32rpx;
+}
+.icon-bar {
+  width: 8rpx;
+  background-color: var(--text-tertiary);
+  border-radius: 2rpx;
+}
+.icon-bar-1 { height: 14rpx; }
+.icon-bar-2 { height: 22rpx; }
+.icon-bar-3 { height: 18rpx; }
+.tab-item.active .icon-bar {
+  background-color: #ffffff;
+}
