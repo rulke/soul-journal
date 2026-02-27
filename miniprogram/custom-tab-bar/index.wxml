@@ -1,35 +1,15 @@
 <view class="tab-bar-wrapper">
-  <view class="tab-bar glass">
+  <view class="tab-bar">
     <view
       wx:for="{{list}}"
       wx:key="pagePath"
-      class="tab-item {{selected === index ? 'active' : ''}}"
+      class="tab-item {{selected == index ? 'active' : ''}}"
+      style="{{selected == index ? 'background-color: #4B0082;' : ''}}"
       data-index="{{index}}"
       bindtap="switchTab"
     >
-      <!-- 主页图标 -->
-      <view wx:if="{{item.icon === 'home'}}" class="tab-icon">
-        <view class="icon-home">
-          <view class="icon-home-body"></view>
-          <view class="icon-home-roof"></view>
-        </view>
-      </view>
-      <!-- 日历图标 -->
-      <view wx:elif="{{item.icon === 'calendar'}}" class="tab-icon">
-        <view class="icon-calendar">
-          <view class="icon-cal-top"></view>
-          <view class="icon-cal-body"></view>
-        </view>
-      </view>
-      <!-- 统计图标 -->
-      <view wx:elif="{{item.icon === 'stats'}}" class="tab-icon">
-        <view class="icon-stats">
-          <view class="icon-bar icon-bar-1"></view>
-          <view class="icon-bar icon-bar-2"></view>
-          <view class="icon-bar icon-bar-3"></view>
-        </view>
-      </view>
-      <text wx:if="{{selected === index}}" class="tab-text">{{item.text}}</text>
+      <text class="tab-emoji">{{item.emoji}}</text>
+      <text class="tab-label" style="{{selected == index ? 'color: #ffffff;' : ''}}">{{item.text}}</text>
     </view>
   </view>
 </view>
