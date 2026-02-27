@@ -1,7 +1,7 @@
 <view class="page fade-in" style="padding-top: {{statusBarHeight + 10}}px;">
   <!-- 头部 -->
   <view class="header">
-    <text class="header-sub">日记</text>
+    <text class="header-sub">心语日记</text>
     <text class="header-title">日历</text>
   </view>
 

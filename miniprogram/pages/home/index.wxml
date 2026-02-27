@@ -1,8 +1,8 @@
 <view class="page fade-in-up" style="padding-top: {{statusBarHeight + 10}}px;">
   <!-- 头部 -->
   <view class="header">
-    <text class="header-sub">日记</text>
-    <text class="header-title">您的空间</text>
+    <text class="header-sub">心语日记</text>
+    <text class="header-title">Soul Journal</text>
   </view>
 
   <!-- 空状态：引导卡片 -->
@@ -17,7 +17,7 @@
     </view>
 
     <view class="empty-hint">
-      <text class="hint-text">您的日记本是空的。花点时间思考并写下您的第一个想法。</text>
+      <text class="hint-text">您的Soul Journal是空的。花点时间思考并写下您的第一个想法。</text>
     </view>
 
     <view class="cta-wrapper">
