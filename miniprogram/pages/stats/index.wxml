@@ -1,8 +1,8 @@
 <view class="page fade-in" style="padding-top: {{statusBarHeight + 10}}px;">
   <!-- 头部 -->
   <view class="header">
-    <text class="header-title">成长历程</text>
-    <text class="header-sub">追踪您的心理健康</text>
+    <text class="header-title">我的</text>
+    <text class="header-sub">记录点滴，预见自己</text>
   </view>
 
   <view class="content">
@@ -38,7 +38,7 @@
       <view class="stat-card glass shadow-xl">
         <view class="stat-top">
           <view class="stat-icon-wrapper indigo">
-            <text class="stat-icon">📖</text>
+            <view class="icon icon-book stat-icon"></view>
           </view>
           <view class="stat-change green">
             <text class="change-text">+5%</text>
@@ -54,7 +54,7 @@
       <view class="stat-card glass shadow-xl">
         <view class="stat-top">
           <view class="stat-icon-wrapper orange">
-            <text class="stat-icon">🔥</text>
+            <view class="icon icon-flame stat-icon"></view>
           </view>
           <view class="stat-change orange-badge">
             <text class="change-text">活跃</text>
@@ -70,7 +70,7 @@
     <!-- 常用词 -->
     <view class="word-card glass shadow-xl">
       <view class="word-icon-wrapper">
-        <text class="word-icon">🧠</text>
+        <view class="icon icon-brain word-icon"></view>
       </view>
       <view class="word-info">
         <text class="word-title">最常使用的词</text>

@@ -96,8 +96,8 @@ Page({
 
         // 绘制渐变填充区域
         const gradient = ctx.createLinearGradient(0, paddingTop, 0, h - paddingBottom);
-        gradient.addColorStop(0, 'rgba(75, 0, 130, 0.25)');
-        gradient.addColorStop(1, 'rgba(75, 0, 130, 0)');
+        gradient.addColorStop(0, 'rgba(255, 140, 179, 0.25)');
+        gradient.addColorStop(1, 'rgba(255, 140, 179, 0)');
 
         ctx.beginPath();
         ctx.moveTo(points[0].x, h - paddingBottom);
@@ -119,7 +119,7 @@ Page({
             const cpx = (points[i - 1].x + points[i].x) / 2;
             ctx.bezierCurveTo(cpx, points[i - 1].y, cpx, points[i].y, points[i].x, points[i].y);
         }
-        ctx.strokeStyle = '#4B0082';
+        ctx.strokeStyle = '#FF8CB3';
         ctx.lineWidth = 2.5;
         ctx.stroke();
 
@@ -130,7 +130,7 @@ Page({
                 ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
                 ctx.fillStyle = '#ffffff';
                 ctx.fill();
-                ctx.strokeStyle = '#4B0082';
+                ctx.strokeStyle = '#FF8CB3';
                 ctx.lineWidth = 2;
                 ctx.stroke();
             }

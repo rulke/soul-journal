@@ -28,14 +28,14 @@ Page({
             hasEntries: entries.length > 0,
             recentEntries: entries.slice(0, 5).map(entry => ({
                 ...entry,
-                moodEmoji: this._moodEmoji(entry.mood),
+                moodIcon: this._moodIcon(entry.mood),
             })),
         });
     },
 
-    _moodEmoji(mood) {
-        const map = { 1: '😢', 2: '😕', 3: '😐', 4: '🙂', 5: '😊' };
-        return map[mood] || '😐';
+    _moodIcon(mood) {
+        const map = { 1: 'icon-frown', 2: 'icon-annoyed', 3: 'icon-meh', 4: 'icon-smile', 5: 'icon-laugh' };
+        return map[mood] || 'icon-meh';
     },
 
     onStartWriting() {

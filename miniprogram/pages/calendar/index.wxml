@@ -59,7 +59,7 @@
       <view class="entry-overlay"></view>
 
       <view class="entry-date-badge glass">
-        <text class="badge-icon">📅</text>
+        <view class="icon icon-calendar badge-icon"></view>
         <text class="badge-text">{{selectedEntry.date}}</text>
       </view>
 

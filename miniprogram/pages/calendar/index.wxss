@@ -10,13 +10,14 @@
 /* 头部 */
 .header {
   padding: 48rpx 48rpx 24rpx;
+  background-color: var(--primary);
 }
 
 .header-sub {
   display: block;
   font-size: 24rpx;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.8);
   text-transform: uppercase;
   letter-spacing: 0.12em;
   margin-bottom: 4rpx;
@@ -26,7 +27,7 @@
   display: block;
   font-size: 64rpx;
   font-weight: 800;
-  color: var(--text-primary);
+  color: #ffffff;
   letter-spacing: -0.03em;
 }
 

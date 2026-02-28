@@ -68,8 +68,8 @@
   transform: translateX(-10%) rotate(14deg);
   width: 300rpx;
   height: 320rpx;
-  background: rgba(129, 140, 248, 0.4);
-  box-shadow: 0 16rpx 48rpx rgba(0, 0, 0, 0.08);
+  background: rgba(255, 140, 179, 0.25);
+  box-shadow: 0 16rpx 48rpx rgba(0, 0, 0, 0.05);
 }
 
 .card-mid {
@@ -78,8 +78,8 @@
   transform: translateX(-90%) rotate(-12deg);
   width: 300rpx;
   height: 320rpx;
-  background: rgba(168, 85, 247, 0.4);
-  box-shadow: 0 16rpx 48rpx rgba(0, 0, 0, 0.08);
+  background: rgba(52, 211, 153, 0.2);
+  box-shadow: 0 16rpx 48rpx rgba(0, 0, 0, 0.05);
 }
 
 .card-front {

@@ -4,11 +4,11 @@
       wx:for="{{list}}"
       wx:key="pagePath"
       class="tab-item {{selected == index ? 'active' : ''}}"
-      style="{{selected == index ? 'background-color: #4B0082;' : ''}}"
+      style="{{selected == index ? 'background-color: #FF8CB3;' : ''}}"
       data-index="{{index}}"
       bindtap="switchTab"
     >
-      <text class="tab-emoji">{{item.emoji}}</text>
+      <view class="icon {{item.icon}} tab-icon"></view>
       <text class="tab-label" style="{{selected == index ? 'color: #ffffff;' : ''}}">{{item.text}}</text>
     </view>
   </view>

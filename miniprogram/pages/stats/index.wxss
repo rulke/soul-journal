@@ -75,7 +75,7 @@
   display: flex;
   align-items: center;
   gap: 4rpx;
-  background: rgba(75, 0, 130, 0.06);
+  background: rgba(255, 140, 179, 0.1);
   padding: 8rpx 16rpx;
   border-radius: 32rpx;
 }
@@ -146,7 +146,7 @@
 }
 
 .stat-icon-wrapper.indigo {
-  background: rgba(75, 0, 130, 0.08);
+  background: rgba(255, 140, 179, 0.1);
 }
 
 .stat-icon-wrapper.orange {
@@ -215,7 +215,7 @@
   width: 80rpx;
   height: 80rpx;
   border-radius: 50%;
-  background: rgba(75, 0, 130, 0.06);
+  background: rgba(255, 140, 179, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;

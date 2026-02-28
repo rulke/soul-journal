@@ -2,9 +2,9 @@ Component({
     data: {
         selected: 0,
         list: [
-            { pagePath: '/pages/home/index', text: '主页', emoji: '🏠' },
-            { pagePath: '/pages/calendar/index', text: '日历', emoji: '📅' },
-            { pagePath: '/pages/stats/index', text: '统计', emoji: '📊' },
+            { pagePath: '/pages/home/index', text: '日记', icon: 'icon-book' },
+            { pagePath: '/pages/calendar/index', text: '日历', icon: 'icon-calendar' },
+            { pagePath: '/pages/stats/index', text: '我的', icon: 'icon-user' },
         ],
     },
 

@@ -1,49 +1,76 @@
 /* ========================================
    心语日记 — 全局样式
    ======================================== */
+@import "./styles/icons.wxss";
 
 /* CSS 变量 */
 page {
-  --primary: #4B0082;
-  --primary-light: rgba(75, 0, 130, 0.1);
-  --primary-shadow: rgba(75, 0, 130, 0.3);
-  --bg: #f7f5f8;
-  --bg-card: rgba(255, 255, 255, 0.7);
+  --primary: #FF8CB3;
+  --primary-light: rgba(255, 140, 179, 0.1);
+  --primary-shadow: rgba(255, 140, 179, 0.3);
+  --bg: #F5F6F8;
+  --bg-card: rgba(255, 255, 255, 0.95);
   --bg-card-solid: #ffffff;
-  --border-card: rgba(255, 255, 255, 0.4);
-  --text-primary: #0f172a;
-  --text-secondary: #64748b;
-  --text-tertiary: #94a3b8;
+  --border-card: rgba(255, 255, 255, 0.8);
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-tertiary: #999999;
   --text-inverse: #ffffff;
-  --divider: #e2e8f0;
+  --divider: #eeeeee;
   font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
   font-size: 28rpx;
   color: var(--text-primary);
   background-color: var(--bg);
 }
 
+/* 模糊光斑背景点缀 */
+page::before {
+  content: '';
+  position: fixed;
+  top: -200rpx;
+  right: -100rpx;
+  width: 700rpx;
+  height: 700rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 140, 179, 0.12) 0%, rgba(255,140,179,0) 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+page::after {
+  content: '';
+  position: fixed;
+  bottom: -200rpx;
+  left: -200rpx;
+  width: 600rpx;
+  height: 600rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.08) 0%, rgba(52,211,153,0) 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
 /* 暗色模式 */
 @media (prefers-color-scheme: dark) {
   page {
-    --bg: #1b0f23;
-    --bg-card: rgba(30, 41, 59, 0.7);
-    --bg-card-solid: #1e293b;
-    --border-card: rgba(255, 255, 255, 0.1);
+    --bg: #121212;
+    --bg-card: rgba(30, 30, 30, 0.95);
+    --bg-card-solid: #1e1e1e;
+    --border-card: rgba(255, 255, 255, 0.05);
     --text-primary: #f1f5f9;
     --text-secondary: #94a3b8;
     --text-tertiary: #64748b;
-    --divider: #334155;
+    --divider: #333333;
   }
 }
 
 /* ========================================
-   玻璃形态 (Glassmorphism)
+   卡片形态 (极简白卡片)
    ======================================== */
 .glass {
   background: var(--bg-card);
-  backdrop-filter: blur(24rpx);
-  -webkit-backdrop-filter: blur(24rpx);
   border: 1rpx solid var(--border-card);
+  /* 移除强烈的高斯模糊，保留清爽外观 */
 }
 
 /* ========================================

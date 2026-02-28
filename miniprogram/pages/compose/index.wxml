@@ -1,12 +1,16 @@
 <view class="page slide-up" style="padding-top: {{statusBarHeight + 10}}px;">
   <!-- 顶部操作栏 -->
   <view class="nav-bar">
-    <view class="nav-btn" bindtap="onClose">✕</view>
+    <view class="nav-btn" bindtap="onClose">
+      <view class="icon icon-close"></view>
+    </view>
     <text class="nav-title">新日记</text>
     <view
       class="nav-btn save-btn {{canSave ? '' : 'disabled'}}"
       bindtap="onSave"
-    >💾</view>
+    >
+      <view class="icon icon-save"></view>
+    </view>
   </view>
 
   <!-- 编辑区域 -->
@@ -34,7 +38,7 @@
             data-mood="{{item.value}}"
             bindtap="onMoodSelect"
           >
-            <text class="mood-emoji">{{item.emoji}}</text>
+            <view class="icon {{item.icon}} mood-emoji"></view>
           </view>
         </view>
       </view>
@@ -42,7 +46,7 @@
         class="image-btn {{imagePath ? 'has-image' : ''}} glass"
         bindtap="onChooseImage"
       >
-        <text class="image-icon">🖼️</text>
+        <view class="icon icon-image image-icon"></view>
       </view>
     </view>
 
@@ -50,7 +54,7 @@
     <view wx:if="{{imagePath}}" class="image-preview">
       <image class="preview-img" src="{{imagePath}}" mode="aspectFill" />
       <view class="remove-btn" bindtap="onRemoveImage">
-        <text class="remove-icon">🗑️</text>
+        <view class="icon icon-trash remove-icon"></view>
       </view>
     </view>
 

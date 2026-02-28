@@ -58,11 +58,11 @@ function removeLocalImage(filePath) {
 }
 
 /**
- * 心情值转 Emoji
+ * 心情值转 Icon 类名
  */
-function moodToEmoji(mood) {
-    const map = { 1: '😢', 2: '😕', 3: '😐', 4: '🙂', 5: '😊' };
-    return map[mood] || '😐';
+function moodToIcon(mood) {
+    const map = { 1: 'icon-frown', 2: 'icon-annoyed', 3: 'icon-meh', 4: 'icon-smile', 5: 'icon-laugh' };
+    return map[mood] || 'icon-meh';
 }
 
 /**
@@ -77,6 +77,6 @@ module.exports = {
     compressImage,
     saveImageToLocal,
     removeLocalImage,
-    moodToEmoji,
+    moodToIcon,
     moodToText,
 };
