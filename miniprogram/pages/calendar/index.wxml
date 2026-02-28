@@ -1,8 +1,8 @@
 <view class="page fade-in" style="{{themeStyle}}; padding-top: {{statusBarHeight + 10}}px;">
   <!-- 头部 -->
   <view class="header">
-    <text class="header-sub">心语日记</text>
     <text class="header-title">日历</text>
+    <text class="header-sub">回望时光，重温每一天</text>
   </view>
 
   <!-- 日历卡片 -->

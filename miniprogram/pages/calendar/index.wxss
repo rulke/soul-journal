@@ -11,16 +11,8 @@
 .header {
   padding: 48rpx 48rpx 24rpx;
   background-color: var(--primary);
-}
-
-.header-sub {
-  display: block;
-  font-size: 24rpx;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.8);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  margin-bottom: 4rpx;
+  color: #ffffff;
+  transition: background-color 0.4s;
 }
 
 .header-title {
@@ -29,6 +21,14 @@
   font-weight: 800;
   color: #ffffff;
   letter-spacing: -0.03em;
+}
+
+.header-sub {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 4rpx;
 }
 
 /* 日历卡片 */
