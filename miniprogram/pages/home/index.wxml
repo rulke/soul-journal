@@ -58,7 +58,7 @@
             <view class="icon {{item.moodIcon}} entry-mood"></view>
             <view class="entry-info">
               <text class="entry-content-preview">{{item.content}}</text>
-              <text class="entry-date">{{item.date}}</text>
+              <text class="entry-date">{{item.date}} {{item.time || ''}} {{item.weekday || ''}}</text>
             </view>
             <text wx:if="{{item.isFlown}}" class="flown-badge">已放飞</text>
           </view>

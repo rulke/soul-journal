@@ -11,7 +11,7 @@
   <view class="detail-container fade-in">
     <view class="detail-header">
       <view class="icon {{entry.moodIcon}} detail-mood"></view>
-      <text class="detail-date">{{entry.date}}</text>
+      <text class="detail-date">{{entry.date}} {{entry.time || ''}} {{entry.weekday || ''}}</text>
     </view>
     
     <image wx:if="{{entry.imagePath}}" class="detail-image" src="{{entry.imagePath}}" mode="aspectFill"></image>

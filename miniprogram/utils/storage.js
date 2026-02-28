@@ -72,6 +72,8 @@ function addEntry(entry) {
     const newEntry = {
         id: generateId(),
         date: formatDateStr(now),
+        time: String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'),
+        weekday: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][now.getDay()],
         title: entry.title,
         content: entry.content,
         mood: entry.mood || 3,

@@ -81,7 +81,7 @@
             <view class="entry-overlay"></view>
             <view class="entry-date-badge">
               <text class="badge-icon">🗓</text>
-              <text class="badge-text">{{item.date}}</text>
+              <text class="badge-text">{{item.date}} {{item.time || ''}} {{item.weekday || ''}}</text>
             </view>
             <text wx:if="{{item.isFlown}}" class="flown-badge">已放飞</text>
             <view class="entry-content">
