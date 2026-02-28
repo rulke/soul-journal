@@ -155,6 +155,7 @@
 
 .stat-icon {
   font-size: 36rpx;
+  color: var(--primary);
 }
 
 .stat-change {
@@ -224,6 +225,7 @@
 
 .word-icon {
   font-size: 40rpx;
+  color: var(--primary);
 }
 
 .word-info {

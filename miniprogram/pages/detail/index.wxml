@@ -1,0 +1,23 @@
+<view class="page slide-up" style="padding-top: {{statusBarHeight + 44}}px;">
+  <!-- 顶部操作栏 -->
+  <view class="nav-bar">
+    <view class="nav-btn" bindtap="onBack">
+      <view class="icon icon-chevron-left"></view>
+    </view>
+    <text class="nav-title">日记详情</text>
+    <view class="nav-btn placeholder"></view>
+  </view>
+
+  <view class="detail-container fade-in">
+    <view class="detail-header">
+      <view class="icon {{entry.moodIcon}} detail-mood"></view>
+      <text class="detail-date">{{entry.date}}</text>
+    </view>
+    
+    <image wx:if="{{entry.imagePath}}" class="detail-image" src="{{entry.imagePath}}" mode="aspectFill"></image>
+    
+    <view class="detail-content">
+      <text>{{entry.content}}</text>
+    </view>
+  </view>
+</view>

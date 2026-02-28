@@ -41,4 +41,27 @@ Page({
     onStartWriting() {
         wx.navigateTo({ url: '/pages/compose/index' });
     },
+
+    onViewEntry(e) {
+        const id = e.currentTarget.dataset.id;
+        wx.navigateTo({ url: `/pages/detail/index?id=${id}` });
+    },
+
+    onDeleteEntry(e) {
+        const id = e.currentTarget.dataset.id;
+        wx.showModal({
+            title: '放飞日记',
+            content: '确定要将这篇日记放飞吗？',
+            confirmText: '放飞',
+            confirmColor: '#FF8CB3',
+            success: (res) => {
+                if (res.confirm) {
+                    if (storage.deleteEntry(id)) {
+                        wx.showToast({ title: '已放飞', icon: 'success' });
+                        this._refreshData();
+                    }
+                }
+            }
+        });
+    },
 });

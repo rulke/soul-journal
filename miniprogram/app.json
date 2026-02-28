@@ -3,7 +3,8 @@
         "pages/home/index",
         "pages/calendar/index",
         "pages/stats/index",
-        "pages/compose/index"
+        "pages/compose/index",
+        "pages/detail/index"
     ],
     "tabBar": {
         "custom": true,

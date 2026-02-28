@@ -1,4 +1,4 @@
-<view class="page slide-up" style="padding-top: {{statusBarHeight + 10}}px;">
+<view class="page slide-up" style="padding-top: {{statusBarHeight + 44}}px;">
   <!-- 顶部操作栏 -->
   <view class="nav-bar">
     <view class="nav-btn" bindtap="onClose">
@@ -15,17 +15,7 @@
 
   <!-- 编辑区域 -->
   <view class="editor">
-    <!-- 标题 -->
-    <view class="title-section">
-      <input
-        class="title-input"
-        placeholder="标题"
-        placeholder-style="color: var(--text-tertiary);"
-        value="{{title}}"
-        bindinput="onTitleInput"
-      />
-      <view class="title-divider"></view>
-    </view>
+    <!-- 内容 -->
 
     <!-- 心情 + 图片 -->
     <view class="mood-row">

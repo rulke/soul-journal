@@ -4,7 +4,6 @@ const { compressImage, saveImageToLocal } = require('../../utils/util');
 Page({
     data: {
         statusBarHeight: 0,
-        title: '',
         content: '',
         mood: 3,
         imagePath: '',
@@ -23,17 +22,10 @@ Page({
         this.setData({ statusBarHeight: app.globalData.statusBarHeight });
     },
 
-    onTitleInput(e) {
-        this.setData({
-            title: e.detail.value,
-            canSave: e.detail.value.trim() && this.data.content.trim(),
-        });
-    },
-
     onContentInput(e) {
         this.setData({
             content: e.detail.value,
-            canSave: this.data.title.trim() && e.detail.value.trim(),
+            canSave: e.detail.value.trim().length > 0,
         });
     },
 
@@ -66,8 +58,8 @@ Page({
     },
 
     async onSave() {
-        if (!this.data.title.trim() || !this.data.content.trim()) {
-            wx.showToast({ title: '请填写标题和内容', icon: 'none' });
+        if (!this.data.content.trim()) {
+            wx.showToast({ title: '请填些内容再保存', icon: 'none' });
             return;
         }
 
@@ -80,7 +72,7 @@ Page({
             }
 
             storage.addEntry({
-                title: this.data.title.trim(),
+                title: '',
                 content: this.data.content.trim(),
                 mood: this.data.mood,
                 imagePath: savedImagePath,
@@ -100,7 +92,7 @@ Page({
     },
 
     onClose() {
-        if (this.data.title || this.data.content) {
+        if (this.data.content.trim()) {
             wx.showModal({
                 title: '放弃编辑？',
                 content: '您的内容尚未保存，确定要离开吗？',

@@ -96,6 +96,7 @@
   transition: transform 0.2s;
   opacity: 0.4;
   filter: grayscale(1);
+  color: var(--primary);
 }
 
 .mood-item.selected {
@@ -126,6 +127,7 @@
 
 .image-icon {
   font-size: 36rpx;
+  color: var(--primary);
 }
 
 /* 图片预览 */

@@ -45,7 +45,7 @@
   <view class="selected-section">
     <text class="section-label">已选日记</text>
 
-    <view wx:if="{{selectedEntry}}" class="entry-card shadow-xl">
+    <view wx:if="{{selectedEntry}}" class="entry-card shadow-xl" data-id="{{selectedEntry.id}}" bindtap="onViewEntry" bindlongpress="onDeleteEntry">
       <image
         wx:if="{{selectedEntry.imagePath}}"
         class="entry-bg"
@@ -66,7 +66,6 @@
       </view>
 
       <view class="entry-content">
-        <text class="entry-title">{{selectedEntry.title}}</text>
         <text class="entry-excerpt">{{selectedEntry.content}}</text>
       </view>
     </view>
