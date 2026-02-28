@@ -143,29 +143,41 @@ Page({
         wx.showLoading({ title: '生成中...' });
 
         const moodMap = { 1: '😞', 2: '😒', 3: '😐', 4: '😊', 5: '😄' };
-        let html = '<html><head><meta charset="utf-8"><style>';
-        html += 'body{font-family:PingFang SC,Microsoft YaHei,sans-serif;padding:40px;color:#333;}';
-        html += 'h1{text-align:center;color:#FF8CB3;border-bottom:2px solid #FF8CB3;padding-bottom:10px;}';
-        html += '.entry{margin-bottom:30px;padding:20px;border-left:4px solid #FF8CB3;background:#fafafa;border-radius:8px;}';
-        html += '.date{color:#999;font-size:14px;margin-bottom:8px;}';
-        html += '.mood{font-size:18px;margin-bottom:8px;}';
-        html += '.content{font-size:15px;line-height:1.8;white-space:pre-wrap;}';
-        html += '</style></head><body>';
-        html += '<h1>✨ 心语日记 Soul Journal</h1>';
+        const currentTheme = theme.getCurrentTheme();
+        const color = currentTheme.primary;
 
-        const range = this.data.exportStartDate && this.data.exportEndDate
-            ? `<p style="text-align:center;color:#999;">导出时间段：${this.data.exportStartDate} 至 ${this.data.exportEndDate}</p>`
-            : `<p style="text-align:center;color:#999;">全部日记，共 ${entries.length} 篇</p>`;
-        html += range;
+        let html = '<html><head><meta charset="utf-8"><style>';
+        html += `body{font-family:PingFang SC,Microsoft YaHei,sans-serif;max-width:700px;margin:0 auto;padding:40px 30px;color:#333;background:#fff;}`;
+        html += `h1{text-align:center;color:${color};font-size:28px;margin-bottom:4px;}`;
+        html += `.subtitle{text-align:center;color:#999;font-size:13px;margin-bottom:30px;}`;
+        html += `.divider{border:none;border-top:2px solid ${color};margin:20px 0 30px;opacity:0.3;}`;
+        html += `.entry{margin-bottom:24px;padding:20px 24px;border-left:4px solid ${color};background:#fafafa;border-radius:0 12px 12px 0;}`;
+        html += `.entry-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}`;
+        html += `.date{color:#666;font-size:13px;}`;
+        html += `.mood{font-size:20px;}`;
+        html += `.content{font-size:15px;line-height:1.9;white-space:pre-wrap;color:#444;}`;
+        html += `.footer{text-align:center;color:#ccc;font-size:12px;margin-top:40px;padding-top:20px;border-top:1px solid #eee;}`;
+        html += '</style></head><body>';
+        html += `<h1>✨ 心语日记</h1>`;
+        html += `<p class="subtitle">Soul Journal · ${currentTheme.name}</p>`;
+
+        const rangeText = this.data.exportStartDate && this.data.exportEndDate
+            ? `导出时间段：${this.data.exportStartDate} 至 ${this.data.exportEndDate}，共 ${entries.length} 篇`
+            : `全部日记，共 ${entries.length} 篇`;
+        html += `<p class="subtitle">${rangeText}</p>`;
+        html += '<hr class="divider">';
 
         entries.forEach(entry => {
             html += '<div class="entry">';
-            html += `<div class="date">📅 ${entry.date} ${entry.time || ''} ${entry.weekday || ''}</div>`;
-            html += `<div class="mood">心情：${moodMap[entry.mood] || '😐'}</div>`;
+            html += '<div class="entry-header">';
+            html += `<span class="date">📅 ${entry.date} ${entry.time || ''} ${entry.weekday || ''}</span>`;
+            html += `<span class="mood">${moodMap[entry.mood] || '😐'}</span>`;
+            html += '</div>';
             html += `<div class="content">${entry.content.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>`;
             html += '</div>';
         });
 
+        html += `<div class="footer">由心语日记 Soul Journal 导出</div>`;
         html += '</body></html>';
 
         const fs = wx.getFileSystemManager();

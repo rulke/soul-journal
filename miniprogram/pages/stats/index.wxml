@@ -104,10 +104,11 @@
     <view class="export-card glass shadow-xl">
       <view class="export-header">
         <view class="export-title-row">
-          <view class="icon icon-download export-title-icon"></view>
-          <text class="export-title">导出日记</text>
+          <view class="export-title-info">
+            <text class="export-title">导出日记</text>
+            <text class="export-sub">将您的心语永久收藏</text>
+          </view>
         </view>
-        <text class="export-sub">将您的心语收藏为 Word 文档，永久保存</text>
       </view>
 
       <view class="export-date-row">
@@ -127,7 +128,6 @@
       </view>
 
       <view class="export-btn word-btn" bindtap="onExportWord">
-        <view class="icon icon-file-text export-btn-icon"></view>
         <text class="export-btn-text">导出为 Word 文档</text>
       </view>
     </view>
