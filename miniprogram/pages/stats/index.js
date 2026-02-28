@@ -10,6 +10,8 @@ Page({
         moodData: [],
         hasData: false,
         themes: [],
+        exportStartDate: '',
+        exportEndDate: '',
     },
 
     onLoad() {
@@ -108,6 +110,90 @@ Page({
         if (stats.totalEntries > 0) {
             setTimeout(() => this._drawChart(), 100);
         }
+    },
+
+    // 导出日期选择
+    onExportStartChange(e) {
+        this.setData({ exportStartDate: e.detail.value });
+    },
+
+    onExportEndChange(e) {
+        this.setData({ exportEndDate: e.detail.value });
+    },
+
+    // 获取筛选后的日记
+    _getFilteredEntries() {
+        const entries = storage.getEntries();
+        const { exportStartDate, exportEndDate } = this.data;
+        return entries.filter(entry => {
+            if (entry.isFlown) return false;
+            if (exportStartDate && entry.date < exportStartDate) return false;
+            if (exportEndDate && entry.date > exportEndDate) return false;
+            return true;
+        });
+    },
+
+    // 导出 Word
+    onExportWord() {
+        const entries = this._getFilteredEntries();
+        if (entries.length === 0) {
+            wx.showToast({ title: '没有可导出的日记', icon: 'none' });
+            return;
+        }
+        wx.showLoading({ title: '生成中...' });
+
+        const moodMap = { 1: '😞', 2: '😒', 3: '😐', 4: '😊', 5: '😄' };
+        let html = '<html><head><meta charset="utf-8"><style>';
+        html += 'body{font-family:PingFang SC,Microsoft YaHei,sans-serif;padding:40px;color:#333;}';
+        html += 'h1{text-align:center;color:#FF8CB3;border-bottom:2px solid #FF8CB3;padding-bottom:10px;}';
+        html += '.entry{margin-bottom:30px;padding:20px;border-left:4px solid #FF8CB3;background:#fafafa;border-radius:8px;}';
+        html += '.date{color:#999;font-size:14px;margin-bottom:8px;}';
+        html += '.mood{font-size:18px;margin-bottom:8px;}';
+        html += '.content{font-size:15px;line-height:1.8;white-space:pre-wrap;}';
+        html += '</style></head><body>';
+        html += '<h1>✨ 心语日记 Soul Journal</h1>';
+
+        const range = this.data.exportStartDate && this.data.exportEndDate
+            ? `<p style="text-align:center;color:#999;">导出时间段：${this.data.exportStartDate} 至 ${this.data.exportEndDate}</p>`
+            : `<p style="text-align:center;color:#999;">全部日记，共 ${entries.length} 篇</p>`;
+        html += range;
+
+        entries.forEach(entry => {
+            html += '<div class="entry">';
+            html += `<div class="date">📅 ${entry.date} ${entry.time || ''} ${entry.weekday || ''}</div>`;
+            html += `<div class="mood">心情：${moodMap[entry.mood] || '😐'}</div>`;
+            html += `<div class="content">${entry.content.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>`;
+            html += '</div>';
+        });
+
+        html += '</body></html>';
+
+        const fs = wx.getFileSystemManager();
+        const filePath = `${wx.env.USER_DATA_PATH}/soul_journal_export.doc`;
+        fs.writeFile({
+            filePath,
+            data: html,
+            encoding: 'utf8',
+            success: () => {
+                wx.hideLoading();
+                wx.shareFileMessage({
+                    filePath,
+                    fileName: 'soul_journal_export.doc',
+                    fail: () => {
+                        // 分享失败时尝试打开文件
+                        wx.openDocument({
+                            filePath,
+                            showMenu: true,
+                            fail: () => wx.showToast({ title: '导出失败', icon: 'error' })
+                        });
+                    }
+                });
+            },
+            fail: () => {
+                wx.hideLoading();
+                wx.showToast({ title: '导出失败', icon: 'error' });
+            }
+        });
     },
 
     /**

@@ -312,3 +312,98 @@
   font-weight: 800;
   opacity: 0.9;
 }
+
+/* 导出日记卡片 */
+.export-card {
+  padding: 40rpx;
+  border-radius: 64rpx;
+  margin-bottom: 40rpx;
+}
+
+.export-header {
+  margin-bottom: 32rpx;
+}
+
+.export-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.export-title-icon {
+  font-size: 36rpx;
+  color: var(--primary);
+}
+
+.export-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.export-sub {
+  font-size: 22rpx;
+  color: var(--text-tertiary);
+}
+
+.export-date-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 32rpx;
+}
+
+.export-date-item {
+  flex: 1;
+}
+
+.export-date-label {
+  display: block;
+  font-size: 20rpx;
+  color: var(--text-tertiary);
+  margin-bottom: 8rpx;
+}
+
+.export-date-btn {
+  padding: 16rpx 24rpx;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.export-date-sep {
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+  margin-top: 28rpx;
+}
+
+.export-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  padding: 28rpx;
+  border-radius: 32rpx;
+  transition: opacity 0.2s;
+}
+
+.export-btn:active {
+  opacity: 0.7;
+}
+
+.word-btn {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 8rpx 24rpx var(--primary-shadow);
+}
+
+.export-btn-icon {
+  font-size: 32rpx;
+}
+
+.export-btn-text {
+  font-size: 28rpx;
+  font-weight: 600;
+}

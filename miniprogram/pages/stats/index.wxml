@@ -99,5 +99,37 @@
         </view>
       </view>
     </view>
+
+    <!-- 导出日记 -->
+    <view class="export-card glass shadow-xl">
+      <view class="export-header">
+        <view class="export-title-row">
+          <view class="icon icon-download export-title-icon"></view>
+          <text class="export-title">导出日记</text>
+        </view>
+        <text class="export-sub">将您的心语收藏为 Word 文档，永久保存</text>
+      </view>
+
+      <view class="export-date-row">
+        <view class="export-date-item">
+          <text class="export-date-label">开始</text>
+          <picker mode="date" value="{{exportStartDate}}" bindchange="onExportStartChange">
+            <view class="export-date-btn glass">{{exportStartDate || '不限'}}</view>
+          </picker>
+        </view>
+        <text class="export-date-sep">—</text>
+        <view class="export-date-item">
+          <text class="export-date-label">结束</text>
+          <picker mode="date" value="{{exportEndDate}}" bindchange="onExportEndChange">
+            <view class="export-date-btn glass">{{exportEndDate || '不限'}}</view>
+          </picker>
+        </view>
+      </view>
+
+      <view class="export-btn word-btn" bindtap="onExportWord">
+        <view class="icon icon-file-text export-btn-icon"></view>
+        <text class="export-btn-text">导出为 Word 文档</text>
+      </view>
+    </view>
   </view>
 </view>
