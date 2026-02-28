@@ -1,4 +1,4 @@
-<view class="page fade-in-up" style="padding-top: {{statusBarHeight + 10}}px;">
+<view class="page fade-in-up" style="{{themeStyle}}; padding-top: {{statusBarHeight + 10}}px;">
   <!-- 头部 -->
   <view class="header">
     <text class="header-sub">心语日记</text>
@@ -39,7 +39,7 @@
       <view
         wx:for="{{recentEntries}}"
         wx:key="id"
-        class="entry-item glass shadow-md"
+        class="entry-item glass shadow-md {{item.isFlown ? 'flown' : ''}}"
         data-id="{{item.id}}"
         bindtap="onViewEntry"
         bindlongpress="onDeleteEntry"
@@ -49,6 +49,7 @@
           <text class="entry-content-preview">{{item.content}}</text>
           <text class="entry-date">{{item.date}}</text>
         </view>
+        <text wx:if="{{item.isFlown}}" class="flown-badge">已放飞</text>
       </view>
     </view>
 

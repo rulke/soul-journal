@@ -1,4 +1,5 @@
 const storage = require('../../utils/storage');
+const theme = require('../../utils/theme');
 
 Page({
     data: {
@@ -8,22 +9,39 @@ Page({
         mostUsedWord: '—',
         moodData: [],
         hasData: false,
+        themes: [],
     },
 
     onLoad() {
         const app = getApp();
-        this.setData({ statusBarHeight: app.globalData.statusBarHeight });
+        this.setData({
+            statusBarHeight: app.globalData.statusBarHeight,
+            themes: theme.getAllThemes()
+        });
     },
 
     onShow() {
-        this._refreshStats();
-
+        theme.applyTheme(this);
         if (typeof this.getTabBar === 'function' && this.getTabBar()) {
             this.getTabBar().setData({ selected: 2 });
+            this.getTabBar().applyTheme();
         }
+        this._refreshStats(); // Keep original name, or rename if _loadStats is intended as a new method. Sticking to _refreshStats as it's already defined.
     },
 
     onReady() {
+        this._drawChart();
+    },
+
+    onChangeTheme(e) {
+        const themeId = e.currentTarget.dataset.id;
+        theme.setTheme(themeId);
+        // 使当前页面立刻更新以体现效果
+        theme.applyTheme(this);
+        // 主动驱动 tabBar 变色（避免跳动）
+        if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+            this.getTabBar().applyTheme();
+        }
         this._drawChart();
     },
 
@@ -94,10 +112,12 @@ Page({
         // 清画布
         ctx.clearRect(0, 0, w, h);
 
+        const currentTheme = theme.getCurrentTheme();
+
         // 绘制渐变填充区域
         const gradient = ctx.createLinearGradient(0, paddingTop, 0, h - paddingBottom);
-        gradient.addColorStop(0, 'rgba(255, 140, 179, 0.25)');
-        gradient.addColorStop(1, 'rgba(255, 140, 179, 0)');
+        gradient.addColorStop(0, currentTheme.gradientStart || 'rgba(255, 140, 179, 0.25)');
+        gradient.addColorStop(1, currentTheme.gradientEnd || 'rgba(255, 140, 179, 0)');
 
         ctx.beginPath();
         ctx.moveTo(points[0].x, h - paddingBottom);
@@ -119,7 +139,7 @@ Page({
             const cpx = (points[i - 1].x + points[i].x) / 2;
             ctx.bezierCurveTo(cpx, points[i - 1].y, cpx, points[i].y, points[i].x, points[i].y);
         }
-        ctx.strokeStyle = '#FF8CB3';
+        ctx.strokeStyle = currentTheme.primary || '#FF8CB3';
         ctx.lineWidth = 2.5;
         ctx.stroke();
 

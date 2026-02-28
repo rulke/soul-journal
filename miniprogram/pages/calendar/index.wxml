@@ -1,4 +1,4 @@
-<view class="page fade-in" style="padding-top: {{statusBarHeight + 10}}px;">
+<view class="page fade-in" style="{{themeStyle}}; padding-top: {{statusBarHeight + 10}}px;">
   <!-- 头部 -->
   <view class="header">
     <text class="header-sub">心语日记</text>
@@ -45,7 +45,7 @@
   <view class="selected-section">
     <text class="section-label">已选日记</text>
 
-    <view wx:if="{{selectedEntry}}" class="entry-card shadow-xl" data-id="{{selectedEntry.id}}" bindtap="onViewEntry" bindlongpress="onDeleteEntry">
+    <view wx:if="{{selectedEntry}}" class="entry-card shadow-xl {{selectedEntry.isFlown ? 'flown' : ''}}" data-id="{{selectedEntry.id}}" bindtap="onViewEntry" bindlongpress="onDeleteEntry">
       <image
         wx:if="{{selectedEntry.imagePath}}"
         class="entry-bg"
@@ -60,10 +60,11 @@
       />
       <view class="entry-overlay"></view>
 
-      <view class="entry-date-badge glass">
-        <view class="icon icon-calendar badge-icon"></view>
+      <view class="entry-date-badge">
+        <text class="badge-icon">🗓</text>
         <text class="badge-text">{{selectedEntry.date}}</text>
       </view>
+      <text wx:if="{{selectedEntry.isFlown}}" class="flown-badge">已放飞</text>
 
       <view class="entry-content">
         <text class="entry-excerpt">{{selectedEntry.content}}</text>

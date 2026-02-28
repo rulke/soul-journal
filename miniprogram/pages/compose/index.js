@@ -1,5 +1,6 @@
 const storage = require('../../utils/storage');
 const { compressImage, saveImageToLocal } = require('../../utils/util');
+const theme = require('../../utils/theme');
 
 Page({
     data: {
@@ -20,6 +21,10 @@ Page({
     onLoad() {
         const app = getApp();
         this.setData({ statusBarHeight: app.globalData.statusBarHeight });
+    },
+
+    onShow() {
+        theme.applyTheme(this);
     },
 
     onContentInput(e) {

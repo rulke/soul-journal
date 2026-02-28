@@ -1,4 +1,6 @@
 const storage = require('../../utils/storage');
+const util = require('../../utils/util');
+const theme = require('../../utils/theme');
 
 Page({
     data: {
@@ -13,13 +15,14 @@ Page({
     },
 
     onShow() {
-        // 每次显示时刷新数据
-        this._refreshData();
-
+        theme.applyTheme(this);
         // 同步 TabBar 选中状态
         if (typeof this.getTabBar === 'function' && this.getTabBar()) {
             this.getTabBar().setData({ selected: 0 });
+            this.getTabBar().applyTheme(); // 稍后实现
         }
+        // 每次显示时刷新数据
+        this._refreshData();
     },
 
     _refreshData() {
@@ -53,10 +56,10 @@ Page({
             title: '放飞日记',
             content: '确定要将这篇日记放飞吗？',
             confirmText: '放飞',
-            confirmColor: '#FF8CB3',
+            confirmColor: this.data.themeColor || '#FF8CB3',
             success: (res) => {
                 if (res.confirm) {
-                    if (storage.deleteEntry(id)) {
+                    if (storage.flyEntry(id)) {
                         wx.showToast({ title: '已放飞', icon: 'success' });
                         this._refreshData();
                     }

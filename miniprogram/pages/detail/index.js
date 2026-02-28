@@ -1,5 +1,6 @@
 const storage = require('../../utils/storage');
 const util = require('../../utils/util');
+const theme = require('../../utils/theme');
 
 Page({
     data: {
@@ -21,6 +22,10 @@ Page({
                 setTimeout(() => wx.navigateBack(), 1500);
             }
         }
+    },
+
+    onShow() {
+        theme.applyTheme(this);
     },
 
     onBack() {

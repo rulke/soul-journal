@@ -1,5 +1,6 @@
 const storage = require('../../utils/storage');
 const dateUtil = require('../../utils/date');
+const theme = require('../../utils/theme');
 
 Page({
     data: {
@@ -17,28 +18,29 @@ Page({
 
     onLoad() {
         const app = getApp();
+        this.setData({ statusBarHeight: app.globalData.statusBarHeight });
+        this._initDate();
+    },
+
+    _initDate() {
         const now = new Date();
         const today = dateUtil.getToday();
-
         this.setData({
-            statusBarHeight: app.globalData.statusBarHeight,
             currentYear: now.getFullYear(),
             currentMonth: now.getMonth() + 1,
             weekdays: dateUtil.getWeekdayHeaders(),
             selectedDate: today,
             today,
         });
-
-        this._refreshCalendar();
     },
 
     onShow() {
-        // 刷新数据（可能新增了日记）
-        this._refreshCalendar();
-
+        theme.applyTheme(this);
         if (typeof this.getTabBar === 'function' && this.getTabBar()) {
             this.getTabBar().setData({ selected: 1 });
+            this.getTabBar().applyTheme();
         }
+        this._refreshCalendar();
     },
 
     prevMonth() {
@@ -137,10 +139,10 @@ Page({
             title: '放飞日记',
             content: '确定要将这篇日记随风放飞吗？',
             confirmText: '放飞',
-            confirmColor: '#FF8CB3',
+            confirmColor: this.data.themeColor || '#FF8CB3',
             success: (res) => {
                 if (res.confirm) {
-                    if (storage.deleteEntry(id)) {
+                    if (storage.flyEntry(id)) {
                         wx.showToast({ title: '已放飞', icon: 'success' });
                         this._refreshCalendar();
                     }

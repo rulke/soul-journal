@@ -7,16 +7,19 @@
   padding-bottom: 180rpx;
 }
 
-/* 头部 */
+/* 头部 (沉浸主题色背景) */
 .header {
   padding: 48rpx 48rpx 24rpx;
+  background-color: var(--primary);
+  color: #ffffff;
+  transition: background-color 0.4s;
 }
 
 .header-title {
   display: block;
   font-size: 64rpx;
   font-weight: 800;
-  color: var(--text-primary);
+  color: #ffffff;
   letter-spacing: -0.03em;
 }
 
@@ -24,7 +27,7 @@
   display: block;
   font-size: 24rpx;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.8);
   margin-top: 4rpx;
 }
 
@@ -258,4 +261,54 @@
   font-size: 24rpx;
   font-weight: 700;
   color: var(--primary);
+}
+
+/* 主题选择卡片 */
+.theme-card {
+  padding: 40rpx;
+  border-radius: 64rpx;
+  margin-bottom: 40rpx;
+}
+
+.theme-header {
+  margin-bottom: 32rpx;
+}
+
+.theme-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.theme-list {
+  display: flex;
+  align-items: center;
+  gap: 32rpx;
+  overflow-x: auto;
+  padding-bottom: 8rpx;
+}
+
+.theme-btn {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 44rpx;
+  flex-shrink: 0;
+  box-shadow: 0 8rpx 24rpx rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 4rpx solid transparent;
+}
+
+.theme-btn.active {
+  transform: scale(1.1);
+  border: 4rpx solid #ffffff;
+}
+
+.active-mark {
+  color: #ffffff;
+  font-size: 36rpx;
+  font-weight: 800;
+  opacity: 0.9;
 }

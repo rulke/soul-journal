@@ -1,4 +1,4 @@
-<view class="page fade-in" style="padding-top: {{statusBarHeight + 10}}px;">
+<view class="page fade-in" style="{{themeStyle}}; padding-top: {{statusBarHeight + 10}}px;">
   <!-- 头部 -->
   <view class="header">
     <text class="header-title">我的</text>
@@ -78,6 +78,25 @@
       </view>
       <view class="word-badge">
         <text class="word-text">"{{mostUsedWord}}"</text>
+      </view>
+    </view>
+
+    <!-- 外观设置 -->
+    <view class="theme-card glass shadow-xl">
+      <view class="theme-header">
+        <text class="theme-title">外观主题</text>
+      </view>
+      <view class="theme-list">
+        <view 
+          wx:for="{{themes}}" 
+          wx:key="id" 
+          class="theme-btn {{currentThemeId === item.id ? 'active' : ''}}"
+          style="background-color: {{item.primary}};"
+          data-id="{{item.id}}"
+          bindtap="onChangeTheme"
+        >
+          <view wx:if="{{currentThemeId === item.id}}" class="active-mark">✓</view>
+        </view>
       </view>
     </view>
   </view>

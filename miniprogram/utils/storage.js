@@ -96,7 +96,14 @@ function updateEntry(id, data) {
 }
 
 /**
- * 删除日记
+ * 放飞（逻辑删除）日记
+ */
+function flyEntry(id) {
+    return updateEntry(id, { isFlown: true });
+}
+
+/**
+ * 物理删除日记
  */
 function deleteEntry(id) {
     const entries = getEntries();
@@ -246,6 +253,7 @@ module.exports = {
     getEntryDatesInMonth,
     addEntry,
     updateEntry,
+    flyEntry,
     deleteEntry,
     getStats,
     formatDateStr,

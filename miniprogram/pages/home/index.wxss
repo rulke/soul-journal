@@ -244,6 +244,33 @@
   color: var(--text-tertiary);
 }
 
+.empty-text {
+  font-size: 28rpx;
+  color: var(--text-tertiary);
+}
+
+.entry-item.flown {
+  opacity: 0.65;
+  border-left: 8rpx solid var(--primary);
+  background: var(--primary-light);
+}
+
+.entry-item.flown .entry-content-preview {
+  text-decoration: line-through;
+}
+
+.flown-badge {
+  position: absolute;
+  right: 24rpx;
+  top: 24rpx;
+  font-size: 20rpx;
+  color: var(--primary);
+  border: 2rpx solid var(--primary);
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+  transform: rotate(-15deg);
+}
+
 /* FAB 按钮 */
 .fab-wrapper {
   position: fixed;

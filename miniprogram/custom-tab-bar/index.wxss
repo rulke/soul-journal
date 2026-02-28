@@ -44,9 +44,9 @@
 }
 
 .tab-item.active {
-  background-color: #4B0082;
+  background-color: var(--primary);
   padding: 22rpx 36rpx;
-  box-shadow: 0 8rpx 24rpx rgba(75, 0, 130, 0.3);
+  box-shadow: 0 8rpx 24rpx var(--primary-shadow);
 }
 
 /* 未选中的 Tab 也显示文字 */
