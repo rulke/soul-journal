@@ -5,41 +5,13 @@
       <view class="icon icon-close"></view>
     </view>
     <text class="nav-title">新日记</text>
-    <view
-      class="nav-btn save-btn"
-      bindtap="onSave"
-    >
+    <view class="nav-btn save-btn" bindtap="onSave">
       <view class="icon icon-save"></view>
     </view>
   </view>
 
   <!-- 编辑区域 -->
-  <view class="editor">
-    <!-- 内容 -->
-
-    <!-- 心情 + 图片 -->
-    <view class="mood-row">
-      <view class="mood-picker glass">
-        <view class="mood-list">
-          <view
-            wx:for="{{moods}}"
-            wx:key="value"
-            class="mood-item {{mood === item.value ? 'selected' : ''}}"
-            data-mood="{{item.value}}"
-            bindtap="onMoodSelect"
-          >
-            <view class="icon {{item.icon}} mood-emoji"></view>
-          </view>
-        </view>
-      </view>
-      <view
-        class="image-btn {{imagePath ? 'has-image' : ''}} glass"
-        bindtap="onChooseImage"
-      >
-        <view class="icon icon-image image-icon"></view>
-      </view>
-    </view>
-
+  <view class="editor" style="padding-bottom: {{toolbarHeight}}px;">
     <!-- 图片预览 -->
     <view wx:if="{{imagePath}}" class="image-preview">
       <image class="preview-img" src="{{imagePath}}" mode="aspectFill" />
@@ -48,14 +20,153 @@
       </view>
     </view>
 
-    <!-- 内容 -->
+    <!-- 内容输入 -->
     <textarea
       class="content-input"
+      style="font-size: {{fontSize}}rpx; color: {{fontColor}};"
       placeholder="记录下您的想法..."
       placeholder-style="color: var(--text-tertiary);"
       bindinput="onContentInput"
       auto-height
       maxlength="-1"
+      adjust-position="{{false}}"
+      bindfocus="onTextareaFocus"
+      bindblur="onTextareaBlur"
     />
+  </view>
+
+  <!-- 底部工具栏 -->
+  <view class="toolbar-wrapper" style="bottom: {{keyboardHeight}}px;">
+    <!-- 工具栏图标行 -->
+    <view class="toolbar-icons">
+      <view class="toolbar-item {{activePanel === 'font' ? 'active' : ''}}" bindtap="onTogglePanel" data-panel="font">
+        <text class="toolbar-label">Aa</text>
+      </view>
+      <view class="toolbar-item {{activePanel === 'mood' ? 'active' : ''}}" bindtap="onTogglePanel" data-panel="mood">
+        <view class="icon icon-smile toolbar-icon"></view>
+      </view>
+      <view class="toolbar-item {{activePanel === 'image' ? 'active' : ''}}" bindtap="onTogglePanel" data-panel="image">
+        <view class="icon icon-image toolbar-icon"></view>
+      </view>
+      <view class="toolbar-item {{activePanel === 'paper' ? 'active' : ''}}" bindtap="onTogglePanel" data-panel="paper">
+        <view class="icon icon-file toolbar-icon"></view>
+      </view>
+    </view>
+
+    <!-- 字体设置面板 -->
+    <view class="panel font-panel" wx:if="{{activePanel === 'font'}}">
+      <view class="panel-section">
+        <view class="panel-row">
+          <view class="panel-label-row">
+            <view class="icon icon-type panel-label-icon"></view>
+            <text class="panel-label">字体大小</text>
+          </view>
+        </view>
+        <view class="font-slider-row">
+          <text class="font-size-hint small">A</text>
+          <slider
+            class="font-slider"
+            min="24"
+            max="48"
+            step="2"
+            value="{{fontSizeValue}}"
+            activeColor="{{themeColor}}"
+            block-size="20"
+            bindchange="onFontSizeChange"
+          />
+          <text class="font-size-hint large">A</text>
+        </view>
+      </view>
+
+      <view class="panel-divider"></view>
+
+      <view class="panel-section">
+        <view class="panel-label-row">
+          <view class="icon icon-palette panel-label-icon"></view>
+          <text class="panel-label">字体颜色</text>
+        </view>
+        <view class="color-grid">
+          <view
+            wx:for="{{fontColors}}"
+            wx:key="*this"
+            class="color-dot {{fontColor === item ? 'selected' : ''}}"
+            style="background: {{item}};"
+            data-color="{{item}}"
+            bindtap="onFontColorChange"
+          >
+            <text wx:if="{{fontColor === item}}" class="color-check">✓</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 心情选择面板 -->
+    <view class="panel mood-panel" wx:if="{{activePanel === 'mood'}}">
+      <text class="panel-label">选择今日心情</text>
+      <view class="mood-grid">
+        <view
+          wx:for="{{moods}}"
+          wx:key="value"
+          class="mood-option {{mood === item.value ? 'selected' : ''}}"
+          data-mood="{{item.value}}"
+          bindtap="onMoodSelect"
+        >
+          <view class="icon {{item.icon}} mood-icon-large"></view>
+          <text class="mood-name">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 图片面板 -->
+    <view class="panel image-panel" wx:if="{{activePanel === 'image'}}">
+      <view class="image-actions">
+        <view class="image-action-btn" bindtap="onChooseImage">
+          <view class="icon icon-image image-action-icon"></view>
+          <text class="image-action-text">从相册选择</text>
+        </view>
+        <view class="image-action-btn" bindtap="onTakePhoto">
+          <view class="icon icon-camera image-action-icon"></view>
+          <text class="image-action-text">拍照</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 信纸选择面板 -->
+    <view class="panel paper-panel" wx:if="{{activePanel === 'paper'}}">
+      <view class="paper-tabs">
+        <text class="paper-tab {{paperTab === 'system' ? 'active' : ''}}" bindtap="onPaperTab" data-tab="system">系统</text>
+        <text class="paper-tab {{paperTab === 'custom' ? 'active' : ''}}" bindtap="onPaperTab" data-tab="custom">自定义</text>
+      </view>
+      <scroll-view scroll-x class="paper-scroll">
+        <block wx:if="{{paperTab === 'system'}}">
+          <view
+            wx:for="{{systemPapers}}"
+            wx:key="id"
+            class="paper-card {{selectedPaper === item.id ? 'selected' : ''}}"
+            style="background: {{item.bg}};"
+            data-id="{{item.id}}"
+            bindtap="onSelectPaper"
+          >
+            <text class="paper-name">{{item.name}}</text>
+          </view>
+        </block>
+        <block wx:if="{{paperTab === 'custom'}}">
+          <view class="paper-card paper-upload" bindtap="onUploadPaper">
+            <text class="paper-upload-icon">+</text>
+            <text class="paper-upload-text">上传</text>
+          </view>
+          <view
+            wx:for="{{customPapers}}"
+            wx:key="*this"
+            class="paper-card {{selectedPaper === 'custom-' + index ? 'selected' : ''}}"
+            data-id="custom-{{index}}"
+            data-src="{{item}}"
+            bindtap="onSelectCustomPaper"
+          >
+            <image class="paper-thumb" src="{{item}}" mode="aspectFill" />
+          </view>
+        </block>
+      </scroll-view>
+    </view>
   </view>
 </view>
