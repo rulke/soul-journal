@@ -15,7 +15,6 @@ Page({
             { value: 4, icon: 'icon-smile' },
             { value: 5, icon: 'icon-laugh' },
         ],
-        canSave: false,
     },
 
     onLoad() {
@@ -28,16 +27,8 @@ Page({
     },
 
     onContentInput(e) {
-        // 静默存储内容，不触发视图渲染（避免打断原生输入法）
+        // 纯内存赋值，不调用 setData，彻底避免任何 DOM 重渲染导致 textarea 失焦
         this.data.content = e.detail.value;
-        // 延迟更新按钮状态，防止 DOM 重渲染导致 textarea 失焦
-        if (this._canSaveTimer) clearTimeout(this._canSaveTimer);
-        this._canSaveTimer = setTimeout(() => {
-            const canSave = e.detail.value.trim().length > 0;
-            if (this.data.canSave !== canSave) {
-                this.setData({ canSave });
-            }
-        }, 150);
     },
 
     onMoodSelect(e) {

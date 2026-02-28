@@ -6,7 +6,7 @@
     </view>
     <text class="nav-title">新日记</text>
     <view
-      class="nav-btn save-btn {{canSave ? '' : 'disabled'}}"
+      class="nav-btn save-btn"
       bindtap="onSave"
     >
       <view class="icon icon-save"></view>

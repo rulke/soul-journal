@@ -246,3 +246,26 @@
   font-size: 24rpx;
   color: var(--text-tertiary);
 }
+
+/* 已放飞状态 */
+.entry-card.flown {
+  opacity: 0.6;
+}
+
+.entry-card.flown .entry-excerpt {
+  text-decoration: line-through;
+}
+
+.flown-badge {
+  position: absolute;
+  right: 32rpx;
+  top: 32rpx;
+  font-size: 20rpx;
+  color: #ffffff;
+  border: 2rpx solid rgba(255,255,255,0.8);
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  transform: rotate(-15deg);
+  z-index: 3;
+  background: var(--primary);
+}
