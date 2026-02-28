@@ -40,6 +40,15 @@ const THEMES = [
         primaryShadow: 'rgba(251, 146, 60, 0.3)',
         gradientStart: 'rgba(251, 146, 60, 0.25)',
         gradientEnd: 'rgba(251, 146, 60, 0)',
+    },
+    {
+        id: 'blue',
+        name: '天空蓝',
+        primary: '#38BDF8',
+        primaryLight: 'rgba(56, 189, 248, 0.12)',
+        primaryShadow: 'rgba(56, 189, 248, 0.3)',
+        gradientStart: 'rgba(56, 189, 248, 0.25)',
+        gradientEnd: 'rgba(56, 189, 248, 0)',
     }
 ];
 

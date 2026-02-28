@@ -47,12 +47,61 @@ Page({
 
     _refreshStats() {
         const stats = storage.getStats();
+
+        // 动态计算心情趋势标签
+        let moodTrend = '—';
+        let moodArrow = '→';
+        if (stats.moodData && stats.moodData.length >= 2) {
+            const validMoods = stats.moodData.filter(d => d.value > 0);
+            if (validMoods.length >= 2) {
+                const recent = validMoods.slice(-3);
+                const earlier = validMoods.slice(0, Math.max(1, validMoods.length - 3));
+                const avgRecent = recent.reduce((s, d) => s + d.value, 0) / recent.length;
+                const avgEarlier = earlier.reduce((s, d) => s + d.value, 0) / earlier.length;
+                const diff = avgRecent - avgEarlier;
+                if (diff > 0.5) { moodTrend = '上升'; moodArrow = '↗'; }
+                else if (diff < -0.5) { moodTrend = '下降'; moodArrow = '↘'; }
+                else { moodTrend = '稳定'; moodArrow = '→'; }
+            } else if (validMoods.length === 1) {
+                moodTrend = '刚开始'; moodArrow = '✨';
+            }
+        }
+
+        // 动态计算日记增长率（本周 vs 上周）
+        const allEntries = storage.getEntries();
+        const now = new Date();
+        let thisWeekCount = 0;
+        let lastWeekCount = 0;
+        allEntries.forEach(entry => {
+            const d = new Date(entry.date);
+            const daysDiff = Math.floor((now - d) / 86400000);
+            if (daysDiff < 7) thisWeekCount++;
+            else if (daysDiff < 14) lastWeekCount++;
+        });
+        let growthText = '新手';
+        if (lastWeekCount > 0) {
+            const pct = Math.round(((thisWeekCount - lastWeekCount) / lastWeekCount) * 100);
+            growthText = pct >= 0 ? `+${pct}%` : `${pct}%`;
+        } else if (thisWeekCount > 0) {
+            growthText = '新增';
+        }
+
+        // 动态计算连续打卡状态
+        let streakLabel = '加油';
+        if (stats.streak >= 7) streakLabel = '火力全开';
+        else if (stats.streak >= 3) streakLabel = '活跃';
+        else if (stats.streak >= 1) streakLabel = '保持';
+
         this.setData({
             totalEntries: stats.totalEntries,
             streak: stats.streak,
             mostUsedWord: stats.mostUsedWord,
             moodData: stats.moodData,
             hasData: stats.totalEntries > 0,
+            moodTrend,
+            moodArrow,
+            growthText,
+            streakLabel,
         });
 
         // 重新绘制图表

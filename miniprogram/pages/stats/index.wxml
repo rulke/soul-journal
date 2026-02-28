@@ -14,8 +14,8 @@
           <text class="chart-sub">最近7天</text>
         </view>
         <view class="chart-badge">
-          <text class="badge-arrow">↗</text>
-          <text class="badge-label">稳定</text>
+          <text class="badge-arrow">{{moodArrow}}</text>
+          <text class="badge-label">{{moodTrend}}</text>
         </view>
       </view>
 
@@ -41,7 +41,7 @@
             <view class="icon icon-book stat-icon"></view>
           </view>
           <view class="stat-change green">
-            <text class="change-text">+5%</text>
+            <text class="change-text">{{growthText}}</text>
           </view>
         </view>
         <view class="stat-bottom">
@@ -57,7 +57,7 @@
             <view class="icon icon-flame stat-icon"></view>
           </view>
           <view class="stat-change orange-badge">
-            <text class="change-text">活跃</text>
+            <text class="change-text">{{streakLabel}}</text>
           </view>
         </view>
         <view class="stat-bottom">
