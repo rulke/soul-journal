@@ -45,31 +45,39 @@
   <view class="selected-section">
     <text class="section-label">已选日记</text>
 
-    <view wx:if="{{selectedEntry}}" class="entry-card shadow-xl {{selectedEntry.isFlown ? 'flown' : ''}}" data-id="{{selectedEntry.id}}" bindtap="onViewEntry" bindlongpress="onDeleteEntry">
-      <image
-        wx:if="{{selectedEntry.imagePath}}"
-        class="entry-bg"
-        src="{{selectedEntry.imagePath}}"
-        mode="aspectFill"
-      />
-      <image
-        wx:else
-        class="entry-bg"
-        src="https://picsum.photos/seed/journal/800/600"
-        mode="aspectFill"
-      />
-      <view class="entry-overlay"></view>
-
-      <view class="entry-date-badge">
-        <text class="badge-icon">🗓</text>
-        <text class="badge-text">{{selectedEntry.date}}</text>
+    <block wx:if="{{selectedEntries.length > 0}}">
+      <view
+        wx:for="{{selectedEntries}}"
+        wx:key="id"
+        class="entry-card shadow-xl {{item.isFlown ? 'flown' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="{{item.isFlown ? '' : 'onViewEntry'}}"
+        bindlongpress="{{item.isFlown ? '' : 'onDeleteEntry'}}"
+        style="margin-bottom: 24rpx;"
+      >
+        <image
+          wx:if="{{item.imagePath}}"
+          class="entry-bg"
+          src="{{item.imagePath}}"
+          mode="aspectFill"
+        />
+        <image
+          wx:else
+          class="entry-bg"
+          src="https://picsum.photos/seed/journal/800/600"
+          mode="aspectFill"
+        />
+        <view class="entry-overlay"></view>
+        <view class="entry-date-badge">
+          <text class="badge-icon">🗓</text>
+          <text class="badge-text">{{item.date}}</text>
+        </view>
+        <text wx:if="{{item.isFlown}}" class="flown-badge">已放飞</text>
+        <view class="entry-content">
+          <text class="entry-excerpt">{{item.content}}</text>
+        </view>
       </view>
-      <text wx:if="{{selectedEntry.isFlown}}" class="flown-badge">已放飞</text>
-
-      <view class="entry-content">
-        <text class="entry-excerpt">{{selectedEntry.content}}</text>
-      </view>
-    </view>
+    </block>
 
     <view wx:else class="empty-card">
       <text class="empty-text">这一天没有记录</text>

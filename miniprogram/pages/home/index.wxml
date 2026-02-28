@@ -41,8 +41,8 @@
         wx:key="id"
         class="entry-item glass shadow-md {{item.isFlown ? 'flown' : ''}}"
         data-id="{{item.id}}"
-        bindtap="onViewEntry"
-        bindlongpress="onDeleteEntry"
+        bindtap="{{item.isFlown ? '' : 'onViewEntry'}}"
+        bindlongpress="{{item.isFlown ? '' : 'onDeleteEntry'}}"
       >
         <view class="icon {{item.moodIcon}} entry-mood"></view>
         <view class="entry-info">

@@ -53,10 +53,10 @@
       class="content-input"
       placeholder="记录下您的想法..."
       placeholder-style="color: var(--text-tertiary);"
-      value="{{content}}"
       bindinput="onContentInput"
       auto-height
       maxlength="-1"
+      focus="{{true}}"
     />
   </view>
 </view>

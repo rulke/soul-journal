@@ -11,7 +11,7 @@ Page({
         weekdays: [],
         calendarDays: [],
         selectedDate: '',
-        selectedEntry: null,
+        selectedEntries: [],
         entryDates: [],
         today: '',
     },
@@ -69,7 +69,7 @@ Page({
 
         this.setData({
             selectedDate: date,
-            selectedEntry: entries.length > 0 ? entries[0] : null,
+            selectedEntries: entries,
             calendarDays: newCalendarDays,
         });
     },
@@ -124,7 +124,7 @@ Page({
             monthTitle: dateUtil.formatMonthCN(currentYear, currentMonth),
             calendarDays: enrichedDays,
             entryDates,
-            selectedEntry: entries.length > 0 ? entries[0] : null,
+            selectedEntries: entries,
         });
     },
 

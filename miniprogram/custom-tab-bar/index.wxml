@@ -4,7 +4,7 @@
       wx:for="{{list}}"
       wx:key="pagePath"
       class="tab-item {{selected == index ? 'active' : ''}}"
-      style="{{selected == index ? 'background-color: #FF8CB3;' : ''}}"
+      style="{{selected == index ? 'background-color: ' + themeColor + ';' : ''}}"
       data-index="{{index}}"
       bindtap="switchTab"
     >

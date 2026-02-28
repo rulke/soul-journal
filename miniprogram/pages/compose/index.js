@@ -28,10 +28,16 @@ Page({
     },
 
     onContentInput(e) {
-        this.setData({
-            content: e.detail.value,
-            canSave: e.detail.value.trim().length > 0,
-        });
+        // 静默存储内容，不触发视图渲染（避免打断原生输入法）
+        this.data.content = e.detail.value;
+        // 延迟更新按钮状态，防止 DOM 重渲染导致 textarea 失焦
+        if (this._canSaveTimer) clearTimeout(this._canSaveTimer);
+        this._canSaveTimer = setTimeout(() => {
+            const canSave = e.detail.value.trim().length > 0;
+            if (this.data.canSave !== canSave) {
+                this.setData({ canSave });
+            }
+        }, 150);
     },
 
     onMoodSelect(e) {

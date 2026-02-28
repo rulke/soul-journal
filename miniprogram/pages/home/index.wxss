@@ -209,6 +209,7 @@
 }
 
 .entry-item {
+  position: relative;
   display: flex;
   align-items: center;
   padding: 28rpx 32rpx;
