@@ -19,11 +19,13 @@ Page({
 
     onLoad() {
         const app = getApp();
-        this.setData({ statusBarHeight: app.globalData.statusBarHeight });
-    },
-
-    onShow() {
-        theme.applyTheme(this);
+        // 将主题和状态栏高度在同一次 setData 中完成，避免二次渲染
+        const currentTheme = theme.getCurrentTheme();
+        this.setData({
+            statusBarHeight: app.globalData.statusBarHeight,
+            themeStyle: theme.getThemeStyleString(),
+            themeColor: currentTheme.primary,
+        });
     },
 
     onContentInput(e) {
