@@ -39,17 +39,33 @@
       <view
         wx:for="{{recentEntries}}"
         wx:key="id"
-        class="entry-item glass shadow-md {{item.isFlown ? 'flown' : ''}}"
-        data-id="{{item.id}}"
-        bindtap="{{item.isFlown ? '' : 'onViewEntry'}}"
-        bindlongpress="{{item.isFlown ? '' : 'onDeleteEntry'}}"
+        class="swipe-wrapper"
       >
-        <view class="icon {{item.moodIcon}} entry-mood"></view>
-        <view class="entry-info">
-          <text class="entry-content-preview">{{item.content}}</text>
-          <text class="entry-date">{{item.date}}</text>
+        <view
+          class="swipe-inner"
+          style="transform: translateX({{item.swipeX || 0}}px);"
+          data-index="{{index}}"
+          bindtouchstart="onSwipeStart"
+          bindtouchmove="onSwipeMove"
+          bindtouchend="onSwipeEnd"
+        >
+          <view
+            class="entry-item glass shadow-md {{item.isFlown ? 'flown' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="{{item.isFlown ? '' : 'onViewEntry'}}"
+            bindlongpress="{{item.isFlown ? '' : 'onDeleteEntry'}}"
+          >
+            <view class="icon {{item.moodIcon}} entry-mood"></view>
+            <view class="entry-info">
+              <text class="entry-content-preview">{{item.content}}</text>
+              <text class="entry-date">{{item.date}}</text>
+            </view>
+            <text wx:if="{{item.isFlown}}" class="flown-badge">已放飞</text>
+          </view>
         </view>
-        <text wx:if="{{item.isFlown}}" class="flown-badge">已放飞</text>
+        <view class="delete-action" data-id="{{item.id}}" bindtap="onHardDelete">
+          <text class="delete-text">删除</text>
+        </view>
       </view>
     </view>
 

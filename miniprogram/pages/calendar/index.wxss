@@ -165,6 +165,38 @@
 }
 
 /* 日记预览卡片 */
+.swipe-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 48rpx;
+}
+
+.swipe-inner {
+  position: relative;
+  z-index: 2;
+  background: var(--bg);
+  transition: transform 0.2s ease;
+}
+
+.delete-action {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 160rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FF4757;
+  border-radius: 0 48rpx 48rpx 0;
+}
+
+.delete-text {
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
 .entry-card {
   position: relative;
   border-radius: 48rpx;

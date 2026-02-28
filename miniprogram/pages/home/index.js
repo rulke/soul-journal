@@ -67,4 +67,49 @@ Page({
             }
         });
     },
+
+    // 左滑手势
+    onSwipeStart(e) {
+        this._touchStartX = e.changedTouches[0].clientX;
+        this._touchStartY = e.changedTouches[0].clientY;
+        this._swiping = false;
+    },
+
+    onSwipeMove(e) {
+        const dx = e.changedTouches[0].clientX - this._touchStartX;
+        const dy = e.changedTouches[0].clientY - this._touchStartY;
+        // 只在水平滑动距离大于垂直时才触发
+        if (Math.abs(dx) < Math.abs(dy)) return;
+        this._swiping = true;
+        const index = e.currentTarget.dataset.index;
+        const swipeX = Math.max(Math.min(dx, 0), -80);
+        const key = `recentEntries[${index}].swipeX`;
+        this.setData({ [key]: swipeX });
+    },
+
+    onSwipeEnd(e) {
+        const index = e.currentTarget.dataset.index;
+        const dx = e.changedTouches[0].clientX - this._touchStartX;
+        const key = `recentEntries[${index}].swipeX`;
+        // 滑动超过 40px 则卡在删除位置，否则弹回
+        this.setData({ [key]: dx < -40 ? -80 : 0 });
+    },
+
+    onHardDelete(e) {
+        const id = e.currentTarget.dataset.id;
+        wx.showModal({
+            title: '彻底删除',
+            content: '此操作不可恢复，确定要永久删除这篇日记吗？',
+            confirmText: '删除',
+            confirmColor: '#FF4757',
+            success: (res) => {
+                if (res.confirm) {
+                    if (storage.deleteEntry(id)) {
+                        wx.showToast({ title: '已删除', icon: 'success' });
+                        this._refreshData();
+                    }
+                }
+            }
+        });
+    },
 });

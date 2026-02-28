@@ -49,32 +49,48 @@
       <view
         wx:for="{{selectedEntries}}"
         wx:key="id"
-        class="entry-card shadow-xl {{item.isFlown ? 'flown' : ''}}"
-        data-id="{{item.id}}"
-        bindtap="{{item.isFlown ? '' : 'onViewEntry'}}"
-        bindlongpress="{{item.isFlown ? '' : 'onDeleteEntry'}}"
+        class="swipe-wrapper"
         style="margin-bottom: 24rpx;"
       >
-        <image
-          wx:if="{{item.imagePath}}"
-          class="entry-bg"
-          src="{{item.imagePath}}"
-          mode="aspectFill"
-        />
-        <image
-          wx:else
-          class="entry-bg"
-          src="https://picsum.photos/seed/journal/800/600"
-          mode="aspectFill"
-        />
-        <view class="entry-overlay"></view>
-        <view class="entry-date-badge">
-          <text class="badge-icon">🗓</text>
-          <text class="badge-text">{{item.date}}</text>
+        <view
+          class="swipe-inner"
+          style="transform: translateX({{item.swipeX || 0}}px);"
+          data-index="{{index}}"
+          bindtouchstart="onCardSwipeStart"
+          bindtouchmove="onCardSwipeMove"
+          bindtouchend="onCardSwipeEnd"
+        >
+          <view
+            class="entry-card shadow-xl {{item.isFlown ? 'flown' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="{{item.isFlown ? '' : 'onViewEntry'}}"
+            bindlongpress="{{item.isFlown ? '' : 'onDeleteEntry'}}"
+          >
+            <image
+              wx:if="{{item.imagePath}}"
+              class="entry-bg"
+              src="{{item.imagePath}}"
+              mode="aspectFill"
+            />
+            <image
+              wx:else
+              class="entry-bg"
+              src="https://picsum.photos/seed/journal/800/600"
+              mode="aspectFill"
+            />
+            <view class="entry-overlay"></view>
+            <view class="entry-date-badge">
+              <text class="badge-icon">🗓</text>
+              <text class="badge-text">{{item.date}}</text>
+            </view>
+            <text wx:if="{{item.isFlown}}" class="flown-badge">已放飞</text>
+            <view class="entry-content">
+              <text class="entry-excerpt">{{item.content}}</text>
+            </view>
+          </view>
         </view>
-        <text wx:if="{{item.isFlown}}" class="flown-badge">已放飞</text>
-        <view class="entry-content">
-          <text class="entry-excerpt">{{item.content}}</text>
+        <view class="delete-action" data-id="{{item.id}}" bindtap="onHardDelete">
+          <text class="delete-text">删除</text>
         </view>
       </view>
     </block>

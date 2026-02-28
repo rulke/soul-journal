@@ -150,4 +150,45 @@ Page({
             }
         });
     },
+
+    // 卡片左滑手势
+    onCardSwipeStart(e) {
+        this._touchStartX = e.changedTouches[0].clientX;
+        this._touchStartY = e.changedTouches[0].clientY;
+    },
+
+    onCardSwipeMove(e) {
+        const dx = e.changedTouches[0].clientX - this._touchStartX;
+        const dy = e.changedTouches[0].clientY - this._touchStartY;
+        if (Math.abs(dx) < Math.abs(dy)) return;
+        const index = e.currentTarget.dataset.index;
+        const swipeX = Math.max(Math.min(dx, 0), -80);
+        const key = `selectedEntries[${index}].swipeX`;
+        this.setData({ [key]: swipeX });
+    },
+
+    onCardSwipeEnd(e) {
+        const index = e.currentTarget.dataset.index;
+        const dx = e.changedTouches[0].clientX - this._touchStartX;
+        const key = `selectedEntries[${index}].swipeX`;
+        this.setData({ [key]: dx < -40 ? -80 : 0 });
+    },
+
+    onHardDelete(e) {
+        const id = e.currentTarget.dataset.id;
+        wx.showModal({
+            title: '彻底删除',
+            content: '此操作不可恢复，确定要永久删除这篇日记吗？',
+            confirmText: '删除',
+            confirmColor: '#FF4757',
+            success: (res) => {
+                if (res.confirm) {
+                    if (storage.deleteEntry(id)) {
+                        wx.showToast({ title: '已删除', icon: 'success' });
+                        this._refreshCalendar();
+                    }
+                }
+            }
+        });
+    },
 });
