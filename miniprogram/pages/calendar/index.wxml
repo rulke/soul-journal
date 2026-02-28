@@ -6,13 +6,15 @@
   </view>
 
   <!-- 日历卡片 -->
-  <view class="calendar-card glass shadow-xl">
+  <view class="calendar-card glass shadow-xl" bindtouchstart="onTouchStart" bindtouchend="onTouchEnd">
     <!-- 月份切换 -->
     <view class="month-nav">
       <view class="month-arrow" bindtap="prevMonth">
         <text class="arrow-text">‹</text>
       </view>
-      <text class="month-title">{{monthTitle}}</text>
+      <picker mode="date" fields="month" value="{{currentYear}}-{{currentMonth < 10 ? '0'+currentMonth : currentMonth}}" bindchange="onMonthChange">
+        <text class="month-title">{{monthTitle}} ▾</text>
+      </picker>
       <view class="month-arrow" bindtap="nextMonth">
         <text class="arrow-text">›</text>
       </view>

@@ -59,10 +59,43 @@ Page({
         if (!isCurrentMonth) return;
 
         const entries = storage.getEntriesByDate(date);
+
+        const newCalendarDays = this.data.calendarDays.map(day => ({
+            ...day,
+            isSelected: day.date === date
+        }));
+
         this.setData({
             selectedDate: date,
             selectedEntry: entries.length > 0 ? entries[0] : null,
+            calendarDays: newCalendarDays,
         });
+    },
+
+    onTouchStart(e) {
+        this.touchStartX = e.changedTouches[0].clientX;
+    },
+
+    onTouchEnd(e) {
+        if (this.touchStartX == null) return;
+        const touchEndX = e.changedTouches[0].clientX;
+        const diff = touchEndX - this.touchStartX;
+
+        if (diff > 50) {
+            this.prevMonth();
+        } else if (diff < -50) {
+            this.nextMonth();
+        }
+        this.touchStartX = null;
+    },
+
+    onMonthChange(e) {
+        const parts = e.detail.value.split('-');
+        this.setData({
+            currentYear: parseInt(parts[0], 10),
+            currentMonth: parseInt(parts[1], 10),
+        });
+        this._refreshCalendar();
     },
 
     _refreshCalendar() {
