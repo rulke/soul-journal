@@ -8,7 +8,7 @@
     <view class="nav-btn placeholder"></view>
   </view>
 
-  <view class="detail-container fade-in">
+  <view class="detail-container fade-in" style="{{entry.paperBgStyle}}">
     <view class="detail-header">
       <view class="icon {{entry.moodIcon}} detail-mood"></view>
       <text class="detail-date">{{entry.date}} {{entry.time || ''}} {{entry.weekday || ''}}</text>
@@ -16,7 +16,7 @@
     
     <image wx:if="{{entry.imagePath}}" class="detail-image" src="{{entry.imagePath}}" mode="aspectFill"></image>
     
-    <view class="detail-content">
+    <view class="detail-content" style="font-size: {{entry.fontSize}}rpx; color: {{entry.fontColor}}; font-family: {{entry.fontFamilyCss}};">
       <text>{{entry.content}}</text>
     </view>
   </view>

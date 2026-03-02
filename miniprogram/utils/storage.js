@@ -78,6 +78,10 @@ function addEntry(entry) {
         content: entry.content,
         mood: entry.mood || 3,
         imagePath: entry.imagePath || '',
+        fontSize: entry.fontSize || 32,
+        fontColor: entry.fontColor || '#333333',
+        fontFamily: entry.fontFamily || 'default',
+        paper: entry.paper || 'default',
         createdAt: now.toISOString(),
     };
     entries.push(newEntry);

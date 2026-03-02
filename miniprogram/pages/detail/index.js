@@ -2,6 +2,24 @@ const storage = require('../../utils/storage');
 const util = require('../../utils/util');
 const theme = require('../../utils/theme');
 
+const FONT_FAMILY_MAP = {
+    default: '',
+    serif: 'SimSun, STSong, serif',
+    kai: 'KaiTi, STKaiti, serif',
+    fangsong: 'FangSong, STFangsong, serif',
+    rounded: '"PingFang SC", "Microsoft YaHei", sans-serif',
+};
+
+const PAPER_BG_MAP = {
+    default: '',
+    warm: 'background: linear-gradient(180deg, #FFF8E7, #FFECB3);',
+    mint: 'background: linear-gradient(180deg, #E8F5E9, #C8E6C9);',
+    sky: 'background: linear-gradient(180deg, #E3F2FD, #BBDEFB);',
+    lavender: 'background: linear-gradient(180deg, #F3E5F5, #E1BEE7);',
+    peach: 'background: linear-gradient(180deg, #FCE4EC, #F8BBD0);',
+    night: 'background: linear-gradient(180deg, #263238, #37474F);',
+};
+
 Page({
     data: {
         statusBarHeight: 0,
@@ -25,6 +43,11 @@ Page({
                     const d = entry.createdAt ? new Date(entry.createdAt) : new Date(entry.date);
                     entry.weekday = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][d.getDay()];
                 }
+                // 映射字体和信纸样式
+                entry.fontFamilyCss = FONT_FAMILY_MAP[entry.fontFamily] || '';
+                entry.paperBgStyle = PAPER_BG_MAP[entry.paper] || '';
+                entry.fontSize = entry.fontSize || 32;
+                entry.fontColor = entry.fontColor || '#333333';
                 this.setData({ entry });
             } else {
                 wx.showToast({ title: '日记不存在', icon: 'error' });

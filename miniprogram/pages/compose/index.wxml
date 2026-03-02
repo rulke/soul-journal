@@ -11,7 +11,7 @@
   </view>
 
   <!-- 编辑区域 -->
-  <view class="editor" style="padding-bottom: {{toolbarHeight}}px;">
+  <view class="editor" style="padding-bottom: {{toolbarHeight}}px; {{paperBg}}">
     <!-- 图片预览 -->
     <view wx:if="{{imagePath}}" class="image-preview">
       <image class="preview-img" src="{{imagePath}}" mode="aspectFill" />
@@ -23,7 +23,7 @@
     <!-- 内容输入 -->
     <textarea
       class="content-input"
-      style="font-size: {{fontSize}}rpx; color: {{fontColor}};"
+      style="font-size: {{fontSize}}rpx; color: {{fontColor}}; font-family: {{fontFamilyCss}};"
       placeholder="记录下您的想法..."
       placeholder-style="color: var(--text-tertiary);"
       bindinput="onContentInput"
@@ -61,6 +61,9 @@
             <view class="icon icon-type panel-label-icon"></view>
             <text class="panel-label">字体大小</text>
           </view>
+          <view class="font-select-btn" bindtap="onSelectFont">
+            <text class="font-select-text">选择字体</text>
+          </view>
         </view>
         <view class="font-slider-row">
           <text class="font-size-hint small">A</text>
@@ -85,20 +88,27 @@
           <view class="icon icon-palette panel-label-icon"></view>
           <text class="panel-label">字体颜色</text>
         </view>
-        <view class="color-grid">
-          <view
-            wx:for="{{fontColors}}"
-            wx:key="*this"
-            class="color-dot {{fontColor === item ? 'selected' : ''}}"
-            style="background: {{item}};"
-            data-color="{{item}}"
-            bindtap="onFontColorChange"
-          >
-            <text wx:if="{{fontColor === item}}" class="color-check">✓</text>
-          </view>
+        <view class="color-grid-wrapper">
+          <scroll-view scroll-x class="color-scroll">
+            <view class="color-row">
+              <view
+                wx:for="{{fontColors}}"
+                wx:key="*this"
+                class="color-dot {{fontColor === item ? 'selected' : ''}}"
+                style="background: {{item}};"
+                data-color="{{item}}"
+                bindtap="onFontColorChange"
+              >
+                <view wx:if="{{fontColor === item}}" class="color-check-mark">
+                  <text class="color-check">✓</text>
+                </view>
+              </view>
+            </view>
+          </scroll-view>
         </view>
       </view>
     </view>
+
 
     <!-- 心情选择面板 -->
     <view class="panel mood-panel" wx:if="{{activePanel === 'mood'}}">

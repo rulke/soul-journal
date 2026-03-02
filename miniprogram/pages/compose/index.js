@@ -2,6 +2,15 @@ const storage = require('../../utils/storage');
 const { compressImage, saveImageToLocal } = require('../../utils/util');
 const theme = require('../../utils/theme');
 
+// 字体 ID → CSS font-family 映射
+const FONT_FAMILY_MAP = {
+    default: '',
+    serif: 'SimSun, STSong, serif',
+    kai: 'KaiTi, STKaiti, serif',
+    fangsong: 'FangSong, STFangsong, serif',
+    rounded: '"PingFang SC", "Microsoft YaHei", sans-serif',
+};
+
 Page({
     data: {
         statusBarHeight: 0,
@@ -23,17 +32,26 @@ Page({
         fontSize: 32,
         fontSizeValue: 32,
         fontColor: '#333333',
+        fontFamily: 'default',
+        fontFamilyCss: '',
         fontColors: [
-            '#333333', '#5B7083', '#8B6914',
-            '#C0392B', '#E74C8B', '#9B59B6',
-            '#2980B9', '#27AE60', '#16A085',
-            '#F39C12', '#D35400', '#7F8C8D',
-            '#2C3E50', '#E91E63', '#FF5722',
-            '#795548', '#607D8B', '#000000',
+            '#333333', '#4D8B7A', '#D4A0A0', '#E8A0BF', '#C0616B',
+            '#8D6E63', '#A1887F', '#7CB342', '#00C853',
+            '#FFFFFF', '#F8BBD0', '#E91E90', '#FF4081', '#FF5252',
+            '#9E9E9E', '#66BB6A', '#26A69A', '#9CCC65',
+            '#78909C', '#B0BEC5', '#AED581', '#DCE775',
+        ],
+        fontFamilies: [
+            { id: 'default', name: '默认字体' },
+            { id: 'serif', name: '宋体' },
+            { id: 'kai', name: '楷体' },
+            { id: 'fangsong', name: '仿宋' },
+            { id: 'rounded', name: '圆体' },
         ],
         // 信纸
         paperTab: 'system',
         selectedPaper: 'default',
+        paperBg: '',
         systemPapers: [
             { id: 'default', name: '默认', bg: '#F5F6F8' },
             { id: 'warm', name: '暖阳', bg: 'linear-gradient(180deg, #FFF8E7, #FFECB3)' },
@@ -58,10 +76,7 @@ Page({
         // 监听键盘高度变化
         wx.onKeyboardHeightChange(res => {
             const height = res.height;
-            this.setData({
-                keyboardHeight: height,
-            });
-            // 键盘收起时关闭面板
+            this.setData({ keyboardHeight: height });
             if (height === 0 && this.data.activePanel) {
                 this.setData({ activePanel: '' });
             }
@@ -85,17 +100,14 @@ Page({
     },
 
     onTextareaFocus() {
-        // 聚焦时如果有面板打开则关闭
         if (this.data.activePanel) {
             this.setData({ activePanel: '' });
         }
     },
 
-    onTextareaBlur() {
-        // 不做处理，由面板按钮控制
-    },
+    onTextareaBlur() { },
 
-    // 字体设置
+    // 字体大小
     onFontSizeChange(e) {
         this.setData({
             fontSize: e.detail.value,
@@ -103,19 +115,34 @@ Page({
         });
     },
 
+    // 字体颜色
     onFontColorChange(e) {
         this.setData({
             fontColor: e.currentTarget.dataset.color,
         });
     },
 
-    // 心情选择
-    onMoodSelect(e) {
-        const mood = e.currentTarget.dataset.mood;
-        this.setData({ mood });
+    // 选择字体
+    onSelectFont() {
+        const names = this.data.fontFamilies.map(f => f.name);
+        wx.showActionSheet({
+            itemList: names,
+            success: (res) => {
+                const selected = this.data.fontFamilies[res.tapIndex];
+                this.setData({
+                    fontFamily: selected.id,
+                    fontFamilyCss: FONT_FAMILY_MAP[selected.id] || '',
+                });
+            },
+        });
     },
 
-    // 图片
+    // 心情选择
+    onMoodSelect(e) {
+        this.setData({ mood: e.currentTarget.dataset.mood });
+    },
+
+    // 图片 - 从相册
     async onChooseImage() {
         try {
             const res = await wx.chooseMedia({
@@ -133,6 +160,7 @@ Page({
         }
     },
 
+    // 图片 - 拍照
     async onTakePhoto() {
         try {
             const res = await wx.chooseMedia({
@@ -160,11 +188,22 @@ Page({
     },
 
     onSelectPaper(e) {
-        this.setData({ selectedPaper: e.currentTarget.dataset.id });
+        const id = e.currentTarget.dataset.id;
+        const paper = this.data.systemPapers.find(p => p.id === id);
+        const bg = paper ? paper.bg : '';
+        this.setData({
+            selectedPaper: id,
+            paperBg: id === 'default' ? '' : `background: ${bg};`,
+        });
     },
 
     onSelectCustomPaper(e) {
-        this.setData({ selectedPaper: e.currentTarget.dataset.id });
+        const id = e.currentTarget.dataset.id;
+        const src = e.currentTarget.dataset.src;
+        this.setData({
+            selectedPaper: id,
+            paperBg: `background-image: url(${src}); background-size: cover; background-position: center;`,
+        });
     },
 
     async onUploadPaper() {
@@ -179,6 +218,7 @@ Page({
             this.setData({
                 customPapers,
                 selectedPaper: `custom-${customPapers.length - 1}`,
+                paperBg: `background-image: url(${src}); background-size: cover; background-position: center;`,
             });
         } catch (e) {
             if (e.errMsg && e.errMsg.includes('cancel')) return;
@@ -207,6 +247,7 @@ Page({
                 imagePath: savedImagePath,
                 fontSize: this.data.fontSize,
                 fontColor: this.data.fontColor,
+                fontFamily: this.data.fontFamily,
                 paper: this.data.selectedPaper,
             });
 

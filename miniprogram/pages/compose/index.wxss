@@ -228,8 +228,32 @@
   font-size: 40rpx;
 }
 
+/* 字体选择按钮 */
+.font-select-btn {
+  padding: 10rpx 28rpx;
+  border: 2rpx solid var(--primary);
+  border-radius: 32rpx;
+}
+
+.font-select-text {
+  font-size: 24rpx;
+  color: var(--primary);
+  font-weight: 500;
+}
+
 /* 颜色网格 */
-.color-grid {
+.color-grid-wrapper {
+  background: var(--bg);
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-top: 16rpx;
+}
+
+.color-scroll {
+  white-space: nowrap;
+}
+
+.color-row {
   display: flex;
   flex-wrap: wrap;
   gap: 20rpx;
@@ -243,19 +267,48 @@
   align-items: center;
   justify-content: center;
   transition: transform 0.2s;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  position: relative;
+  flex-shrink: 0;
 }
 
 .color-dot.selected {
-  transform: scale(1.15);
-  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.2);
+  transform: scale(1.1);
+}
+
+.color-check-mark {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: inherit;
 }
 
 .color-check {
-  color: #ffffff;
   font-size: 28rpx;
   font-weight: 700;
 }
+
+/* 深色背景白字勾，浅色背景深字勾 */
+.color-dot[data-color='#333333'] .color-check,
+.color-dot[data-color='#000000'] .color-check,
+.color-dot[data-color='#78909C'] .color-check,
+.color-dot[data-color='#8D6E63'] .color-check,
+.color-dot[data-color='#C0616B'] .color-check,
+.color-dot[data-color='#4D8B7A'] .color-check {
+  color: #ffffff;
+}
+
+.color-dot[data-color='#FFFFFF'] {
+  border: 2rpx solid #E0E0E0;
+}
+
+.color-dot[data-color='#FFFFFF'] .color-check {
+  color: #333333;
+}
+
+
 
 /* ========================================
    心情面板
