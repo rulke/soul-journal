@@ -19,7 +19,11 @@ function getEntries() {
     try {
         const data = wx.getStorageSync(ENTRIES_KEY);
         const entries = data ? JSON.parse(data) : [];
-        return entries.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+        return entries.sort((a, b) => {
+            const timeA = a.createdAt ? new Date(a.createdAt).getTime() : new Date(a.date).getTime();
+            const timeB = b.createdAt ? new Date(b.createdAt).getTime() : new Date(b.date).getTime();
+            return timeB - timeA;
+        });
     } catch (e) {
         console.error('读取日记失败:', e);
         return [];

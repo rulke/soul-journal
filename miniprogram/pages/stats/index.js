@@ -90,7 +90,7 @@ Page({
 
         // 动态计算连续打卡状态
         let streakLabel = '加油';
-        if (stats.streak >= 7) streakLabel = '火力全开';
+        if (stats.streak >= 5) streakLabel = '火力全开';
         else if (stats.streak >= 3) streakLabel = '活跃';
         else if (stats.streak >= 1) streakLabel = '保持';
 

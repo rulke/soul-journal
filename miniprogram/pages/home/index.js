@@ -19,11 +19,19 @@ Page({
         hasEntries: false,
         recentEntries: [],
         statusBarHeight: 0,
+        scrollHeight: 500,
     },
 
     onLoad() {
         const app = getApp();
-        this.setData({ statusBarHeight: app.globalData.statusBarHeight });
+        const sysInfo = wx.getWindowInfo();
+        const statusBarHeight = app.globalData.statusBarHeight;
+        // 页面总高 - 状态栏 - 头部 - 标题栏 - tabBar等
+        const scrollHeight = sysInfo.windowHeight - statusBarHeight - 10 - 180 - 50 - 100;
+        this.setData({
+            statusBarHeight,
+            scrollHeight: scrollHeight > 200 ? scrollHeight : 400,
+        });
     },
 
     onShow() {
@@ -41,17 +49,23 @@ Page({
         const entries = storage.getEntries();
         this.setData({
             hasEntries: entries.length > 0,
-            recentEntries: entries.slice(0, 5).map(entry => {
+            recentEntries: entries.map(entry => {
                 const fontColor = entry.fontColor || '';
                 const paperBg = PAPER_BG_MAP[entry.paper] || '';
-
                 const fontStyle = fontColor ? `color: ${fontColor};` : '';
+
+                // 解析日期用于新布局
+                const dateParts = (entry.date || '').split('-');
+                const displayDay = dateParts[2] || '';
+                const displayYearMonth = dateParts[0] + '.' + dateParts[1];
 
                 return {
                     ...entry,
                     moodIcon: this._moodIcon(entry.mood),
                     fontStyle,
                     paperStyle: paperBg,
+                    displayDay,
+                    displayYearMonth,
                 };
             }),
         });

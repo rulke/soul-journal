@@ -3,9 +3,22 @@
    ======================================== */
 
 .page {
-  min-height: 100vh;
-  padding-bottom: 180rpx;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   box-sizing: border-box;
+}
+
+.entries-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.timeline-scroll {
+  flex: 1;
 }
 
 /* 头部 */
@@ -240,55 +253,132 @@
   font-weight: 600;
 }
 
-.entry-item {
-  position: relative;
+/* 时间线列表 */
+.timeline-list {
+  padding: 0 32rpx 200rpx;
+}
+
+.timeline-item {
   display: flex;
-  align-items: center;
-  padding: 28rpx 32rpx;
-  border-radius: 32rpx;
+  align-items: stretch;
+  margin-bottom: 0;
+  min-height: 180rpx;
 }
 
-.entry-mood {
-  font-size: 48rpx;
-  margin-right: 24rpx;
-  color: var(--primary);
+/* 左侧日期 */
+.timeline-date {
+  width: 90rpx;
+  flex-shrink: 0;
+  padding-top: 24rpx;
 }
 
-.entry-info {
-  flex: 1;
+.timeline-day-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4rpx;
+}
+
+.timeline-day {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.timeline-weekday {
+  font-size: 18rpx;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.timeline-yearmonth {
+  font-size: 18rpx;
+  color: var(--text-tertiary);
+  margin-top: 4rpx;
+}
+
+/* 时间线竖线 */
+.timeline-line {
+  width: 40rpx;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
 }
 
-.entry-content-preview {
-  font-size: 24rpx;
-  font-weight: 500;
+.timeline-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+  margin-top: 32rpx;
+  flex-shrink: 0;
+}
+
+.timeline-bar {
+  width: 2rpx;
+  flex: 1;
+  background: var(--divider);
+}
+
+/* 右侧内容卡片 */
+.timeline-card-wrapper {
+  flex: 1;
+  margin-left: 16rpx;
+  margin-bottom: 16rpx;
+  overflow: hidden;
+}
+
+.timeline-card-wrapper .swipe-wrapper {
+  position: relative;
+}
+
+.timeline-card-wrapper .swipe-inner {
+  transition: transform 0.2s;
+}
+
+.timeline-card-wrapper .delete-action {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 150rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FF4757;
+  border-radius: 0 32rpx 32rpx 0;
+}
+
+.timeline-card {
+  padding: 24rpx 28rpx;
+  border-radius: 32rpx;
+  position: relative;
+}
+
+.timeline-content {
+  font-size: 28rpx;
   color: var(--text-primary);
-  margin-bottom: 8rpx;
+  line-height: 1.7;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 1;
   overflow: hidden;
-  line-height: 1.5;
 }
 
-.entry-date {
+.timeline-time {
+  display: block;
   font-size: 22rpx;
   color: var(--text-tertiary);
+  margin-top: 16rpx;
 }
 
-.empty-text {
-  font-size: 28rpx;
-  color: var(--text-tertiary);
+/* 放飞状态 */
+.timeline-item.flown {
+  opacity: 0.6;
 }
 
-.entry-item.flown {
-  opacity: 0.65;
-  border-left: 8rpx solid var(--primary);
-  background: var(--primary-light);
-}
-
-.entry-item.flown .entry-content-preview {
+.timeline-item.flown .timeline-content {
   text-decoration: line-through;
 }
 

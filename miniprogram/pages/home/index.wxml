@@ -1,5 +1,5 @@
-<view class="page fade-in-up" style="{{themeStyle}}; padding-top: {{statusBarHeight + 10}}px;">
-  <!-- 头部 -->
+<view class="page" style="{{themeStyle}}; padding-top: {{statusBarHeight + 10}}px;">
+  <!-- 头部 - 固定 -->
   <view class="header">
     <text class="header-sub">心语日记</text>
     <text class="header-title">Soul Journal</text>
@@ -29,53 +29,78 @@
     </view>
   </view>
 
-  <!-- 有日记：最近列表 -->
+  <!-- 有日记：可滚动列表 -->
   <view wx:else class="entries-state">
     <view class="section-header">
       <text class="section-title">最近日记</text>
     </view>
 
-    <view class="entry-list">
-      <view
-        wx:for="{{recentEntries}}"
-        wx:key="id"
-        class="swipe-wrapper"
-      >
+    <scroll-view
+      scroll-y
+      class="timeline-scroll"
+      style="height: {{scrollHeight}}px;"
+      enhanced="{{true}}"
+      show-scrollbar="{{false}}"
+    >
+      <view class="timeline-list">
         <view
-          class="swipe-inner"
-          style="transform: translateX({{item.swipeX || 0}}px);"
-          data-index="{{index}}"
-          bindtouchstart="onSwipeStart"
-          bindtouchmove="onSwipeMove"
-          bindtouchend="onSwipeEnd"
+          wx:for="{{recentEntries}}"
+          wx:key="id"
+          class="timeline-item {{item.isFlown ? 'flown' : ''}}"
         >
-          <view
-            class="entry-item glass shadow-md {{item.isFlown ? 'flown' : ''}}"
-            style="{{item.paperStyle}}"
-            data-id="{{item.id}}"
-            bindtap="{{item.isFlown ? '' : 'onViewEntry'}}"
-            bindlongpress="{{item.isFlown ? '' : 'onDeleteEntry'}}"
-          >
-            <view class="icon {{item.moodIcon}} entry-mood"></view>
-            <view class="entry-info">
-              <text class="entry-content-preview" style="{{item.fontStyle}}">{{item.content}}</text>
-              <text class="entry-date">{{item.date}} {{item.time || ''}} {{item.weekday || ''}}</text>
+          <!-- 左侧日期 -->
+          <view class="timeline-date">
+            <view class="timeline-day-row">
+              <text class="timeline-day">{{item.displayDay}}</text>
+              <text class="timeline-weekday">{{item.weekday || ''}}</text>
             </view>
-            <text wx:if="{{item.isFlown}}" class="flown-badge">已放飞</text>
+            <text class="timeline-yearmonth">{{item.displayYearMonth}}</text>
+          </view>
+
+          <!-- 时间线 -->
+          <view class="timeline-line">
+            <view class="timeline-dot"></view>
+            <view class="timeline-bar"></view>
+          </view>
+
+          <!-- 右侧内容卡片 -->
+          <view class="timeline-card-wrapper">
+            <view class="swipe-wrapper">
+              <view
+                class="swipe-inner"
+                style="transform: translateX({{item.swipeX || 0}}px);"
+                data-index="{{index}}"
+                bindtouchstart="onSwipeStart"
+                bindtouchmove="onSwipeMove"
+                bindtouchend="onSwipeEnd"
+              >
+                <view
+                  class="timeline-card glass shadow-md"
+                  style="{{item.paperStyle}}"
+                  data-id="{{item.id}}"
+                  bindtap="{{item.isFlown ? '' : 'onViewEntry'}}"
+                  bindlongpress="{{item.isFlown ? '' : 'onDeleteEntry'}}"
+                >
+                  <text class="timeline-content" style="{{item.fontStyle}}">{{item.content}}</text>
+                  <text class="timeline-time">{{item.time || ''}}</text>
+                  <text wx:if="{{item.isFlown}}" class="flown-badge">已放飞</text>
+                </view>
+              </view>
+              <view class="delete-action" data-id="{{item.id}}" bindtap="onHardDelete">
+                <text class="delete-text">删除</text>
+              </view>
+            </view>
           </view>
         </view>
-        <view class="delete-action" data-id="{{item.id}}" bindtap="onHardDelete">
-          <text class="delete-text">删除</text>
-        </view>
       </view>
-    </view>
+    </scroll-view>
+  </view>
 
-    <!-- 浮动写日记按钮 -->
-    <view class="fab-wrapper">
-      <view class="fab-glow"></view>
-      <button class="fab-btn" bindtap="onStartWriting">
-        <view class="icon icon-pen fab-icon"></view>
-      </button>
-    </view>
+  <!-- 浮动写日记按钮 - 始终固定 -->
+  <view class="fab-wrapper">
+    <view class="fab-glow"></view>
+    <button class="fab-btn" bindtap="onStartWriting">
+      <view class="icon icon-pen fab-icon"></view>
+    </button>
   </view>
 </view>
