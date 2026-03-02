@@ -29,6 +29,7 @@
       bindinput="onContentInput"
       auto-height
       maxlength="-1"
+      focus="{{true}}"
       adjust-position="{{false}}"
       bindfocus="onTextareaFocus"
       bindblur="onTextareaBlur"
