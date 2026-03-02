@@ -14,7 +14,7 @@
         "list": [
             {
                 "pagePath": "pages/home/index",
-                "text": "主页"
+                "text": "日记"
             },
             {
                 "pagePath": "pages/calendar/index",
@@ -22,13 +22,14 @@
             },
             {
                 "pagePath": "pages/stats/index",
-                "text": "统计"
+                "text": "我的"
             }
         ]
     },
     "window": {
         "navigationStyle": "custom",
         "backgroundColor": "#f7f5f8",
+        "navigationBarTextStyle": "black",
         "backgroundTextStyle": "dark"
     },
     "darkmode": true,
