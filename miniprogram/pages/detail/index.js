@@ -2,13 +2,7 @@ const storage = require('../../utils/storage');
 const util = require('../../utils/util');
 const theme = require('../../utils/theme');
 
-const FONT_FAMILY_MAP = {
-    default: '',
-    serif: 'SimSun, STSong, serif',
-    kai: 'KaiTi, STKaiti, serif',
-    fangsong: 'FangSong, STFangsong, serif',
-    rounded: '"PingFang SC", "Microsoft YaHei", sans-serif',
-};
+
 
 const PAPER_BG_MAP = {
     default: '',
@@ -44,7 +38,6 @@ Page({
                     entry.weekday = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][d.getDay()];
                 }
                 // 映射字体和信纸样式
-                entry.fontFamilyCss = FONT_FAMILY_MAP[entry.fontFamily] || '';
                 entry.paperBgStyle = PAPER_BG_MAP[entry.paper] || '';
                 entry.fontSize = entry.fontSize || 32;
                 entry.fontColor = entry.fontColor || '#333333';

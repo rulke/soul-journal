@@ -51,13 +51,14 @@
         >
           <view
             class="entry-item glass shadow-md {{item.isFlown ? 'flown' : ''}}"
+            style="{{item.paperStyle}}"
             data-id="{{item.id}}"
             bindtap="{{item.isFlown ? '' : 'onViewEntry'}}"
             bindlongpress="{{item.isFlown ? '' : 'onDeleteEntry'}}"
           >
             <view class="icon {{item.moodIcon}} entry-mood"></view>
             <view class="entry-info">
-              <text class="entry-content-preview">{{item.content}}</text>
+              <text class="entry-content-preview" style="{{item.fontStyle}}">{{item.content}}</text>
               <text class="entry-date">{{item.date}} {{item.time || ''}} {{item.weekday || ''}}</text>
             </view>
             <text wx:if="{{item.isFlown}}" class="flown-badge">已放飞</text>

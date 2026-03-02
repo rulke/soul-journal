@@ -255,7 +255,7 @@
 
 .color-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 20rpx;
 }
 

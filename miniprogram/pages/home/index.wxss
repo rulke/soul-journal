@@ -261,7 +261,7 @@
 }
 
 .entry-content-preview {
-  font-size: 28rpx;
+  font-size: 24rpx;
   font-weight: 500;
   color: var(--text-primary);
   margin-bottom: 8rpx;

@@ -2,14 +2,6 @@ const storage = require('../../utils/storage');
 const { compressImage, saveImageToLocal } = require('../../utils/util');
 const theme = require('../../utils/theme');
 
-// 字体 ID → CSS font-family 映射
-const FONT_FAMILY_MAP = {
-    default: '',
-    serif: 'SimSun, STSong, serif',
-    kai: 'KaiTi, STKaiti, serif',
-    fangsong: 'FangSong, STFangsong, serif',
-    rounded: '"PingFang SC", "Microsoft YaHei", sans-serif',
-};
 
 Page({
     data: {
@@ -41,12 +33,13 @@ Page({
             '#9E9E9E', '#66BB6A', '#26A69A', '#9CCC65',
             '#78909C', '#B0BEC5', '#AED581', '#DCE775',
         ],
-        fontFamilies: [
-            { id: 'default', name: '默认字体' },
-            { id: 'serif', name: '宋体' },
-            { id: 'kai', name: '楷体' },
-            { id: 'fangsong', name: '仿宋' },
-            { id: 'rounded', name: '圆体' },
+        fontColorsRow1: [
+            '#333333', '#4D8B7A', '#D4A0A0', '#E8A0BF', '#C0616B',
+            '#8D6E63', '#A1887F', '#7CB342', '#00C853', '#78909C', '#B0BEC5',
+        ],
+        fontColorsRow2: [
+            '#FFFFFF', '#F8BBD0', '#E91E90', '#FF4081', '#FF5252',
+            '#9E9E9E', '#66BB6A', '#26A69A', '#9CCC65', '#AED581', '#DCE775',
         ],
         // 信纸
         paperTab: 'system',
@@ -119,21 +112,6 @@ Page({
     onFontColorChange(e) {
         this.setData({
             fontColor: e.currentTarget.dataset.color,
-        });
-    },
-
-    // 选择字体
-    onSelectFont() {
-        const names = this.data.fontFamilies.map(f => f.name);
-        wx.showActionSheet({
-            itemList: names,
-            success: (res) => {
-                const selected = this.data.fontFamilies[res.tapIndex];
-                this.setData({
-                    fontFamily: selected.id,
-                    fontFamilyCss: FONT_FAMILY_MAP[selected.id] || '',
-                });
-            },
         });
     },
 
