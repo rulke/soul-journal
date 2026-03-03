@@ -88,7 +88,7 @@ Page({
                 this.setData({ activePanel: '' });
             }
             if (height > 0) {
-                setTimeout(() => this._trackCaret(), 100);
+                setTimeout(() => this._checkCaretOnKeyboard(), 100);
             }
         });
     },
@@ -99,48 +99,50 @@ Page({
 
     onContentInput(e) {
         this.data.content = e.detail.value;
-        this._trackCaret();
     },
 
     /**
-     * 光标自动追踪 (Caret Tracking)
-     * 当输入的文本行数增加，超出了当前可见的输入区域时，计算光标位置并设置 ScrollTop
+     * 当文本框因为内容增加或减少导致高度发生变化时触发
+     * 这是微信原生提供的精准高度，比我们手动计算行数准得多
      */
-    _trackCaret() {
-        const text = this.data.content;
-        if (!text) return;
+    onTextareaLineChange(e) {
+        // e.detail.height 是整个 textarea 内容的实际高度
+        const textH = e.detail.height;
+        this._trackCaretByHeight(textH);
+    },
 
+    /**
+     * 键盘弹起时也主动触发一次高度检查
+     */
+    _checkCaretOnKeyboard() {
+        // 如果 textarea 尚未触发 linechange，我们需要一个小幅延时获取其节点高度
+        const query = wx.createSelectorQuery();
+        query.select('.content-input').boundingClientRect(res => {
+            if (res) {
+                this._trackCaretByHeight(res.height);
+            }
+        }).exec();
+    },
+
+    /**
+     * 根据真实高度计算光标位置并滚动
+     */
+    _trackCaretByHeight(textHeight) {
         const sysInfo = wx.getWindowInfo();
         const rpxRatio = sysInfo.windowWidth / 750;
-        const fontSizePx = this.data.fontSize * rpxRatio;
-        const lineH = fontSizePx * 1.8;
 
-        // 编辑区可用宽度 (扣除左右 padding 48rpx × 2)
-        const editorWidth = sysInfo.windowWidth - (48 * 2 * rpxRatio);
-        const charsPerRow = Math.floor(editorWidth / fontSizePx) || 1;
-
-        // 计算视觉行数
-        const lines = text.split('\n');
-        let visualLines = 0;
-        for (let i = 0; i < lines.length; i++) {
-            visualLines += Math.max(1, Math.ceil(lines[i].length / charsPerRow));
-        }
-
-        const caretY = visualLines * lineH;
-
-        // 视口高度估计：
-        // 整个屏幕的高度 (windowHeight)
-        // 减去上方 navBar 区域 (约 60px)
-        // 减去键盘本身的高度
-        // 减去工具栏高度 (120 此时相当于带了安全区)
+        // 估算可视区高度
         const pageTopPadding = this.data.statusBarHeight + 44;
         const navBarHeight = 60;
         const editorVisibleH = sysInfo.windowHeight - pageTopPadding - navBarHeight - this.data.keyboardHeight - this.data.toolbarHeight;
 
-        // 加大缓冲区域：行高 * 4
-        if (caretY > editorVisibleH) {
+        // 这里的 textHeight 其实就是光标 Y 的最大可能位置
+        // 为了让最后一行留有足够的间距，我们多加几十 px 的 buffer
+        const buffer = 40;
+
+        if (textHeight > editorVisibleH) {
             this.setData({
-                scrollTop: caretY - editorVisibleH + (lineH * 4)
+                scrollTop: textHeight - editorVisibleH + buffer
             });
         }
     },
