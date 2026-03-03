@@ -433,6 +433,7 @@
   border: 4rpx solid transparent;
   transition: border-color 0.2s;
   position: relative;
+  vertical-align: top;
 }
 
 .paper-card.selected {

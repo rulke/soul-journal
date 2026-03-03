@@ -211,6 +211,51 @@ Page({
         });
     },
 
+    onLongPressCustomPaper(e) {
+        const index = e.currentTarget.dataset.index;
+        wx.showActionSheet({
+            itemList: ['删除信纸'],
+            itemColor: '#FF5252', // 红色删除按钮
+            success: (res) => {
+                if (res.tapIndex === 0) {
+                    this._deleteCustomPaper(index);
+                }
+            }
+        });
+    },
+
+    _deleteCustomPaper(index) {
+        const customPapers = [...this.data.customPapers];
+        customPapers.splice(index, 1);
+        try {
+            wx.setStorageSync(CUSTOM_PAPERS_KEY, JSON.stringify(customPapers));
+        } catch (e) {
+            console.warn('保存删除后的自定信纸失败:', e);
+        }
+
+        // 修改当前选中状态：
+        // 如果删掉的是当前正在使用的信纸，切回系统默认信纸；如果删掉的是其它前面的信纸，我们要使目前的索引后移匹配
+        let { selectedPaper, paperBg } = this.data;
+        if (selectedPaper === `custom-${index}`) {
+            selectedPaper = 'default';
+            paperBg = '';
+        } else if (selectedPaper.startsWith('custom-')) {
+            const selectedIdx = parseInt(selectedPaper.split('-')[1], 10);
+            if (selectedIdx > index) {
+                // 原来选中的信纸下标递减了
+                selectedPaper = `custom-${selectedIdx - 1}`;
+            }
+        }
+
+        this.setData({
+            customPapers,
+            selectedPaper,
+            paperBg
+        });
+
+        wx.showToast({ title: '已删除', icon: 'success' });
+    },
+
     async onUploadPaper() {
         try {
             const res = await wx.chooseMedia({

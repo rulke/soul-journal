@@ -187,7 +187,9 @@
             class="paper-card {{selectedPaper === 'custom-' + index ? 'selected' : ''}}"
             data-id="custom-{{index}}"
             data-src="{{item}}"
+            data-index="{{index}}"
             bindtap="onSelectCustomPaper"
+            bindlongpress="onLongPressCustomPaper"
           >
             <image class="paper-thumb" src="{{item}}" mode="aspectFill" />
           </view>
