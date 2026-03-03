@@ -35,6 +35,7 @@
       maxlength="-1"
       focus="{{true}}"
       adjust-position="{{false}}"
+      show-confirm-bar="{{false}}"
       bindfocus="onTextareaFocus"
       bindblur="onTextareaBlur"
       bindlinechange="onTextareaLineChange"
