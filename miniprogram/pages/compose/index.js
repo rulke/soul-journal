@@ -23,6 +23,7 @@ Page({
         keyboardHeight: 0,
         toolbarHeight: 120,
         scrollTop: 0,
+        isFocus: true,
         // 字体
         fontSize: 32,
         fontSizeValue: 32,
@@ -108,7 +109,11 @@ Page({
     onTextareaLineChange(e) {
         // e.detail.height 是整个 textarea 内容的实际高度
         const textH = e.detail.height;
-        this._trackCaretByHeight(textH);
+        // 使用 setTimeout 宏任务将改变父级 scrollTop 延后 100ms
+        // 避开系统原生输入框刚好在扩张体积的渲染保护期，防止争抢重新计算的绘制帧导致丢失焦点
+        setTimeout(() => {
+            this._trackCaretByHeight(textH);
+        }, 100);
     },
 
     /**
@@ -159,9 +164,22 @@ Page({
         if (this.data.activePanel) {
             this.setData({ activePanel: '' });
         }
+        this.setData({ isFocus: true });
     },
 
-    onTextareaBlur() { },
+    onTextareaBlur() {
+        this.setData({ isFocus: false });
+    },
+
+    /**
+     * 点击编辑器空白区域时，强制唤起键盘。
+     * 因为 textarea 初始由于 auto-height 会很短，下面垫的极大空间无法接收文本框本身的 focus
+     */
+    onEditorClick() {
+        if (!this.data.isFocus) {
+            this.setData({ isFocus: true });
+        }
+    },
 
     // 字体大小
     onFontSizeChange(e) {

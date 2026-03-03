@@ -15,6 +15,7 @@
     class="editor" 
     scroll-y
     scroll-top="{{scrollTop}}"
+    bindtap="onEditorClick"
   >
     <!-- 图片预览 -->
     <view wx:if="{{imagePath}}" class="image-preview">
@@ -33,7 +34,7 @@
       bindinput="onContentInput"
       auto-height
       maxlength="-1"
-      focus="{{true}}"
+      focus="{{isFocus}}"
       adjust-position="{{false}}"
       show-confirm-bar="{{false}}"
       bindfocus="onTextareaFocus"
