@@ -22,7 +22,6 @@ Page({
         activePanel: '',
         keyboardHeight: 0,
         toolbarHeight: 120,
-        scrollTop: 0,
         isFocus: true,
         // 字体
         fontSize: 32,
@@ -88,9 +87,6 @@ Page({
             if (height === 0 && this.data.activePanel) {
                 this.setData({ activePanel: '' });
             }
-            if (height > 0) {
-                setTimeout(() => this._checkCaretOnKeyboard(), 100);
-            }
         });
     },
 
@@ -100,56 +96,6 @@ Page({
 
     onContentInput(e) {
         this.data.content = e.detail.value;
-    },
-
-    /**
-     * 当文本框因为内容增加或减少导致高度发生变化时触发
-     * 这是微信原生提供的精准高度，比我们手动计算行数准得多
-     */
-    onTextareaLineChange(e) {
-        // e.detail.height 是整个 textarea 内容的实际高度
-        const textH = e.detail.height;
-        // 使用 setTimeout 宏任务将改变父级 scrollTop 延后 100ms
-        // 避开系统原生输入框刚好在扩张体积的渲染保护期，防止争抢重新计算的绘制帧导致丢失焦点
-        setTimeout(() => {
-            this._trackCaretByHeight(textH);
-        }, 100);
-    },
-
-    /**
-     * 键盘弹起时也主动触发一次高度检查
-     */
-    _checkCaretOnKeyboard() {
-        // 如果 textarea 尚未触发 linechange，我们需要一个小幅延时获取其节点高度
-        const query = wx.createSelectorQuery();
-        query.select('.content-input').boundingClientRect(res => {
-            if (res) {
-                this._trackCaretByHeight(res.height);
-            }
-        }).exec();
-    },
-
-    /**
-     * 根据真实高度计算光标位置并滚动
-     */
-    _trackCaretByHeight(textHeight) {
-        const sysInfo = wx.getWindowInfo();
-        const rpxRatio = sysInfo.windowWidth / 750;
-
-        // 估算可视区高度
-        const pageTopPadding = this.data.statusBarHeight + 44;
-        const navBarHeight = 60;
-        const editorVisibleH = sysInfo.windowHeight - pageTopPadding - navBarHeight - this.data.keyboardHeight - this.data.toolbarHeight;
-
-        // 这里的 textHeight 其实就是光标 Y 的最大可能位置
-        // 为了让最后一行留有足够的间距，我们多加几十 px 的 buffer
-        const buffer = 40;
-
-        if (textHeight > editorVisibleH) {
-            this.setData({
-                scrollTop: textHeight - editorVisibleH + buffer
-            });
-        }
     },
 
     // 工具栏面板切换

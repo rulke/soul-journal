@@ -10,11 +10,10 @@
     </view>
   </view>
 
-  <!-- 编辑区域 -->
-  <scroll-view 
+  <!-- 编辑区域容器，占据中间所有剩余空间 -->
+  <view 
     class="editor" 
-    scroll-y
-    scroll-top="{{scrollTop}}"
+    style="padding-bottom: {{toolbarHeight + keyboardHeight}}px;"
     bindtap="onEditorClick"
   >
     <!-- 图片预览 -->
@@ -32,18 +31,14 @@
       placeholder="记录下您的想法..."
       placeholder-style="color: var(--text-tertiary);"
       bindinput="onContentInput"
-      auto-height
       maxlength="-1"
       focus="{{isFocus}}"
       adjust-position="{{false}}"
       show-confirm-bar="{{false}}"
       bindfocus="onTextareaFocus"
       bindblur="onTextareaBlur"
-      bindlinechange="onTextareaLineChange"
     />
-    <!-- 静态超大占位：确保有足够的滚动到底部的空间，它没有任何动态变量绑定，防止触发重绘导致失去焦点 -->
-    <view class="editor-bottom-spacer" style="height: 800rpx; width: 100%; flex-shrink: 0;"></view>
-  </scroll-view>
+  </view>
 
   <!-- 底部工具栏 -->
   <view class="toolbar-wrapper" style="bottom: {{keyboardHeight}}px;">
