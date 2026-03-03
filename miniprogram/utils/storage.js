@@ -5,6 +5,10 @@
 
 const ENTRIES_KEY = 'soul_journal_entries';
 
+// 内存缓存层：避免每次 getEntries 都执行全量 JSON.parse
+let _entriesCache = null;
+let _cacheValid = false;
+
 /**
  * 生成唯一 ID
  */
@@ -16,14 +20,19 @@ function generateId() {
  * 获取全部日记列表（按日期倒序）
  */
 function getEntries() {
+    if (_cacheValid && _entriesCache) {
+        return _entriesCache;
+    }
     try {
         const data = wx.getStorageSync(ENTRIES_KEY);
         const entries = data ? JSON.parse(data) : [];
-        return entries.sort((a, b) => {
+        _entriesCache = entries.sort((a, b) => {
             const timeA = a.createdAt ? new Date(a.createdAt).getTime() : new Date(a.date).getTime();
             const timeB = b.createdAt ? new Date(b.createdAt).getTime() : new Date(b.date).getTime();
             return timeB - timeA;
         });
+        _cacheValid = true;
+        return _entriesCache;
     } catch (e) {
         console.error('读取日记失败:', e);
         return [];
@@ -179,25 +188,53 @@ function _calculateStreak(entries) {
 }
 
 /**
- * 统计最常使用的词（简单中文分词）
+ * 统计最常使用的词（改进版中文分词）
+ * - 停用词/常见虚词过滤
+ * - 长词优先：若短词完全被长词包含则扣减频次
  */
 function _findMostUsedWord(entries) {
     if (entries.length === 0) return '—';
 
+    // 常见停用词集合（单字 + 双字虚词）
+    const stopWords = new Set([
+        '的', '了', '是', '在', '我', '有', '和', '就', '不', '人', '都',
+        '一', '一个', '上', '也', '很', '到', '说', '要', '去', '你', '会',
+        '着', '没有', '看', '好', '自己', '这', '他', '她', '它', '们',
+        '那', '把', '被', '从', '什么', '没', '这个', '那个', '还', '能',
+        '但是', '因为', '所以', '如果', '可以', '已经', '而且', '或者',
+        '今天', '时候', '的时', '知道', '觉得', '然后', '虽然', '可是',
+    ]);
+
     const allText = entries.map(e => e.content).join('');
-    // 简单提取 2-4 字的中文词组
+    // 提取 2-4 字的中文词组
     const words = {};
     for (let len = 2; len <= 4; len++) {
         for (let i = 0; i <= allText.length - len; i++) {
             const word = allText.substr(i, len);
-            if (/^[\u4e00-\u9fa5]+$/.test(word)) {
+            if (/^[\u4e00-\u9fa5]+$/.test(word) && !stopWords.has(word)) {
                 words[word] = (words[word] || 0) + 1;
             }
         }
     }
 
+    // 长词优先：若 2 字词完全被 3/4 字词以相同频次覆盖，则降低短词权重
+    const wordList = Object.keys(words);
+    wordList.forEach(w => {
+        if (w.length >= 3) {
+            // 扣减其中所有子串的频次
+            for (let len = 2; len < w.length; len++) {
+                for (let start = 0; start <= w.length - len; start++) {
+                    const sub = w.substr(start, len);
+                    if (words[sub]) {
+                        words[sub] = Math.max(0, words[sub] - words[w]);
+                    }
+                }
+            }
+        }
+    });
+
     let maxWord = '—';
-    let maxCount = 0;
+    let maxCount = 2; // 至少出现 3 次才纳入统计
     Object.keys(words).forEach(word => {
         if (words[word] > maxCount) {
             maxCount = words[word];
@@ -250,6 +287,9 @@ function formatDateStr(date) {
 function _saveEntries(entries) {
     try {
         wx.setStorageSync(ENTRIES_KEY, JSON.stringify(entries));
+        // 写操作后使缓存失效
+        _cacheValid = false;
+        _entriesCache = null;
     } catch (e) {
         console.error('保存日记失败:', e);
         wx.showToast({ title: '保存失败', icon: 'error' });

@@ -6,7 +6,7 @@
   </view>
 
   <!-- 空状态：引导卡片 -->
-  <view wx:if="{{!hasEntries}}" class="empty-state">
+  <view wx:if="{{!hasEntries}}" class="empty-state fade-in-up">
     <view class="cards-stack">
       <view class="abstract-card card-back"></view>
       <view class="abstract-card card-mid"></view>
@@ -30,7 +30,7 @@
   </view>
 
   <!-- 有日记：可滚动列表 -->
-  <view wx:else class="entries-state">
+  <view wx:else class="entries-state fade-in-up">
     <view class="section-header">
       <text class="section-title">最近日记</text>
     </view>

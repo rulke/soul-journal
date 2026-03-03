@@ -2,6 +2,8 @@ const storage = require('../../utils/storage');
 const { compressImage, saveImageToLocal } = require('../../utils/util');
 const theme = require('../../utils/theme');
 
+const CUSTOM_PAPERS_KEY = 'soul_journal_custom_papers';
+
 
 Page({
     data: {
@@ -60,10 +62,21 @@ Page({
     onLoad() {
         const app = getApp();
         const currentTheme = theme.getCurrentTheme();
+
+        // 加载已保存的自定义信纸
+        let customPapers = [];
+        try {
+            const saved = wx.getStorageSync(CUSTOM_PAPERS_KEY);
+            if (saved) customPapers = JSON.parse(saved);
+        } catch (e) {
+            console.warn('加载自定义信纸失败:', e);
+        }
+
         this.setData({
             statusBarHeight: app.globalData.statusBarHeight,
             themeStyle: theme.getThemeStyleString(),
             themeColor: currentTheme.primary,
+            customPapers,
         });
 
         // 监听键盘高度变化
@@ -191,12 +204,20 @@ Page({
                 mediaType: ['image'],
                 sourceType: ['album'],
             });
-            const src = res.tempFiles[0].tempFilePath;
-            const customPapers = [...this.data.customPapers, src];
+            const tempPath = res.tempFiles[0].tempFilePath;
+            // 持久化图片到本地文件系统
+            const savedPath = await saveImageToLocal(tempPath);
+            const customPapers = [...this.data.customPapers, savedPath];
+            // 保存路径列表到 storage
+            try {
+                wx.setStorageSync(CUSTOM_PAPERS_KEY, JSON.stringify(customPapers));
+            } catch (e) {
+                console.warn('保存自定义信纸列表失败:', e);
+            }
             this.setData({
                 customPapers,
                 selectedPaper: `custom-${customPapers.length - 1}`,
-                paperBg: `background-image: url(${src}); background-size: cover; background-position: center;`,
+                paperBg: `background-image: url(${savedPath}); background-size: cover; background-position: center;`,
             });
         } catch (e) {
             if (e.errMsg && e.errMsg.includes('cancel')) return;

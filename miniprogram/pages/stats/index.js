@@ -297,7 +297,7 @@ Page({
                 ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
                 ctx.fillStyle = '#ffffff';
                 ctx.fill();
-                ctx.strokeStyle = '#FF8CB3';
+                ctx.strokeStyle = currentTheme.primary || '#FF8CB3';
                 ctx.lineWidth = 2;
                 ctx.stroke();
             }

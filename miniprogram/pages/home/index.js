@@ -1,18 +1,7 @@
 const storage = require('../../utils/storage');
 const util = require('../../utils/util');
 const theme = require('../../utils/theme');
-
-
-
-const PAPER_BG_MAP = {
-    'default': '',
-    'warm': 'background: linear-gradient(180deg, #FFF8E7, #FFECB3);',
-    'mint': 'background: linear-gradient(180deg, #E8F5E9, #C8E6C9);',
-    'sky': 'background: linear-gradient(180deg, #E3F2FD, #BBDEFB);',
-    'lavender': 'background: linear-gradient(180deg, #F3E5F5, #E1BEE7);',
-    'peach': 'background: linear-gradient(180deg, #FCE4EC, #F8BBD0);',
-    'night': 'background: linear-gradient(180deg, #263238, #37474F);',
-};
+const { PAPER_BG_MAP } = require('../../utils/paper');
 
 Page({
     data: {

@@ -1,5 +1,27 @@
 # 更新日志
 
+## [v3.3.0] - 2026-03-03
+
+### 🔧 代码质量优化
+- `PAPER_BG_MAP` 从 `home/index.js` 和 `detail/index.js` 提取到共享模块 `utils/paper.js`，消除重复定义
+- `storage.js` 的 `getEntries()` 新增内存缓存层，写操作后自动失效，避免每次全量 JSON.parse
+
+### 🎨 Canvas 心情图表修复
+- 数据点描边颜色从硬编码 `#FF8CB3` 改为 `currentTheme.primary`，跟随主题色变化
+
+### 📄 信纸自定义上传持久化
+- 上传的自定义信纸图片持久化到 `USER_DATA_PATH`
+- 信纸路径列表保存到 `storage`（key: `soul_journal_custom_papers`）
+- 页面 `onLoad` 时自动加载已保存的自定义信纸
+
+### ✨ 首页过渡动画
+- 空状态和有日记状态添加 `fade-in-up` 入场动画
+
+### 🧠 分词算法改进
+- `_findMostUsedWord` 新增 50+ 常见中文停用词过滤
+- 长词优先：短词被长词完全包含时扣减频次
+- 最低出现 3 次才纳入统计
+
 ## [v3.2.0] - 2026-03-02
 
 ### 🎨 工具栏图标美化
