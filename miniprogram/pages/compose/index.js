@@ -22,6 +22,7 @@ Page({
         activePanel: '',
         keyboardHeight: 0,
         toolbarHeight: 120,
+        scrollTop: 0,
         // 字体
         fontSize: 32,
         fontSizeValue: 32,
@@ -86,6 +87,9 @@ Page({
             if (height === 0 && this.data.activePanel) {
                 this.setData({ activePanel: '' });
             }
+            if (height > 0) {
+                setTimeout(() => this._trackCaret(), 100);
+            }
         });
     },
 
@@ -95,6 +99,50 @@ Page({
 
     onContentInput(e) {
         this.data.content = e.detail.value;
+        this._trackCaret();
+    },
+
+    /**
+     * 光标自动追踪 (Caret Tracking)
+     * 当输入的文本行数增加，超出了当前可见的输入区域时，计算光标位置并设置 ScrollTop
+     */
+    _trackCaret() {
+        const text = this.data.content;
+        if (!text) return;
+
+        const sysInfo = wx.getWindowInfo();
+        const rpxRatio = sysInfo.windowWidth / 750;
+        const fontSizePx = this.data.fontSize * rpxRatio;
+        const lineH = fontSizePx * 1.8;
+
+        // 编辑区可用宽度 (扣除左右 padding 48rpx × 2)
+        const editorWidth = sysInfo.windowWidth - (48 * 2 * rpxRatio);
+        const charsPerRow = Math.floor(editorWidth / fontSizePx) || 1;
+
+        // 计算视觉行数
+        const lines = text.split('\n');
+        let visualLines = 0;
+        for (let i = 0; i < lines.length; i++) {
+            visualLines += Math.max(1, Math.ceil(lines[i].length / charsPerRow));
+        }
+
+        const caretY = visualLines * lineH;
+
+        // 视口高度估计：
+        // 整个屏幕的高度 (windowHeight)
+        // 减去上方 navBar 区域 (约 60px)
+        // 减去键盘本身的高度
+        // 减去工具栏高度 (120 此时相当于带了安全区)
+        const pageTopPadding = this.data.statusBarHeight + 44;
+        const navBarHeight = 60;
+        const editorVisibleH = sysInfo.windowHeight - pageTopPadding - navBarHeight - this.data.keyboardHeight - this.data.toolbarHeight;
+
+        // 加大缓冲区域：行高 * 4
+        if (caretY > editorVisibleH) {
+            this.setData({
+                scrollTop: caretY - editorVisibleH + (lineH * 4)
+            });
+        }
     },
 
     // 工具栏面板切换

@@ -11,7 +11,12 @@
   </view>
 
   <!-- 编辑区域 -->
-  <view class="editor" style="padding-bottom: {{toolbarHeight}}px;">
+  <scroll-view 
+    class="editor" 
+    scroll-y
+    scroll-top="{{scrollTop}}"
+    scroll-with-animation
+  >
     <!-- 图片预览 -->
     <view wx:if="{{imagePath}}" class="image-preview">
       <image class="preview-img" src="{{imagePath}}" mode="aspectFill" />
@@ -34,7 +39,9 @@
       bindfocus="onTextareaFocus"
       bindblur="onTextareaBlur"
     />
-  </view>
+    <!-- 静态超大占位：确保有足够的滚动到底部的空间，它没有任何动态变量绑定，防止触发重绘导致失去焦点 -->
+    <view class="editor-bottom-spacer" style="height: 800rpx; width: 100%; flex-shrink: 0;"></view>
+  </scroll-view>
 
   <!-- 底部工具栏 -->
   <view class="toolbar-wrapper" style="bottom: {{keyboardHeight}}px;">
