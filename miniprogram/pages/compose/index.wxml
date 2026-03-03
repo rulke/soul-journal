@@ -1,4 +1,8 @@
-<view class="page" style="{{themeStyle}}; padding-top: {{statusBarHeight + 44}}px; {{paperBg}}">
+<view class="page" style="{{themeStyle}}; padding-top: {{statusBarHeight + 44}}px;">
+  <!-- 系统信纸或背景色层 -->
+  <view class="page-base-bg" style="{{paperBg || 'background-color: var(--bg);'}}"></view>
+  <!-- 自定义信纸（或后续重新设计的系统图片信纸）底层照片 -->
+  <image wx:if="{{customPaperSrc}}" src="{{customPaperSrc}}" class="page-bg-image" mode="aspectFill" />
   <!-- 顶部操作栏 -->
   <view class="nav-bar">
     <view class="nav-btn" bindtap="onClose">

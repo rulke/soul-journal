@@ -1,4 +1,9 @@
-<view class="page slide-up" style="{{themeStyle}}; padding-top: {{statusBarHeight + 44}}px; {{entry.paperBgStyle}}">
+<view class="page slide-up" style="{{themeStyle}}; padding-top: {{statusBarHeight + 44}}px;">
+  <!-- 系统信纸或背景色层 -->
+  <view class="page-base-bg" style="background: {{entry.paperBgStyle || 'var(--bg)'}};"></view>
+  <!-- 自定义信纸图片底层 -->
+  <image wx:if="{{entry.customPaperSrc}}" src="{{entry.customPaperSrc}}" class="page-bg-image" mode="aspectFill" />
+  
   <!-- 顶部操作栏 -->
   <view class="nav-bar">
     <view class="nav-btn" bindtap="onBack">
@@ -8,7 +13,7 @@
     <view class="nav-btn placeholder"></view>
   </view>
 
-  <view class="detail-container fade-in">
+  <scroll-view class="detail-container fade-in" scroll-y>
     <view class="detail-header">
       <view class="icon {{entry.moodIcon}} detail-mood"></view>
       <text class="detail-date">{{entry.date}} {{entry.time || ''}} {{entry.weekday || ''}}</text>
@@ -19,5 +24,5 @@
     <view class="detail-content" style="font-size: {{entry.fontSize}}rpx; color: {{entry.fontColor}};">
       <text>{{entry.content}}</text>
     </view>
-  </view>
+  </scroll-view>
 </view>

@@ -199,6 +199,7 @@ Page({
         this.setData({
             selectedPaper: id,
             paperBg: id === 'default' ? '' : `background: ${bg};`,
+            customPaperSrc: ''
         });
     },
 
@@ -207,7 +208,8 @@ Page({
         const src = e.currentTarget.dataset.src;
         this.setData({
             selectedPaper: id,
-            paperBg: `background-image: url(${src}); background-size: cover; background-position: center;`,
+            paperBg: '',
+            customPaperSrc: src
         });
     },
 
@@ -235,10 +237,11 @@ Page({
 
         // 修改当前选中状态：
         // 如果删掉的是当前正在使用的信纸，切回系统默认信纸；如果删掉的是其它前面的信纸，我们要使目前的索引后移匹配
-        let { selectedPaper, paperBg } = this.data;
+        let { selectedPaper, paperBg, customPaperSrc } = this.data;
         if (selectedPaper === `custom-${index}`) {
             selectedPaper = 'default';
             paperBg = '';
+            customPaperSrc = '';
         } else if (selectedPaper.startsWith('custom-')) {
             const selectedIdx = parseInt(selectedPaper.split('-')[1], 10);
             if (selectedIdx > index) {
@@ -250,7 +253,8 @@ Page({
         this.setData({
             customPapers,
             selectedPaper,
-            paperBg
+            paperBg,
+            customPaperSrc
         });
 
         wx.showToast({ title: '已删除', icon: 'success' });
@@ -276,7 +280,8 @@ Page({
             this.setData({
                 customPapers,
                 selectedPaper: `custom-${customPapers.length - 1}`,
-                paperBg: `background-image: url(${savedPath}); background-size: cover; background-position: center;`,
+                paperBg: '',
+                customPaperSrc: savedPath
             });
         } catch (e) {
             if (e.errMsg && e.errMsg.includes('cancel')) return;

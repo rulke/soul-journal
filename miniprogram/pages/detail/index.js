@@ -27,7 +27,24 @@ Page({
                     entry.weekday = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][d.getDay()];
                 }
                 // 映射字体和信纸样式
-                entry.paperBgStyle = PAPER_BG_MAP[entry.paper] || '';
+                const CUSTOM_PAPERS_KEY = 'soul_journal_custom_papers';
+                let customPaperSrc = '';
+                let paperBgStyle = '';
+
+                if (entry.paper && entry.paper.startsWith('custom-')) {
+                    const idx = parseInt(entry.paper.split('-')[1], 10);
+                    try {
+                        const customPapers = JSON.parse(wx.getStorageSync(CUSTOM_PAPERS_KEY) || '[]');
+                        customPaperSrc = customPapers[idx] || '';
+                    } catch (e) {
+                        console.warn('获取自定义信纸失败', e);
+                    }
+                } else {
+                    paperBgStyle = PAPER_BG_MAP[entry.paper] || '';
+                }
+
+                entry.customPaperSrc = customPaperSrc;
+                entry.paperBgStyle = paperBgStyle;
                 entry.fontSize = entry.fontSize || 32;
                 entry.fontColor = entry.fontColor || '#333333';
                 this.setData({ entry });

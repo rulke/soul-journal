@@ -8,7 +8,25 @@
   flex-direction: column;
   overflow: hidden;
   box-sizing: border-box;
-  background-color: var(--bg);
+  /* background-color: var(--bg); 转移到底部的 page-base-bg 层 */
+}
+
+.page-base-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -2;
+}
+
+.page-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
 }
 
 /* 顶部操作栏 */
