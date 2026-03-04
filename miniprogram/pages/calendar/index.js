@@ -21,6 +21,10 @@ Page({
         const app = getApp();
         this.setData({ statusBarHeight: app.globalData.statusBarHeight });
         this._initDate();
+
+        // 首屏无缝预渲染，防跳帧闪烁
+        theme.applyTheme(this);
+        this._refreshCalendar();
     },
 
     _initDate() {

@@ -20,6 +20,10 @@ Page({
             statusBarHeight: app.globalData.statusBarHeight,
             themes: theme.getAllThemes()
         });
+
+        // 首屏无缝预渲染
+        theme.applyTheme(this);
+        this._refreshStats();
     },
 
     onShow() {

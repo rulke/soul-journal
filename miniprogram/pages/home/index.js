@@ -22,6 +22,10 @@ Page({
             statusBarHeight,
             scrollHeight: scrollHeight > 200 ? scrollHeight : 400,
         });
+
+        // 提前在首次渲染（onLoad 阶段）铺好主题色和页面骨架，彻底消灭切换时的白屏闪烁
+        theme.applyTheme(this);
+        this._refreshData();
     },
 
     onShow() {
