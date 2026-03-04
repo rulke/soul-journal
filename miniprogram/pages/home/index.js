@@ -3,17 +3,25 @@ const util = require('../../utils/util');
 const theme = require('../../utils/theme');
 const { PAPER_BG_MAP } = require('../../utils/paper');
 
+// 让组件在创建一瞬间就有最新的记忆参数，杀灭第一帧白屏
+const initialThemeStyle = theme.getThemeStyleString();
+const initialThemeColor = theme.getCurrentTheme().primary;
+
 Page({
     data: {
         hasEntries: false,
         recentEntries: [],
         statusBarHeight: 0,
         scrollHeight: 500,
-        pageAnimClass: 'page-transition',
+        themeStyle: initialThemeStyle,
+        themeColor: initialThemeColor
     },
 
     onLoad() {
         const app = getApp();
+        if (!app.globalData.pageInstances) app.globalData.pageInstances = {};
+        app.globalData.pageInstances['home'] = this;
+
         const sysInfo = wx.getWindowInfo();
         const statusBarHeight = app.globalData.statusBarHeight;
         // 页面总高 - 状态栏 - 头部 - 标题栏 - tabBar等

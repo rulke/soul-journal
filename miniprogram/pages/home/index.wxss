@@ -21,12 +21,10 @@
   flex: 1;
 }
 
-/* 头部 (沉浸主题色背景) */
 .header {
   padding: 48rpx 48rpx 24rpx;
   background-color: var(--primary);
   color: #ffffff;
-  transition: background-color 0.4s;
 }
 
 .header-title {

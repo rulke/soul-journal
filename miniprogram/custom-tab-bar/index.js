@@ -1,5 +1,8 @@
 const theme = require('../utils/theme');
 
+const initialThemeStyle = theme.getThemeStyleString();
+const initialThemeColor = theme.getCurrentTheme().primary;
+
 Component({
     data: {
         selected: 0,
@@ -8,13 +11,16 @@ Component({
             { pagePath: '/pages/calendar/index', text: '日历', icon: 'icon-calendar' },
             { pagePath: '/pages/stats/index', text: '我的', icon: 'icon-user' },
         ],
-        themeStyle: '',
-        themeColor: '#FF8CB3',
+        themeStyle: initialThemeStyle,
+        themeColor: initialThemeColor,
         noTransition: false, // 是否临时禁用动画
     },
 
     attached() {
         const app = getApp();
+        // 作为完全独立的组件挂载点，诞生之时第一瞬间先自救，不坐等爹的 onShow 发包就能直接渲染色泽
+        this.applyTheme();
+
         // 初始化水珠为上一个页面的坐标位置（没有则不动）
         if (typeof app.globalData.lastTabIndex !== 'undefined') {
             this.setData({ selected: app.globalData.lastTabIndex });

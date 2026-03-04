@@ -2,6 +2,10 @@ const storage = require('../../utils/storage');
 const dateUtil = require('../../utils/date');
 const theme = require('../../utils/theme');
 
+// 提取当前实时的全局状态至文件顶级执行时赋予，使得加载那一刻零延时涂层
+const initialThemeStyle = theme.getThemeStyleString();
+const initialThemeColor = theme.getCurrentTheme().primary;
+
 Page({
     data: {
         statusBarHeight: 0,
@@ -14,11 +18,15 @@ Page({
         selectedEntries: [],
         entryDates: [],
         today: '',
-        pageAnimClass: 'page-transition',
+        themeStyle: initialThemeStyle,
+        themeColor: initialThemeColor
     },
 
     onLoad() {
         const app = getApp();
+        if (!app.globalData.pageInstances) app.globalData.pageInstances = {};
+        app.globalData.pageInstances['calendar'] = this;
+
         this.setData({ statusBarHeight: app.globalData.statusBarHeight });
         this._initDate();
 

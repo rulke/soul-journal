@@ -1,6 +1,9 @@
 const storage = require('../../utils/storage');
 const theme = require('../../utils/theme');
 
+const initialThemeStyle = theme.getThemeStyleString();
+const initialThemeColor = theme.getCurrentTheme().primary;
+
 Page({
     data: {
         statusBarHeight: 0,
@@ -11,11 +14,15 @@ Page({
         themes: [],
         exportStartDate: '',
         exportEndDate: '',
-        pageAnimClass: 'page-transition',
+        themeStyle: initialThemeStyle,
+        themeColor: initialThemeColor
     },
 
     onLoad() {
         const app = getApp();
+        if (!app.globalData.pageInstances) app.globalData.pageInstances = {};
+        app.globalData.pageInstances['stats'] = this;
+
         this.setData({
             statusBarHeight: app.globalData.statusBarHeight,
             themes: theme.getAllThemes()
@@ -43,12 +50,9 @@ Page({
     onChangeTheme(e) {
         const themeId = e.currentTarget.dataset.id;
         theme.setTheme(themeId);
-        // 使当前页面立刻更新以体现效果
-        theme.applyTheme(this);
-        // 主动驱动 tabBar 变色（避免跳动）
-        if (typeof this.getTabBar === 'function' && this.getTabBar()) {
-            this.getTabBar().applyTheme();
-        }
+
+        // 调用我们刚才全新加入的全局同步 API，把所有的页面、色系和它自带的 TabBar 组件全都暴力刷新成新主题！
+        theme.updateAllThemes();
         this._drawChart();
     },
 
