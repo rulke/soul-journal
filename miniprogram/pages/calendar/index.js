@@ -37,7 +37,7 @@ Page({
     onShow() {
         theme.applyTheme(this);
         if (typeof this.getTabBar === 'function' && this.getTabBar()) {
-            this.getTabBar().setData({ selected: 1 });
+            this.getTabBar().updateIndex(1);
             this.getTabBar().applyTheme();
         }
         this._refreshCalendar();

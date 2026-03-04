@@ -1,15 +1,21 @@
 <view class="tab-bar-wrapper" style="{{themeStyle}}">
   <view class="tab-bar">
+    <!-- 果冻水珠滑块指示器：它将跟随选中的 index 在后面飞来飞去，颜色由主题色控制 -->
+    <view 
+      class="tab-indicator {{noTransition ? 'no-transition' : ''}}" 
+      style="transform: translateX({{selected * 100}}%); background-color: {{themeColor}};"
+    ></view>
+
+    <!-- 前景图标与文字：本身保持透明背景，随着它是否被选中进行颜色的过度切换 -->
     <view
       wx:for="{{list}}"
       wx:key="pagePath"
-      class="tab-item {{selected == index ? 'active' : ''}}"
-      style="{{selected == index ? 'background-color: ' + themeColor + ';' : ''}}"
+      class="tab-item {{selected === index ? 'active' : ''}}"
       data-index="{{index}}"
       bindtap="switchTab"
     >
       <view class="icon {{item.icon}} tab-icon"></view>
-      <text class="tab-label" style="{{selected == index ? 'color: #ffffff;' : ''}}">{{item.text}}</text>
+      <text class="tab-label">{{item.text}}</text>
     </view>
   </view>
 </view>

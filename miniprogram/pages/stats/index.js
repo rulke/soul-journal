@@ -25,7 +25,7 @@ Page({
     onShow() {
         theme.applyTheme(this);
         if (typeof this.getTabBar === 'function' && this.getTabBar()) {
-            this.getTabBar().setData({ selected: 2 });
+            this.getTabBar().updateIndex(2);
             this.getTabBar().applyTheme();
         }
         this._refreshStats(); // Keep original name, or rename if _loadStats is intended as a new method. Sticking to _refreshStats as it's already defined.

@@ -27,7 +27,7 @@ Page({
         theme.applyTheme(this);
         // 同步 TabBar 选中状态
         if (typeof this.getTabBar === 'function' && this.getTabBar()) {
-            this.getTabBar().setData({ selected: 0 });
+            this.getTabBar().updateIndex(0);
             this.getTabBar().applyTheme(); // 稍后实现
         }
         // 每次显示时刷新数据

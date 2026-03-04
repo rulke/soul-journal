@@ -15,7 +15,7 @@
 .tab-bar {
   display: flex;
   align-items: center;
-  justify-content: space-around;
+  position: relative; /* 为水珠滑块定位提供基准坐标系 */
   padding: 12rpx;
   border-radius: 80rpx;
   box-shadow: 0 16rpx 48rpx rgba(0, 0, 0, 0.15);
@@ -32,31 +32,63 @@
   }
 }
 
+/* ========================================
+   液态果冻滑块
+   ======================================== */
+.tab-indicator {
+  position: absolute;
+  top: 12rpx;              /* 必须要扣除外层 tab-bar padding 的值 */
+  left: 12rpx;
+  width: calc((100% - 24rpx) / 3); /* 三个菜单平分 */
+  height: calc(100% - 24rpx);
+  border-radius: 80rpx;
+  z-index: 1;              /* 在玻璃底之上，但在菜单层之下 */
+  /* 让滑块产生很 Q 弹的果冻过渡拉伸效果（带回弹抖动） */
+  transition: transform 0.6s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+  box-shadow: 0 8rpx 24rpx var(--primary-shadow);
+}
+
+.tab-indicator.no-transition {
+  transition: none !important;
+}
+
+/* ========================================
+   菜单项层叠
+   ======================================== */
 .tab-item {
   flex: 1;
   display: flex;
+  position: relative;
+  z-index: 2; /* 浮在水珠上方 */
   align-items: center;
   justify-content: center;
   gap: 10rpx;
   padding: 22rpx 0;
   border-radius: 80rpx;
+  background: transparent; /* 取代之前的强制定色背景 */
   transition: all 0.3s ease;
 }
 
+/* 反白：选中状态下因为底下会钻进带有该主题颜色的水珠，上面文字要变白 */
 .tab-item.active {
-  background-color: var(--primary);
-  padding: 22rpx 36rpx;
-  box-shadow: 0 8rpx 24rpx var(--primary-shadow);
+  padding: 22rpx 36rpx;  /* 文字膨胀时占的更宽位置仍保留，使文字能跟随推拉 */
 }
 
-/* 未选中的 Tab 也显示文字 */
-.tab-label {
+.tab-label,
+.tab-icon {
   font-size: 24rpx;
   font-weight: 600;
   color: #94a3b8;
+  transition: color 0.3s ease; /* 颜色平滑过度穿透 */
 }
 
-.tab-item.active .tab-label {
+/* 微信图标重绘调整基线 */
+.tab-icon {
+  font-size: 32rpx;
+}
+
+.tab-item.active .tab-label,
+.tab-item.active .tab-icon {
   color: #ffffff;
   font-size: 26rpx;
 }
