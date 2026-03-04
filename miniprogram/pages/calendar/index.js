@@ -14,6 +14,7 @@ Page({
         selectedEntries: [],
         entryDates: [],
         today: '',
+        pageAnimClass: 'page-transition',
     },
 
     onLoad() {
@@ -40,6 +41,7 @@ Page({
             this.getTabBar().updateIndex(1);
             this.getTabBar().applyTheme();
         }
+
         this._refreshCalendar();
     },
 

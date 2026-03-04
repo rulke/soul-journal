@@ -9,6 +9,7 @@ Page({
         recentEntries: [],
         statusBarHeight: 0,
         scrollHeight: 500,
+        pageAnimClass: 'page-transition',
     },
 
     onLoad() {
@@ -30,6 +31,7 @@ Page({
             this.getTabBar().updateIndex(0);
             this.getTabBar().applyTheme(); // 稍后实现
         }
+
         // 每次显示时刷新数据
         this._refreshData();
     },

@@ -1,4 +1,4 @@
-<view class="page" style="{{themeStyle}}; padding-top: {{statusBarHeight + 10}}px;">
+<view class="page {{pageAnimClass}}" style="{{themeStyle}}; padding-top: {{statusBarHeight + 10}}px;">
   <!-- 头部 - 固定 -->
   <view class="header">
     <text class="header-sub">心语日记</text>

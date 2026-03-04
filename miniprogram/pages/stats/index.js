@@ -8,10 +8,10 @@ Page({
         streak: 0,
         mostUsedWord: '—',
         moodData: [],
-        hasData: false,
         themes: [],
         exportStartDate: '',
         exportEndDate: '',
+        pageAnimClass: 'page-transition',
     },
 
     onLoad() {
@@ -28,6 +28,7 @@ Page({
             this.getTabBar().updateIndex(2);
             this.getTabBar().applyTheme();
         }
+
         this._refreshStats(); // Keep original name, or rename if _loadStats is intended as a new method. Sticking to _refreshStats as it's already defined.
     },
 
