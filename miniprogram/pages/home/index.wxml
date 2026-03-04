@@ -96,8 +96,8 @@
     </scroll-view>
   </view>
 
-  <!-- 浮动写日记按钮 - 始终固定 -->
-  <view class="fab-wrapper">
+  <!-- 浮动写日记按钮 - 当有日记时才显示，否则与空状态按钮重复 -->
+  <view wx:if="{{hasEntries}}" class="fab-wrapper fade-in-up">
     <view class="fab-glow"></view>
     <button class="fab-btn" bindtap="onStartWriting">
       <view class="icon icon-pen fab-icon"></view>
