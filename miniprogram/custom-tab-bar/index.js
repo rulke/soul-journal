@@ -40,6 +40,10 @@ Component({
                 return;
             }
 
+            // 【状态消费】将本次的下落点立刻覆写为新的全局记录点
+            // 目的是防止你从这个 Tab 页去往某个二级页面（比如写日记内页），退回来触发 onShow 时再次播放这个滑移。
+            app.globalData.lastTabIndex = index;
+
             // 【核心欺骗机制】
             // 1. 关闭动画，让水珠“瞬间”回到昨天用户刚点下去的位置
             this.setData({
