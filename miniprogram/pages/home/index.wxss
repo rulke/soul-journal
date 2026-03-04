@@ -21,30 +21,28 @@
   flex: 1;
 }
 
-/* 头部 */
+/* 头部 (沉浸主题色背景) */
 .header {
-  text-align: center;
-  padding: 64rpx 48rpx 40rpx;
+  padding: 48rpx 48rpx 24rpx;
+  background-color: var(--primary);
+  color: #ffffff;
+  transition: background-color 0.4s;
+}
+
+.header-title {
+  display: block;
+  font-size: 64rpx;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.03em;
 }
 
 .header-sub {
   display: block;
   font-size: 24rpx;
   font-weight: 500;
-  color: var(--primary);
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  margin-bottom: 8rpx;
-  opacity: 0.6;
-}
-
-.header-title {
-  display: block;
-  font-size: 80rpx;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: var(--text-primary);
-  line-height: 1.1;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 4rpx;
 }
 
 /* ========================================
