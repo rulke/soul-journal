@@ -6,24 +6,6 @@
   overflow: hidden;
 }
 
-.page-base-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -2;
-}
-
-.page-bg-image {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -1;
-}
-
 .nav-bar {
   display: flex;
   align-items: center;

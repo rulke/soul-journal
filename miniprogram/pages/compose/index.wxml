@@ -177,8 +177,8 @@
             data-id="{{item.id}}"
             bindtap="onSelectPaper"
           >
-            <image wx:if="{{item.bgImg}}" class="paper-thumb" src="{{item.bgImg}}" mode="aspectFill" style="position: absolute; top:0; left:0; width:100%; height:100%; z-index:0;"></image>
-            <text class="paper-name" style="z-index: 1; {{item.bgImg ? 'color: #FFFFFF; font-weight: bold; text-shadow: 0 2rpx 4rpx rgba(0,0,0,0.5);' : ''}}">{{item.name}}</text>
+            <image wx:if="{{item.bgImg}}" class="paper-card-img" src="{{item.bgImg}}" mode="aspectFill"></image>
+            <text class="paper-name {{item.bgImg ? 'paper-name-light' : ''}}">{{item.name}}</text>
           </view>
         </block>
         <block wx:if="{{paperTab === 'custom'}}">

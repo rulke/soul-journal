@@ -1,5 +1,19 @@
 # 更新日志
 
+## [v3.4.0] - 2026-03-04
+
+### 🔧 代码质量 & 可维护性大扫除（11 项优化）
+- 删除废弃的 `fontColors` 数组和未使用的 `fontFamily`/`fontFamilyCss` 字段
+- 提取 `CUSTOM_PAPERS_KEY` 常量到 `detail/index.js` 文件顶部，消除函数内硬编码
+- 合并 `detail/index.js` 中重复的 `require`，顶部一次性解构 `getPaperImage`
+- 提取 `onChooseImage`/`onTakePhoto` 重复逻辑为 `_pickImage(source)` 公共方法
+- 合并 `onTextareaFocus` 中的两次 `setData` 为一次调用，减少渲染次数
+- 修正 `onEditorClick` 注释中关于 `auto-height` 的过时描述
+- 移除图片信纸数组中冗余的 `bg: '#F5F6F8'` 字段
+- 提取 WXML 中的超长内联样式到 `.paper-card-img` 和 `.paper-name-light` CSS 类
+- 为 `PAPER_BG_MAP` 添加历史兼容注释，说明旧渐变色仅为老日记保留
+- 提取 `.page-base-bg` 和 `.page-bg-image` 到 `app.wxss`，消除两个页面的重复定义
+
 ## [v3.3.13] - 2026-03-03
 
 ### ✨ 添加更多治愈主题的系统背景图

@@ -1,7 +1,9 @@
 const storage = require('../../utils/storage');
 const util = require('../../utils/util');
 const theme = require('../../utils/theme');
-const { PAPER_BG_MAP } = require('../../utils/paper');
+const { PAPER_BG_MAP, getPaperImage } = require('../../utils/paper');
+
+const CUSTOM_PAPERS_KEY = 'soul_journal_custom_papers';
 
 Page({
     data: {
@@ -27,7 +29,6 @@ Page({
                     entry.weekday = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][d.getDay()];
                 }
                 // 映射字体和信纸样式
-                const CUSTOM_PAPERS_KEY = 'soul_journal_custom_papers';
                 let customPaperSrc = '';
                 let paperBgStyle = '';
 
@@ -40,7 +41,7 @@ Page({
                         console.warn('获取自定义信纸失败', e);
                     }
                 } else {
-                    const builtinImg = require('../../utils/paper').getPaperImage(entry.paper);
+                    const builtinImg = getPaperImage(entry.paper);
                     if (builtinImg) {
                         customPaperSrc = builtinImg;
                     } else {

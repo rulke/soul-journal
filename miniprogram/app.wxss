@@ -187,3 +187,24 @@ page::after {
   from { transform: translateY(100%); }
   to { transform: translateY(0); }
 }
+
+/* ========================================
+   全局信纸背景层（compose + detail 共用）
+   ======================================== */
+.page-base-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -2;
+}
+
+.page-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+}

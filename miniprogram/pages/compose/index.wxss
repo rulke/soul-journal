@@ -8,25 +8,7 @@
   flex-direction: column;
   overflow: hidden;
   box-sizing: border-box;
-  /* background-color: var(--bg); 转移到底部的 page-base-bg 层 */
-}
-
-.page-base-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -2;
-}
-
-.page-bg-image {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -1;
+  /* background-color: var(--bg); 转移到 app.wxss 的 page-base-bg 层 */
 }
 
 /* 顶部操作栏 */
@@ -468,6 +450,22 @@
 .paper-thumb {
   width: 100%;
   height: 100%;
+}
+
+.paper-card-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.paper-name-light {
+  color: #FFFFFF;
+  font-weight: bold;
+  text-shadow: 0 2rpx 4rpx rgba(0,0,0,0.5);
+  z-index: 1;
 }
 
 .paper-upload {

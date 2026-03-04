@@ -27,15 +27,6 @@ Page({
         fontSize: 32,
         fontSizeValue: 32,
         fontColor: '#333333',
-        fontFamily: 'default',
-        fontFamilyCss: '',
-        fontColors: [
-            '#333333', '#4D8B7A', '#D4A0A0', '#E8A0BF', '#C0616B',
-            '#8D6E63', '#A1887F', '#7CB342', '#00C853',
-            '#FFFFFF', '#F8BBD0', '#E91E90', '#FF4081', '#FF5252',
-            '#9E9E9E', '#66BB6A', '#26A69A', '#9CCC65',
-            '#78909C', '#B0BEC5', '#AED581', '#DCE775',
-        ],
         fontColorsRow1: [
             '#333333', '#4D8B7A', '#D4A0A0', '#E8A0BF', '#C0616B',
             '#8D6E63', '#A1887F', '#7CB342', '#00C853', '#78909C', '#B0BEC5',
@@ -50,14 +41,14 @@ Page({
         paperBg: '',
         systemPapers: [
             { id: 'default', name: '默认', bg: '#F5F6F8' },
-            { id: 'bear', name: '微风', bg: '#F5F6F8', bgImg: '/images/papers/bear_grass.png' },
-            { id: 'cherry', name: '樱花', bg: '#F5F6F8', bgImg: '/images/papers/cherry_blossom.png' },
-            { id: 'dune', name: '荒野', bg: '#F5F6F8', bgImg: '/images/papers/pastel_dunes.png' },
-            { id: 'bunny', name: '白兔', bg: '#F5F6F8', bgImg: '/images/papers/peek_bunny.png' },
-            { id: 'starry', name: '星空', bg: '#F5F6F8', bgImg: '/images/papers/starry_night.png' },
-            { id: 'rain', name: '落雨', bg: '#F5F6F8', bgImg: '/images/papers/raindrop.png' },
-            { id: 'autumn', name: '秋叶', bg: '#F5F6F8', bgImg: '/images/papers/autumn_leaves.png' },
-            { id: 'snow', name: '初雪', bg: '#F5F6F8', bgImg: '/images/papers/snowman.png' },
+            { id: 'bear', name: '微风', bgImg: '/images/papers/bear_grass.png' },
+            { id: 'cherry', name: '樱花', bgImg: '/images/papers/cherry_blossom.png' },
+            { id: 'dune', name: '荒野', bgImg: '/images/papers/pastel_dunes.png' },
+            { id: 'bunny', name: '白兔', bgImg: '/images/papers/peek_bunny.png' },
+            { id: 'starry', name: '星空', bgImg: '/images/papers/starry_night.png' },
+            { id: 'rain', name: '落雨', bgImg: '/images/papers/raindrop.png' },
+            { id: 'autumn', name: '秋叶', bgImg: '/images/papers/autumn_leaves.png' },
+            { id: 'snow', name: '初雪', bgImg: '/images/papers/snowman.png' },
         ],
         customPapers: [],
     },
@@ -109,10 +100,9 @@ Page({
     },
 
     onTextareaFocus() {
-        if (this.data.activePanel) {
-            this.setData({ activePanel: '' });
-        }
-        this.setData({ isFocus: true });
+        const update = { isFocus: true };
+        if (this.data.activePanel) update.activePanel = '';
+        this.setData(update);
     },
 
     onTextareaBlur() {
@@ -121,7 +111,7 @@ Page({
 
     /**
      * 点击编辑器空白区域时，强制唤起键盘。
-     * 因为 textarea 初始由于 auto-height 会很短，下面垫的极大空间无法接收文本框本身的 focus
+     * 因为 textarea 高度固定占满容器，下方的空白区域不会直接触发 focus
      */
     onEditorClick() {
         if (!this.data.isFocus) {
@@ -150,30 +140,22 @@ Page({
     },
 
     // 图片 - 从相册
-    async onChooseImage() {
-        try {
-            const res = await wx.chooseMedia({
-                count: 1,
-                mediaType: ['image'],
-                sourceType: ['album'],
-                sizeType: ['compressed'],
-            });
-            const tempPath = res.tempFiles[0].tempFilePath;
-            const compressed = await compressImage(tempPath, 60);
-            this.setData({ imagePath: compressed, activePanel: '' });
-        } catch (e) {
-            if (e.errMsg && e.errMsg.includes('cancel')) return;
-            console.error('选择图片失败:', e);
-        }
+    onChooseImage() {
+        this._pickImage('album');
     },
 
     // 图片 - 拍照
-    async onTakePhoto() {
+    onTakePhoto() {
+        this._pickImage('camera');
+    },
+
+    // 图片 - 通用选取
+    async _pickImage(source) {
         try {
             const res = await wx.chooseMedia({
                 count: 1,
                 mediaType: ['image'],
-                sourceType: ['camera'],
+                sourceType: [source],
                 sizeType: ['compressed'],
             });
             const tempPath = res.tempFiles[0].tempFilePath;
@@ -181,7 +163,7 @@ Page({
             this.setData({ imagePath: compressed, activePanel: '' });
         } catch (e) {
             if (e.errMsg && e.errMsg.includes('cancel')) return;
-            console.error('拍照失败:', e);
+            console.error('选取图片失败:', e);
         }
     },
 
@@ -324,7 +306,6 @@ Page({
                 imagePath: savedImagePath,
                 fontSize: this.data.fontSize,
                 fontColor: this.data.fontColor,
-                fontFamily: this.data.fontFamily,
                 paper: this.data.selectedPaper,
             });
 

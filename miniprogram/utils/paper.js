@@ -3,6 +3,7 @@
  * 共享模块，避免 home / detail 重复定义
  */
 
+// 历史兼容映射：旧版系统信纸仅使用渐变色，已从编辑页移除，保留此处仅为阅读旧日记时正确显示背景
 const PAPER_BG_MAP = {
     default: '',
     warm: 'background: linear-gradient(180deg, #FFF8E7, #FFECB3);',
@@ -13,7 +14,7 @@ const PAPER_BG_MAP = {
     night: 'background: linear-gradient(180deg, #263238, #37474F);',
 };
 
-// 新增内置图片信纸的路径映射
+// 当前内置图片信纸的路径映射
 const PAPER_IMG_MAP = {
     bear: '/images/papers/bear_grass.png',
     cherry: '/images/papers/cherry_blossom.png',
