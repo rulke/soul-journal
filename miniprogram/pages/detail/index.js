@@ -40,7 +40,12 @@ Page({
                         console.warn('获取自定义信纸失败', e);
                     }
                 } else {
-                    paperBgStyle = PAPER_BG_MAP[entry.paper] || '';
+                    const builtinImg = require('../../utils/paper').getPaperImage(entry.paper);
+                    if (builtinImg) {
+                        customPaperSrc = builtinImg;
+                    } else {
+                        paperBgStyle = PAPER_BG_MAP[entry.paper] || '';
+                    }
                 }
 
                 entry.customPaperSrc = customPaperSrc;

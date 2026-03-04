@@ -50,12 +50,14 @@ Page({
         paperBg: '',
         systemPapers: [
             { id: 'default', name: '默认', bg: '#F5F6F8' },
-            { id: 'warm', name: '暖阳', bg: 'linear-gradient(180deg, #FFF8E7, #FFECB3)' },
-            { id: 'mint', name: '薄荷', bg: 'linear-gradient(180deg, #E8F5E9, #C8E6C9)' },
-            { id: 'sky', name: '天空', bg: 'linear-gradient(180deg, #E3F2FD, #BBDEFB)' },
-            { id: 'lavender', name: '薰衣草', bg: 'linear-gradient(180deg, #F3E5F5, #E1BEE7)' },
-            { id: 'peach', name: '蜜桃', bg: 'linear-gradient(180deg, #FCE4EC, #F8BBD0)' },
-            { id: 'night', name: '夜幕', bg: 'linear-gradient(180deg, #263238, #37474F)' },
+            { id: 'bear', name: '微风', bg: '#F5F6F8', bgImg: '/images/papers/bear_grass.png' },
+            { id: 'cherry', name: '樱花', bg: '#F5F6F8', bgImg: '/images/papers/cherry_blossom.png' },
+            { id: 'dune', name: '荒野', bg: '#F5F6F8', bgImg: '/images/papers/pastel_dunes.png' },
+            { id: 'bunny', name: '白兔', bg: '#F5F6F8', bgImg: '/images/papers/peek_bunny.png' },
+            { id: 'starry', name: '星空', bg: '#F5F6F8', bgImg: '/images/papers/starry_night.png' },
+            { id: 'rain', name: '落雨', bg: '#F5F6F8', bgImg: '/images/papers/raindrop.png' },
+            { id: 'autumn', name: '秋叶', bg: '#F5F6F8', bgImg: '/images/papers/autumn_leaves.png' },
+            { id: 'snow', name: '初雪', bg: '#F5F6F8', bgImg: '/images/papers/snowman.png' },
         ],
         customPapers: [],
     },
@@ -195,11 +197,23 @@ Page({
     onSelectPaper(e) {
         const id = e.currentTarget.dataset.id;
         const paper = this.data.systemPapers.find(p => p.id === id);
-        const bg = paper ? paper.bg : '';
+
+        let customPaperSrc = '';
+        let paperBg = '';
+
+        if (paper) {
+            if (paper.bgImg) {
+                customPaperSrc = paper.bgImg;
+                paperBg = '';
+            } else {
+                paperBg = id === 'default' ? '' : `background: ${paper.bg};`;
+            }
+        }
+
         this.setData({
             selectedPaper: id,
-            paperBg: id === 'default' ? '' : `background: ${bg};`,
-            customPaperSrc: ''
+            paperBg,
+            customPaperSrc
         });
     },
 
