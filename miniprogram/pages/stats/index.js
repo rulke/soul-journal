@@ -15,7 +15,8 @@ Page({
         exportStartDate: '',
         exportEndDate: '',
         themeStyle: initialThemeStyle,
-        themeColor: initialThemeColor
+        themeColor: initialThemeColor,
+        currentThemeId: theme.getCurrentTheme().id
     },
 
     onLoad() {
@@ -182,7 +183,7 @@ Page({
             html += `<span class="date">📅 ${entry.date} ${entry.time || ''} ${entry.weekday || ''}</span>`;
             html += `<span class="mood">${moodMap[entry.mood] || '😐'}</span>`;
             html += '</div>';
-            html += `<div class="content">${entry.content.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>`;
+            html += `<div class="content">${entry.content.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')}</div>`;
             html += '</div>';
         });
 

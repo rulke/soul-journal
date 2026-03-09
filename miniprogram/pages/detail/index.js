@@ -32,11 +32,19 @@ Page({
                 let customPaperSrc = '';
                 let paperBgStyle = '';
 
-                if (entry.paper && entry.paper.startsWith('custom-')) {
-                    const idx = parseInt(entry.paper.split('-')[1], 10);
+                if (entry.paper && (entry.paper.startsWith('custom-') || entry.paper.startsWith('cp_'))) {
                     try {
-                        const customPapers = JSON.parse(wx.getStorageSync(CUSTOM_PAPERS_KEY) || '[]');
-                        customPaperSrc = customPapers[idx] || '';
+                        const rawPapers = JSON.parse(wx.getStorageSync(CUSTOM_PAPERS_KEY) || '[]');
+                        if (entry.paper.startsWith('custom-')) {
+                            // 旧版索引格式兼容
+                            const idx = parseInt(entry.paper.split('-')[1], 10);
+                            const item = rawPapers[idx];
+                            customPaperSrc = typeof item === 'string' ? item : (item ? item.src : '');
+                        } else {
+                            // 新版唯一 ID 格式
+                            const found = rawPapers.find(p => (typeof p === 'object' && p.id === entry.paper));
+                            customPaperSrc = found ? found.src : '';
+                        }
                     } catch (e) {
                         console.warn('获取自定义信纸失败', e);
                     }

@@ -12,7 +12,6 @@ Page({
         hasEntries: false,
         recentEntries: [],
         statusBarHeight: 0,
-        scrollHeight: 500,
         themeStyle: initialThemeStyle,
         themeColor: initialThemeColor
     },
@@ -22,13 +21,8 @@ Page({
         if (!app.globalData.pageInstances) app.globalData.pageInstances = {};
         app.globalData.pageInstances['home'] = this;
 
-        const sysInfo = wx.getWindowInfo();
-        const statusBarHeight = app.globalData.statusBarHeight;
-        // 页面总高 - 状态栏 - 头部 - 标题栏 - tabBar等
-        const scrollHeight = sysInfo.windowHeight - statusBarHeight - 10 - 180 - 50 - 100;
         this.setData({
-            statusBarHeight,
-            scrollHeight: scrollHeight > 200 ? scrollHeight : 400,
+            statusBarHeight: app.globalData.statusBarHeight,
         });
 
         // 提前在首次渲染（onLoad 阶段）铺好主题色和页面骨架，彻底消灭切换时的白屏闪烁
@@ -50,6 +44,7 @@ Page({
 
     _refreshData() {
         const entries = storage.getEntries();
+        const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
         this.setData({
             hasEntries: entries.length > 0,
             recentEntries: entries.map(entry => {
@@ -62,22 +57,27 @@ Page({
                 const displayDay = dateParts[2] || '';
                 const displayYearMonth = dateParts[0] + '.' + dateParts[1];
 
+                // 计算星期
+                let weekday = entry.weekday || '';
+                if (!weekday && entry.date) {
+                    const d = entry.createdAt ? new Date(entry.createdAt) : new Date(entry.date);
+                    weekday = weekdays[d.getDay()] || '';
+                }
+
                 return {
                     ...entry,
-                    moodIcon: this._moodIcon(entry.mood),
+                    moodIcon: util.moodToIcon(entry.mood),
                     fontStyle,
                     paperStyle: paperBg,
                     displayDay,
                     displayYearMonth,
+                    weekday,
                 };
             }),
         });
     },
 
-    _moodIcon(mood) {
-        const map = { 1: 'icon-frown', 2: 'icon-annoyed', 3: 'icon-meh', 4: 'icon-smile', 5: 'icon-laugh' };
-        return map[mood] || 'icon-meh';
-    },
+
 
     onStartWriting() {
         wx.navigateTo({ url: '/pages/compose/index' });

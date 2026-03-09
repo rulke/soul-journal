@@ -188,15 +188,14 @@
           </view>
           <view
             wx:for="{{customPapers}}"
-            wx:key="*this"
-            class="paper-card {{selectedPaper === 'custom-' + index ? 'selected' : ''}}"
-            data-id="custom-{{index}}"
-            data-src="{{item}}"
-            data-index="{{index}}"
+            wx:key="id"
+            class="paper-card {{selectedPaper === item.id ? 'selected' : ''}}"
+            data-id="{{item.id}}"
+            data-src="{{item.src}}"
             bindtap="onSelectCustomPaper"
             bindlongpress="onLongPressCustomPaper"
           >
-            <image class="paper-thumb" src="{{item}}" mode="aspectFill" />
+            <image class="paper-thumb" src="{{item.src}}" mode="aspectFill" />
           </view>
         </block>
       </scroll-view>

@@ -38,7 +38,6 @@
     <scroll-view
       scroll-y
       class="timeline-scroll"
-      style="height: {{scrollHeight}}px;"
       enhanced="{{true}}"
       show-scrollbar="{{false}}"
     >

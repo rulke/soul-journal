@@ -1,7 +1,6 @@
 /**
  * 心语日记 — 主题颜色配置与管理
  */
-const storage = require('./storage');
 
 // 预设主题列表
 const THEMES = [

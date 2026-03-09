@@ -75,7 +75,7 @@
             <image
               wx:else
               class="entry-bg"
-              src="https://picsum.photos/seed/journal/800/600"
+              src="/images/default_cover.png"
               mode="aspectFill"
             />
             <view class="entry-overlay"></view>

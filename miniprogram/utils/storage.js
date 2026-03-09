@@ -3,6 +3,8 @@
  * 封装 wx.setStorageSync / wx.getStorageSync 实现日记 CRUD
  */
 
+const { removeLocalImage } = require('./util');
+
 const ENTRIES_KEY = 'soul_journal_entries';
 
 // 内存缓存层：避免每次 getEntries 都执行全量 JSON.parse
@@ -13,7 +15,7 @@ let _cacheValid = false;
  * 生成唯一 ID
  */
 function generateId() {
-    return Date.now().toString(36) + Math.random().toString(36).substr(2, 9);
+    return Date.now().toString(36) + Math.random().toString(36).substring(2, 11);
 }
 
 /**
@@ -122,12 +124,19 @@ function flyEntry(id) {
 }
 
 /**
- * 物理删除日记
+ * 物理删除日记（同步清理本地图片文件）
  */
 function deleteEntry(id) {
     const entries = getEntries();
+    const target = entries.find(entry => entry.id === id);
+    if (!target) return false;
+
+    // 清理关联的本地图片文件
+    if (target.imagePath) {
+        removeLocalImage(target.imagePath);
+    }
+
     const filtered = entries.filter(entry => entry.id !== id);
-    if (filtered.length === entries.length) return false;
     _saveEntries(filtered);
     return true;
 }

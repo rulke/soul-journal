@@ -57,11 +57,20 @@ Page({
         const app = getApp();
         const currentTheme = theme.getCurrentTheme();
 
-        // 加载已保存的自定义信纸
+        // 加载已保存的自定义信纸（兼容旧版字符串数组格式）
         let customPapers = [];
         try {
             const saved = wx.getStorageSync(CUSTOM_PAPERS_KEY);
-            if (saved) customPapers = JSON.parse(saved);
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                // 向后兼容：旧格式为路径字符串数组，迁移为 {id, src} 对象数组
+                customPapers = parsed.map((item, idx) => {
+                    if (typeof item === 'string') {
+                        return { id: 'cp_legacy_' + idx, src: item };
+                    }
+                    return item;
+                });
+            }
         } catch (e) {
             console.warn('加载自定义信纸失败:', e);
         }
@@ -75,11 +84,7 @@ Page({
 
         // 监听键盘高度变化
         wx.onKeyboardHeightChange(res => {
-            const height = res.height;
-            this.setData({ keyboardHeight: height });
-            if (height === 0 && this.data.activePanel) {
-                this.setData({ activePanel: '' });
-            }
+            this.setData({ keyboardHeight: res.height });
         });
     },
 
@@ -200,50 +205,42 @@ Page({
     },
 
     onSelectCustomPaper(e) {
-        const id = e.currentTarget.dataset.id;
+        const paperId = e.currentTarget.dataset.id;
         const src = e.currentTarget.dataset.src;
         this.setData({
-            selectedPaper: id,
+            selectedPaper: paperId,
             paperBg: '',
             customPaperSrc: src
         });
     },
 
     onLongPressCustomPaper(e) {
-        const index = e.currentTarget.dataset.index;
+        const paperId = e.currentTarget.dataset.id;
         wx.showActionSheet({
             itemList: ['删除信纸'],
-            itemColor: '#FF5252', // 红色删除按钮
+            itemColor: '#FF5252',
             success: (res) => {
                 if (res.tapIndex === 0) {
-                    this._deleteCustomPaper(index);
+                    this._deleteCustomPaper(paperId);
                 }
             }
         });
     },
 
-    _deleteCustomPaper(index) {
-        const customPapers = [...this.data.customPapers];
-        customPapers.splice(index, 1);
+    _deleteCustomPaper(paperId) {
+        const customPapers = this.data.customPapers.filter(p => p.id !== paperId);
         try {
             wx.setStorageSync(CUSTOM_PAPERS_KEY, JSON.stringify(customPapers));
         } catch (e) {
             console.warn('保存删除后的自定信纸失败:', e);
         }
 
-        // 修改当前选中状态：
-        // 如果删掉的是当前正在使用的信纸，切回系统默认信纸；如果删掉的是其它前面的信纸，我们要使目前的索引后移匹配
+        // 如果删掉的是当前正在使用的信纸，切回系统默认
         let { selectedPaper, paperBg, customPaperSrc } = this.data;
-        if (selectedPaper === `custom-${index}`) {
+        if (selectedPaper === paperId) {
             selectedPaper = 'default';
             paperBg = '';
             customPaperSrc = '';
-        } else if (selectedPaper.startsWith('custom-')) {
-            const selectedIdx = parseInt(selectedPaper.split('-')[1], 10);
-            if (selectedIdx > index) {
-                // 原来选中的信纸下标递减了
-                selectedPaper = `custom-${selectedIdx - 1}`;
-            }
         }
 
         this.setData({
@@ -266,8 +263,12 @@ Page({
             const tempPath = res.tempFiles[0].tempFilePath;
             // 持久化图片到本地文件系统
             const savedPath = await saveImageToLocal(tempPath);
-            const customPapers = [...this.data.customPapers, savedPath];
-            // 保存路径列表到 storage
+            // 生成唯一 ID，避免数组索引导致删除后旧日记信纸错乱
+            const newPaper = {
+                id: 'cp_' + Date.now().toString(36) + Math.random().toString(36).substring(2, 6),
+                src: savedPath
+            };
+            const customPapers = [...this.data.customPapers, newPaper];
             try {
                 wx.setStorageSync(CUSTOM_PAPERS_KEY, JSON.stringify(customPapers));
             } catch (e) {
@@ -275,7 +276,7 @@ Page({
             }
             this.setData({
                 customPapers,
-                selectedPaper: `custom-${customPapers.length - 1}`,
+                selectedPaper: newPaper.id,
                 paperBg: '',
                 customPaperSrc: savedPath
             });
