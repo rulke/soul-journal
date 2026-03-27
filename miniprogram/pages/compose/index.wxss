@@ -92,6 +92,7 @@
   width: 100%;
   flex: 1;
   height: 100%;
+  min-height: 200rpx; /* 死守最后的高地，不让 Flex 下边距将其挤压归零 */
   line-height: 1.8;
   background: transparent;
 }

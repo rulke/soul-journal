@@ -22,7 +22,7 @@ Page({
         activePanel: '',
         keyboardHeight: 0,
         toolbarHeight: 120,
-        isFocus: true,
+        isFocus: false, // 禁用初始默认聚焦，防止进场一瞬间原生与前端数据冲突导致的闪缩循环
         // 字体
         fontSize: 32,
         fontSizeValue: 32,
