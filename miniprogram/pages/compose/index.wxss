@@ -115,8 +115,8 @@
   display: flex;
   align-items: center;
   justify-content: space-around;
-  padding: 16rpx 32rpx;
-  height: 88rpx;
+  padding: 12rpx 32rpx; /* 减小内边距，使工具栏显得更纤细精致 */
+  height: 50rpx; /* 减掉原本显得过于宽大的高度 */
 }
 
 .toolbar-item {

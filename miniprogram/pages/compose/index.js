@@ -21,7 +21,7 @@ Page({
         // 工具栏
         activePanel: '',
         keyboardHeight: 0,
-        toolbarHeight: 120,
+        toolbarHeight: 50, // 修正：该数值将拼接成 px。原先为 120px 会导致 240rpx 的诡异留白，现缩小至约 100rpx 的物理高度
         isFocus: false, // 禁用初始默认聚焦，防止进场一瞬间原生与前端数据冲突导致的闪缩循环
         // 字体
         fontSize: 32,
