@@ -44,17 +44,18 @@ function saveImageToLocal(tempPath) {
 }
 
 /**
- * 删除本地图片文件
+ * 删除本地图片文件 (异步)
  * @param {string} filePath - 文件路径
  */
 function removeLocalImage(filePath) {
     if (!filePath || !filePath.startsWith(wx.env.USER_DATA_PATH)) return;
     const fs = wx.getFileSystemManager();
-    try {
-        fs.unlinkSync(filePath);
-    } catch (e) {
-        console.warn('删除图片失败:', e);
-    }
+    fs.unlink({
+        filePath,
+        fail: (e) => {
+            console.warn('删除图片失败:', e);
+        }
+    });
 }
 
 /**

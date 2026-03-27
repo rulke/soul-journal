@@ -1,7 +1,6 @@
 const storage = require('../../utils/storage');
 const util = require('../../utils/util');
 const theme = require('../../utils/theme');
-const { PAPER_BG_MAP } = require('../../utils/paper');
 
 // 让组件在创建一瞬间就有最新的记忆参数，杀灭第一帧白屏
 const initialThemeStyle = theme.getThemeStyleString();
@@ -18,13 +17,10 @@ Page({
 
     onLoad() {
         const app = getApp();
-        if (!app.globalData.pageInstances) app.globalData.pageInstances = {};
-        app.globalData.pageInstances['home'] = this;
-
         this.setData({
             statusBarHeight: app.globalData.statusBarHeight,
         });
-
+        
         // 提前在首次渲染（onLoad 阶段）铺好主题色和页面骨架，彻底消灭切换时的白屏闪烁
         theme.applyTheme(this);
         this._refreshData();
@@ -44,36 +40,18 @@ Page({
 
     _refreshData() {
         const entries = storage.getEntries();
-        const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+        // 针对没有 weekday 老数据的保底回填。其他大量纯UI属性全部推至 WXS 渲染。大幅减轻 setData 通信负荷
+        const recentEntries = entries.map(entry => {
+            if (!entry.weekday && entry.date) {
+                const d = entry.createdAt ? new Date(entry.createdAt) : new Date(entry.date);
+                entry.weekday = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][d.getDay()] || '';
+            }
+            return entry;
+        });
+        
         this.setData({
-            hasEntries: entries.length > 0,
-            recentEntries: entries.map(entry => {
-                const fontColor = entry.fontColor || '';
-                const paperBg = PAPER_BG_MAP[entry.paper] || '';
-                const fontStyle = fontColor ? `color: ${fontColor};` : '';
-
-                // 解析日期用于新布局
-                const dateParts = (entry.date || '').split('-');
-                const displayDay = dateParts[2] || '';
-                const displayYearMonth = dateParts[0] + '.' + dateParts[1];
-
-                // 计算星期
-                let weekday = entry.weekday || '';
-                if (!weekday && entry.date) {
-                    const d = entry.createdAt ? new Date(entry.createdAt) : new Date(entry.date);
-                    weekday = weekdays[d.getDay()] || '';
-                }
-
-                return {
-                    ...entry,
-                    moodIcon: util.moodToIcon(entry.mood),
-                    fontStyle,
-                    paperStyle: paperBg,
-                    displayDay,
-                    displayYearMonth,
-                    weekday,
-                };
-            }),
+            hasEntries: recentEntries.length > 0,
+            recentEntries: recentEntries
         });
     },
 

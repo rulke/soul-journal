@@ -21,9 +21,6 @@ Page({
 
     onLoad() {
         const app = getApp();
-        if (!app.globalData.pageInstances) app.globalData.pageInstances = {};
-        app.globalData.pageInstances['stats'] = this;
-
         this.setData({
             statusBarHeight: app.globalData.statusBarHeight,
             themes: theme.getAllThemes()

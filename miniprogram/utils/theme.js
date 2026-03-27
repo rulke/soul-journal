@@ -109,19 +109,13 @@ function applyTheme(pageInstance) {
  * 全局换色引擎（遍历缓存页面立即响应主题更新）
  */
 function updateAllThemes() {
-    const app = getApp();
-    if (app && app.globalData && app.globalData.pageInstances) {
-        const instances = app.globalData.pageInstances;
-        for (let key in instances) {
-            const page = instances[key];
-            if (page) {
-                applyTheme(page);
-                if (typeof page.getTabBar === 'function' && page.getTabBar()) {
-                    page.getTabBar().applyTheme();
-                }
-            }
+    const pages = getCurrentPages();
+    pages.forEach(page => {
+        applyTheme(page);
+        if (typeof page.getTabBar === 'function' && page.getTabBar()) {
+            page.getTabBar().applyTheme();
         }
-    }
+    });
 }
 
 module.exports = {

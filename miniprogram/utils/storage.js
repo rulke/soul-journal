@@ -1,15 +1,45 @@
 /**
  * 心语日记 — 本地存储服务
- * 封装 wx.setStorageSync / wx.getStorageSync 实现日记 CRUD
+ * 升级版：架构重构，支持主副表分离，防止单层破 1MB 限制及全量解析崩溃
  */
 
 const { removeLocalImage } = require('./util');
 
-const ENTRIES_KEY = 'soul_journal_entries';
+const INDEX_KEY = 'soul_journal_index';
+const CONTENT_KEY_PREFIX = 'soul_journal_content_';
+const OLD_ENTRIES_KEY = 'soul_journal_entries';
 
 // 内存缓存层：避免每次 getEntries 都执行全量 JSON.parse
 let _entriesCache = null;
 let _cacheValid = false;
+
+/**
+ * 数据迁移逻辑：如果存在旧格式数据，平滑拆分为索引和内容
+ */
+function _migrateDataIfNeeded() {
+    try {
+        const oldDataStr = wx.getStorageSync(OLD_ENTRIES_KEY);
+        if (oldDataStr) {
+            const oldEntries = JSON.parse(oldDataStr);
+            const index = [];
+            oldEntries.forEach(entry => {
+                const fullContent = entry.content || '';
+                wx.setStorageSync(CONTENT_KEY_PREFIX + entry.id, fullContent);
+                
+                const newEntry = { ...entry };
+                if (fullContent.length > 200) {
+                    newEntry.content = fullContent.substring(0, 200);
+                }
+                index.push(newEntry);
+            });
+            wx.setStorageSync(INDEX_KEY, JSON.stringify(index));
+            wx.removeStorageSync(OLD_ENTRIES_KEY);
+            console.log('数据架构升级成功，平滑拆分日记：', oldEntries.length);
+        }
+    } catch (e) {
+        console.warn('数据迁移失败:', e);
+    }
+}
 
 /**
  * 生成唯一 ID
@@ -19,14 +49,18 @@ function generateId() {
 }
 
 /**
- * 获取全部日记列表（按日期倒序）
+ * 获取全部日记索引列表（按日期倒序）
  */
 function getEntries() {
     if (_cacheValid && _entriesCache) {
         return _entriesCache;
     }
+    
+    // 执行潜在的迁移升级
+    _migrateDataIfNeeded();
+    
     try {
-        const data = wx.getStorageSync(ENTRIES_KEY);
+        const data = wx.getStorageSync(INDEX_KEY);
         const entries = data ? JSON.parse(data) : [];
         _entriesCache = entries.sort((a, b) => {
             const timeA = a.createdAt ? new Date(a.createdAt).getTime() : new Date(a.date).getTime();
@@ -42,11 +76,19 @@ function getEntries() {
 }
 
 /**
- * 根据 ID 获取单条日记
+ * 根据 ID 获取单条日记的完整结构（含全量长文本）
  */
 function getEntryById(id) {
     const entries = getEntries();
-    return entries.find(entry => entry.id === id) || null;
+    const entry = entries.find(e => e.id === id);
+    if (!entry) return null;
+    
+    try {
+        const fullContent = wx.getStorageSync(CONTENT_KEY_PREFIX + id);
+        return { ...entry, content: fullContent || entry.content };
+    } catch (e) {
+        return entry;
+    }
 }
 
 /**
@@ -84,13 +126,17 @@ function getEntryDatesInMonth(year, month) {
 function addEntry(entry) {
     const entries = getEntries();
     const now = new Date();
+    const newId = generateId();
+    const fullContent = entry.content || '';
+    const excerpt = fullContent.length > 200 ? fullContent.substring(0, 200) : fullContent;
+
     const newEntry = {
-        id: generateId(),
+        id: newId,
         date: formatDateStr(now),
         time: String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'),
         weekday: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][now.getDay()],
         title: entry.title,
-        content: entry.content,
+        content: excerpt, // 仅在索引保留超短内容
         mood: entry.mood || 3,
         imagePath: entry.imagePath || '',
         fontSize: entry.fontSize || 32,
@@ -100,6 +146,14 @@ function addEntry(entry) {
         createdAt: now.toISOString(),
     };
     entries.push(newEntry);
+    
+    // 独立冷表存储超长内容文本
+    try {
+        wx.setStorageSync(CONTENT_KEY_PREFIX + newId, fullContent);
+    } catch(e) { 
+        console.warn('存储完整日记内容抛出异常', e); 
+    }
+    
     _saveEntries(entries);
     return newEntry;
 }
@@ -111,6 +165,19 @@ function updateEntry(id, data) {
     const entries = getEntries();
     const index = entries.findIndex(entry => entry.id === id);
     if (index === -1) return null;
+    
+    // 如果修改了长文本内容
+    if (data.content !== undefined) {
+        const fullContent = data.content;
+        try {
+            wx.setStorageSync(CONTENT_KEY_PREFIX + id, fullContent);
+        } catch(e) {
+            console.warn('更新完整日记内容失败', e);
+        }
+        // 反向截断作为索引摘要
+        data.content = fullContent.length > 200 ? fullContent.substring(0, 200) : fullContent;
+    }
+
     entries[index] = { ...entries[index], ...data, updatedAt: new Date().toISOString() };
     _saveEntries(entries);
     return entries[index];
@@ -124,7 +191,7 @@ function flyEntry(id) {
 }
 
 /**
- * 物理删除日记（同步清理本地图片文件）
+ * 物理删除日记（同步清理本地图片和冗余内容键）
  */
 function deleteEntry(id) {
     const entries = getEntries();
@@ -135,6 +202,11 @@ function deleteEntry(id) {
     if (target.imagePath) {
         removeLocalImage(target.imagePath);
     }
+    
+    // 清理独立全文键
+    try {
+        wx.removeStorageSync(CONTENT_KEY_PREFIX + id);
+    } catch(e) {}
 
     const filtered = entries.filter(entry => entry.id !== id);
     _saveEntries(filtered);
@@ -197,14 +269,14 @@ function _calculateStreak(entries) {
 }
 
 /**
- * 统计最常使用的词（改进版中文分词）
- * - 停用词/常见虚词过滤
- * - 长词优先：若短词完全被长词包含则扣减频次
+ * 统计最常使用的词（带熔断保护，防巨型运算冻结）
  */
 function _findMostUsedWord(entries) {
     if (entries.length === 0) return '—';
 
-    // 常见停用词集合（单字 + 双字虚词）
+    // 保护机制：最多只抓取最新 30 侧的摘要用于分析，强力遏制内存泄露或O(n)长挂
+    const recentEntries = entries.slice(0, 30);
+
     const stopWords = new Set([
         '的', '了', '是', '在', '我', '有', '和', '就', '不', '人', '都',
         '一', '一个', '上', '也', '很', '到', '说', '要', '去', '你', '会',
@@ -214,8 +286,7 @@ function _findMostUsedWord(entries) {
         '今天', '时候', '的时', '知道', '觉得', '然后', '虽然', '可是',
     ]);
 
-    const allText = entries.map(e => e.content).join('');
-    // 提取 2-4 字的中文词组
+    const allText = recentEntries.map(e => e.content).join('');
     const words = {};
     for (let len = 2; len <= 4; len++) {
         for (let i = 0; i <= allText.length - len; i++) {
@@ -226,11 +297,9 @@ function _findMostUsedWord(entries) {
         }
     }
 
-    // 长词优先：若 2 字词完全被 3/4 字词以相同频次覆盖，则降低短词权重
     const wordList = Object.keys(words);
     wordList.forEach(w => {
         if (w.length >= 3) {
-            // 扣减其中所有子串的频次
             for (let len = 2; len < w.length; len++) {
                 for (let start = 0; start <= w.length - len; start++) {
                     const sub = w.substr(start, len);
@@ -295,12 +364,12 @@ function formatDateStr(date) {
  */
 function _saveEntries(entries) {
     try {
-        wx.setStorageSync(ENTRIES_KEY, JSON.stringify(entries));
+        wx.setStorageSync(INDEX_KEY, JSON.stringify(entries));
         // 写操作后使缓存失效
         _cacheValid = false;
         _entriesCache = null;
     } catch (e) {
-        console.error('保存日记失败:', e);
+        console.error('保存日记索引失败:', e);
         wx.showToast({ title: '保存失败', icon: 'error' });
     }
 }

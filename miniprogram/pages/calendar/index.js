@@ -24,9 +24,6 @@ Page({
 
     onLoad() {
         const app = getApp();
-        if (!app.globalData.pageInstances) app.globalData.pageInstances = {};
-        app.globalData.pageInstances['calendar'] = this;
-
         this.setData({ statusBarHeight: app.globalData.statusBarHeight });
         this._initDate();
 

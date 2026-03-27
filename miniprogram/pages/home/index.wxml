@@ -1,4 +1,5 @@
 <view class="page" style="{{themeStyle}}; padding-top: {{statusBarHeight}}px;">
+  <wxs src="../../utils/format.wxs" module="fmt" />
   <!-- 头部 -->
   <view class="header">
     <text class="header-title">日记</text>
@@ -50,10 +51,10 @@
           <!-- 左侧日期 -->
           <view class="timeline-date">
             <view class="timeline-day-row">
-              <text class="timeline-day">{{item.displayDay}}</text>
+              <text class="timeline-day">{{fmt.getDisplayDay(item.date)}}</text>
               <text class="timeline-weekday">{{item.weekday || ''}}</text>
             </view>
-            <text class="timeline-yearmonth">{{item.displayYearMonth}}</text>
+            <text class="timeline-yearmonth">{{fmt.getDisplayYearMonth(item.date)}}</text>
           </view>
 
           <!-- 时间线 -->
@@ -75,12 +76,12 @@
               >
                 <view
                   class="timeline-card glass shadow-md"
-                  style="{{item.paperStyle}}"
+                  style="{{fmt.getPaperStyle(item.paper)}}"
                   data-id="{{item.id}}"
                   bindtap="{{item.isFlown ? '' : 'onViewEntry'}}"
                   bindlongpress="{{item.isFlown ? '' : 'onDeleteEntry'}}"
                 >
-                  <text class="timeline-content" style="{{item.fontStyle}}">{{item.content}}</text>
+                  <text class="timeline-content" style="{{fmt.getFontStyle(item.fontColor)}}">{{item.content}}</text>
                   <text class="timeline-time">{{item.time || ''}}</text>
                   <text wx:if="{{item.isFlown}}" class="flown-badge">已放飞</text>
                 </view>
