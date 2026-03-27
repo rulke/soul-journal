@@ -269,56 +269,66 @@ function _calculateStreak(entries) {
 }
 
 /**
- * 统计最常使用的词（带熔断保护，防巨型运算冻结）
+ * 统计最常使用的词（工业级无损本地实现：标点截断算法 + 词频极速收敛 + 强拦截停用词典）
  */
 function _findMostUsedWord(entries) {
     if (entries.length === 0) return '—';
 
-    // 保护机制：最多只抓取最新 30 侧的摘要用于分析，强力遏制内存泄露或O(n)长挂
+    // 保护机制：最多只抓取最新 30 侧的摘要用于分析
     const recentEntries = entries.slice(0, 30);
 
+    // 扩充的专业生活类与助词停用词白名单，严防高频“胶水废话”霸榜
     const stopWords = new Set([
-        '的', '了', '是', '在', '我', '有', '和', '就', '不', '人', '都',
-        '一', '一个', '上', '也', '很', '到', '说', '要', '去', '你', '会',
-        '着', '没有', '看', '好', '自己', '这', '他', '她', '它', '们',
-        '那', '把', '被', '从', '什么', '没', '这个', '那个', '还', '能',
-        '但是', '因为', '所以', '如果', '可以', '已经', '而且', '或者',
-        '今天', '时候', '的时', '知道', '觉得', '然后', '虽然', '可是',
+        '的', '了', '是', '在', '我', '有', '和', '就', '不', '人', '都', '一', '一个', '上', '也', '很', '到', '说', '要', '去', '你', '会', '着', '没有', '看', '好', '自己', '这', '他', '她', '它', '们', '那', '把', '被', '从', '什么', '没', '这个', '那个', '还', '能', '但是', '因为', '所以', '如果', '可以', '已经', '而且', '或者', '今天', '明天', '昨天', '时候', '知道', '觉得', '然后', '虽然', '可是', '其实', '特别', '还是', '怎么', '这么', '那么', '此时', '此刻', '正在', '发现', '一样', '有些', '开始', '现在', '真的', '感觉', '一直', '只是', '就是', '一下', '一点', '起来', '为了', '不用', '那些', '这些', '一些', '一次', '一起', '出来', '进去', '过去', '过来', '不仅', '只有', '只要'
     ]);
 
-    const allText = recentEntries.map(e => e.content).join('');
-    const words = {};
-    for (let len = 2; len <= 4; len++) {
-        for (let i = 0; i <= allText.length - len; i++) {
-            const word = allText.substr(i, len);
-            if (/^[\u4e00-\u9fa5]+$/.test(word) && !stopWords.has(word)) {
-                words[word] = (words[word] || 0) + 1;
-            }
-        }
-    }
+    // 步骤一：标点截断清洗。将文本按所有【非汉字字符】直接劈开成纯净短句碎片
+    const chunks = [];
+    recentEntries.forEach(e => {
+        const text = e.content || '';
+        // 正则劈开：有效杜绝逗号、换行和跨日记拼接引发的【缝合怪伪词】
+        const parts = text.split(/[^\u4e00-\u9fa5]+/);
+        parts.forEach(p => {
+            if (p.length >= 2) chunks.push(p);
+        });
+    });
 
-    const wordList = Object.keys(words);
-    wordList.forEach(w => {
-        if (w.length >= 3) {
-            for (let len = 2; len < w.length; len++) {
-                for (let start = 0; start <= w.length - len; start++) {
-                    const sub = w.substr(start, len);
-                    if (words[sub]) {
-                        words[sub] = Math.max(0, words[sub] - words[w]);
-                    }
+    const words = {};
+    // 步骤二：微短句内高速 N-Gram（仅切分常用的 2-3 字）
+    chunks.forEach(chunk => {
+        const lenLimit = Math.min(3, chunk.length);
+        for (let len = 2; len <= lenLimit; len++) {
+            for (let i = 0; i <= chunk.length - len; i++) {
+                const word = chunk.substr(i, len);
+                if (!stopWords.has(word)) {
+                    words[word] = (words[word] || 0) + 1;
                 }
             }
         }
     });
 
+    // 步骤三：精准三元子词抑制（无需多层耗时嵌套）
+    Object.keys(words).forEach(w => {
+        if (w.length === 3) {
+            // 三字词词频合法后，直接削减体内包含的双字组合，防止寄生词霸榜
+            // 例："不开心(5次)" -> "不开(-5)"、"开心(-5)"
+            const sub1 = w.substr(0, 2);
+            const sub2 = w.substr(1, 2);
+            if (words[sub1]) words[sub1] = Math.max(0, words[sub1] - words[w]);
+            if (words[sub2]) words[sub2] = Math.max(0, words[sub2] - words[w]);
+        }
+    });
+
+    // 步骤四：高优选拔
     let maxWord = '—';
-    let maxCount = 2; // 至少出现 3 次才纳入统计
+    let maxCount = 2; // 起步阈值：某特殊特征组合至少出现 3 次才可当选
     Object.keys(words).forEach(word => {
         if (words[word] > maxCount) {
             maxCount = words[word];
             maxWord = word;
         }
     });
+    
     return maxWord;
 }
 
