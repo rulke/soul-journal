@@ -1,5 +1,5 @@
 var PAPER_BG_MAP = {
-    default: '',
+    'default': '',
     warm: 'background: linear-gradient(180deg, #FFF8E7, #FFECB3);',
     mint: 'background: linear-gradient(180deg, #E8F5E9, #C8E6C9);',
     sky: 'background: linear-gradient(180deg, #E3F2FD, #BBDEFB);',
