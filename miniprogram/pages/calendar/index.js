@@ -156,7 +156,6 @@ Component({
                 success: (res) => {
                     if (res.confirm) {
                         if (storage.flyEntry(id)) {
-                            wx.showToast({ title: '已放飞', icon: 'success' });
                             this._refreshCalendar();
                         }
                     }
@@ -197,7 +196,6 @@ Component({
                 success: (res) => {
                     if (res.confirm) {
                         if (storage.deleteEntry(id)) {
-                            wx.showToast({ title: '已删除', icon: 'success' });
                             this._refreshCalendar();
                         }
                     }

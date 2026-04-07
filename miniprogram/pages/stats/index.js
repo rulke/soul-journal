@@ -150,7 +150,6 @@ Component({
                 wx.showToast({ title: '没有可导出的日记', icon: 'none' });
                 return;
             }
-            wx.showLoading({ title: '生成中...' });
 
             const moodMap = { 1: '😞', 2: '😒', 3: '😐', 4: '😊', 5: '😄' };
             const currentTheme = theme.getCurrentTheme();
@@ -197,7 +196,6 @@ Component({
                 data: html,
                 encoding: 'utf8',
                 success: () => {
-                    wx.hideLoading();
                     wx.shareFileMessage({
                         filePath,
                         fileName: 'soul_journal_export.doc',
@@ -212,7 +210,6 @@ Component({
                     });
                 },
                 fail: () => {
-                    wx.hideLoading();
                     wx.showToast({ title: '导出失败', icon: 'error' });
                 }
             });

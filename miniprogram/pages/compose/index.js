@@ -311,11 +311,7 @@ Page({
             });
 
             wx.hideLoading();
-            wx.showToast({ title: '保存成功', icon: 'success' });
-
-            setTimeout(() => {
-                wx.navigateBack();
-            }, 800);
+            wx.navigateBack();
         } catch (e) {
             wx.hideLoading();
             console.error('保存失败:', e);
