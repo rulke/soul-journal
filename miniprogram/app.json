@@ -1,31 +1,9 @@
 {
     "pages": [
-        "pages/home/index",
-        "pages/calendar/index",
-        "pages/stats/index",
+        "pages/index/index",
         "pages/compose/index",
         "pages/detail/index"
     ],
-    "tabBar": {
-        "custom": true,
-        "color": "#94a3b8",
-        "selectedColor": "#4B0082",
-        "backgroundColor": "#ffffff",
-        "list": [
-            {
-                "pagePath": "pages/home/index",
-                "text": "日记"
-            },
-            {
-                "pagePath": "pages/calendar/index",
-                "text": "日历"
-            },
-            {
-                "pagePath": "pages/stats/index",
-                "text": "我的"
-            }
-        ]
-    },
     "window": {
         "navigationStyle": "custom",
         "backgroundColor": "#f7f5f8",

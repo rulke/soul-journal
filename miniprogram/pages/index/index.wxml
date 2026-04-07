@@ -1,0 +1,9 @@
+<view class="spa-container" style="{{themeStyle}}">
+  <view class="spa-page-wrapper">
+    <home-view wx:if="{{renderedTabs[0]}}" style="{{currentTab !== 0 ? 'display: none !important;' : ''}}"  id="tab-0" class="spa-tab {{currentTab === 0 ? 'spa-tab-active' : ''}}" />
+    <calendar-view wx:if="{{renderedTabs[1]}}" style="{{currentTab !== 1 ? 'display: none !important;' : ''}}" id="tab-1" class="spa-tab {{currentTab === 1 ? 'spa-tab-active' : ''}}" />
+    <stats-view wx:if="{{renderedTabs[2]}}" style="{{currentTab !== 2 ? 'display: none !important;' : ''}}" id="tab-2" class="spa-tab {{currentTab === 2 ? 'spa-tab-active' : ''}}" />
+  </view>
+  
+  <custom-tab-bar current="{{currentTab}}" bind:change="onTabChange" />
+</view>

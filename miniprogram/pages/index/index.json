@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "home-view": "../home/index",
+    "calendar-view": "../calendar/index",
+    "stats-view": "../stats/index",
+    "custom-tab-bar": "../../custom-tab-bar/index"
+  }
+}

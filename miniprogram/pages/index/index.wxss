@@ -1,0 +1,29 @@
+.spa-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.spa-page-wrapper {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  /* Allow scrolling within components, but component itself must handle overflow or match wrapper */
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.spa-tab {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.spa-tab[hidden] {
+  display: none !important;
+}

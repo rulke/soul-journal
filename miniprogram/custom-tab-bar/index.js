@@ -70,10 +70,32 @@ Component({
         switchTab(e) {
             const index = e.currentTarget.dataset.index;
             if (index === this.data.selected) return;
-            const url = this.data.list[index].pagePath;
-            // 路由前把我们起跳的位置存进 App global 中，传给即将出现的那个兄弟 TabBar
-            getApp().globalData.lastTabIndex = this.data.selected;
-            wx.switchTab({ url });
+            
+            // 触发组件事件给宿主 SPA 页面
+            this.triggerEvent('change', { index });
+            
+            // 直接更新内部动画状态
+            this.updateSPAIndex(index);
         },
+
+        updateSPAIndex(index) {
+            const lastIndex = this.data.selected;
+            
+            // 【核心欺骗机制】
+            // 1. 关闭动画，让水珠“瞬间”回到昨天用户刚点下去的位置
+            this.setData({
+                noTransition: true,
+                selected: lastIndex
+            }, () => {
+                // 2. 确保渲染完成（微信的 setData 回调），强制流出一点时间给系统重绘
+                setTimeout(() => {
+                    // 3. 打开动画，向着最终真正被激活的面板发起长轴弹性冲刺！
+                    this.setData({
+                        noTransition: false,
+                        selected: index
+                    });
+                }, 50);
+            });
+        }
     },
 });
