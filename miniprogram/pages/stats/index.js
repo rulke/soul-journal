@@ -218,6 +218,13 @@ Component({
             });
         },
 
+        // 跳转帮助页
+        onGoHelp() {
+            wx.navigateTo({
+                url: '/pages/help/index'
+            });
+        },
+
         /**
          * 纯 Canvas 绘制心情波动面积图
          */

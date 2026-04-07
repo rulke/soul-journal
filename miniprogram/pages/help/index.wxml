@@ -1,0 +1,38 @@
+<view class="page" style="{{themeStyle}}; padding-top: {{statusBarHeight}}px;">
+  <view class="nav-bar">
+    <view class="back-btn" bindtap="onBack">
+      <view class="back-arrow"></view>
+    </view>
+  </view>
+
+  <view class="header">
+    <text class="title">使用帮助</text>
+    <text class="subtitle">致每一位执笔的你</text>
+  </view>
+
+  <view class="content">
+    <view class="section glass shadow-lg">
+      <view class="section-title">
+        <text>功能简介</text>
+      </view>
+      <text class="paragraph">心语日记 (Soul Journal) 是一款极简且私密的日记本。你可以随意记录日常生活的情绪波动，并在日历视图和我的中查看你的心路历程。</text>
+      <text class="paragraph">在日记列表，向左滑动单个日记卡片可以将其快速删除；长按单个日记卡片可以将其放飞不可详细查看；同时支持在「我的」面板全局导出日记为 Word 文档，让你永久珍藏。</text>
+    </view>
+
+    <view class="section glass shadow-lg">
+      <view class="section-title">
+        <text>本地存储与隐私声明</text>
+      </view>
+      <text class="paragraph highlight">本程序为纯净的本地单机应用，无需网络许可，亦无任何云端服务器接入。</text>
+      <text class="paragraph">您记录的所有文字、上传的所有图片，均 100% 安全地保存在您个人设备的微信本地存储空间中。我们无法、也绝无可能获取您的任何隐私数据，请放心将您的隐秘角落托付于此。</text>
+      <text class="paragraph alert">请注意：若您删除了微信或完全清空了微信小程序的存储数据，您的日记将会永久丢失。强烈建议您先使用“导出日记”功能进行备份。</text>
+    </view>
+
+    <view class="section glass shadow-lg">
+      <view class="section-title">
+        <text>关于我们</text>
+      </view>
+      <text class="paragraph">愿这款简单纯粹的小工具，能为你留住岁月里那些不愿被遗忘的瞬间。</text>
+    </view>
+  </view>
+</view>

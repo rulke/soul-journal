@@ -2,7 +2,8 @@
     "pages": [
         "pages/index/index",
         "pages/compose/index",
-        "pages/detail/index"
+        "pages/detail/index",
+        "pages/help/index"
     ],
     "window": {
         "navigationStyle": "custom",

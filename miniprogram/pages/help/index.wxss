@@ -1,0 +1,105 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 80rpx;
+  background-color: var(--primary);
+}
+
+/* 导航栏 */
+.nav-bar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 32rpx;
+  position: relative;
+  z-index: 10;
+}
+
+.back-btn {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-arrow {
+  width: 20rpx;
+  height: 20rpx;
+  border-left: 4rpx solid #ffffff;
+  border-bottom: 4rpx solid #ffffff;
+  transform: rotate(45deg);
+  margin-left: 8rpx;
+}
+
+.header {
+  padding: 80rpx 48rpx 40rpx;
+  background-color: var(--primary);
+  color: #fff;
+}
+
+.title {
+  display: block;
+  font-size: 56rpx;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  display: block;
+  font-size: 26rpx;
+  margin-top: 16rpx;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.content {
+  padding: 0 24rpx;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+  margin-top: -24rpx;
+}
+
+.section {
+  padding: 40rpx;
+  border-radius: 48rpx;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-bottom: 24rpx;
+}
+
+.paragraph {
+  display: block;
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 24rpx;
+}
+
+.paragraph:last-child {
+  margin-bottom: 0;
+}
+
+.highlight {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.alert {
+  font-size: 24rpx;
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.08);
+  padding: 20rpx 24rpx;
+  border-radius: 20rpx;
+  margin-top: 24rpx;
+  font-weight: 600;
+}

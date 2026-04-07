@@ -131,5 +131,12 @@
         <text class="export-btn-text">导出为 Word 文档</text>
       </view>
     </view>
+    <!-- 使用帮助 -->
+    <view class="help-card glass shadow-xl" bindtap="onGoHelp">
+      <view class="help-info">
+        <text class="help-title">使用帮助</text>
+        <text class="help-sub">如何使用 / 隐私承诺</text>
+      </view>
+    </view>
   </view>
 </view>
