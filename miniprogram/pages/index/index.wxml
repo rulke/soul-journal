@@ -5,5 +5,5 @@
     <stats-view wx:if="{{renderedTabs[2]}}" style="{{currentTab !== 2 ? 'display: none !important;' : ''}}" id="tab-2" class="spa-tab {{currentTab === 2 ? 'spa-tab-active' : ''}}" />
   </view>
   
-  <custom-tab-bar current="{{currentTab}}" bind:change="onTabChange" />
+  <custom-tab-bar id="custom-tab-bar" current="{{currentTab}}" bind:change="onTabChange" />
 </view>

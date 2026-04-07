@@ -112,6 +112,25 @@ function updateAllThemes() {
     const pages = getCurrentPages();
     pages.forEach(page => {
         applyTheme(page);
+        
+        // ---- 针对新版 SPA 单页架构，全局穿透查找所有被降级的组件并强制刷新皮肤 ----
+        if (typeof page.selectAllComponents === 'function') {
+            const spaTabs = page.selectAllComponents('.spa-tab');
+            spaTabs.forEach(comp => {
+                applyTheme(comp);
+                // 触发它们可能原本在 onShow 里的重新计算图表等刷新逻辑
+                if (typeof comp.onPageShow === 'function') {
+                    // 如果有需要特定强刷的数据，可以调用，但只需要皮肤更新，所以直接 applyTheme 即可
+                }
+            });
+
+            const customTabBar = page.selectComponent('#custom-tab-bar');
+            if (customTabBar && typeof customTabBar.applyTheme === 'function') {
+                customTabBar.applyTheme();
+            }
+        }
+
+        // 兼容原生的底部 TabBar 栈（双重保障）
         if (typeof page.getTabBar === 'function' && page.getTabBar()) {
             page.getTabBar().applyTheme();
         }
