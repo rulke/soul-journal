@@ -1,38 +1,78 @@
-<view class="page" style="{{themeStyle}}; padding-top: {{statusBarHeight}}px;">
+<view class="page page-transition" style="{{themeStyle}}; padding-top: {{statusBarHeight}}px;">
+  <!-- 返回导航 -->
   <view class="nav-bar">
     <view class="back-btn" bindtap="onBack">
       <view class="back-arrow"></view>
     </view>
   </view>
 
-  <view class="header">
+  <!-- 顶部情感化标题 -->
+  <view class="header fade-in-up">
     <text class="title">使用帮助</text>
-    <text class="subtitle">致每一位执笔的你</text>
+    <view class="subtitle">
+      <text class="subtitle-badge">致每一位执笔的你</text>
+    </view>
   </view>
 
   <view class="content">
-    <view class="section glass shadow-lg">
+    
+    <!-- 卡片1：功能简介 -->
+    <view class="helper-card fade-in-up" style="animation-delay: 0.1s;">
       <view class="section-title">
-        <text>功能简介</text>
+        <view class="title-dot"></view>
+        <text class="title-text">灵巧操作</text>
       </view>
-      <text class="paragraph">心语日记 (Soul Journal) 是一款极简且私密的日记本。你可以随意记录日常生活的情绪波动，并在日历视图和我的中查看你的心路历程。</text>
-      <text class="paragraph">在日记列表，向左滑动单个日记卡片可以将其快速删除；长按单个日记卡片可以将其放飞不可详细查看；同时支持在「我的」面板全局导出日记为 Word 文档，让你永久珍藏。</text>
+      
+      <view class="feature-list">
+        <view class="feature-item">
+          <view class="feature-emoji">👈</view>
+          <view class="feature-text">
+            <text class="feature-name">左滑即删</text>
+            <text class="feature-desc">轻轻向左滑动任意日记卡片，即可拉出删除功能。</text>
+          </view>
+        </view>
+        <view class="feature-item">
+          <view class="feature-emoji">🦋</view>
+          <view class="feature-text">
+            <text class="feature-name">长按放飞</text>
+            <text class="feature-desc">长按单张卡片可以将其放飞，不可详细查看，保留回忆的温度。</text>
+          </view>
+        </view>
+        <view class="feature-item">
+          <view class="feature-emoji">📄</view>
+          <view class="feature-text">
+            <text class="feature-name">一键导出</text>
+            <text class="feature-desc">在「我的」面板底部，可以将日记全局导出为精美的 Word 文档永久珍藏。</text>
+          </view>
+        </view>
+      </view>
     </view>
 
-    <view class="section glass shadow-lg">
+    <!-- 卡片2：极度隐私声明 -->
+    <view class="helper-card fade-in-up" style="animation-delay: 0.2s;">
       <view class="section-title">
-        <text>本地存储与隐私声明</text>
+        <view class="title-dot"></view>
+        <text class="title-text">隐私承诺</text>
       </view>
-      <text class="paragraph highlight">本程序为纯净的本地单机应用，无需网络许可，亦无任何云端服务器接入。</text>
-      <text class="paragraph">您记录的所有文字、上传的所有图片，均 100% 安全地保存在您个人设备的微信本地存储空间中。我们无法、也绝无可能获取您的任何隐私数据，请放心将您的隐秘角落托付于此。</text>
-      <text class="paragraph alert">请注意：若您删除了微信或完全清空了微信小程序的存储数据，您的日记将会永久丢失。强烈建议您先使用“导出日记”功能进行备份。</text>
+      
+      
+      <text class="privacy-paragraph">心语日记无需任何网络权限请求，亦不存在任何云端服务器连接。</text>
+      <text class="privacy-paragraph">您写下的所有想法和图片，均 100% 安全地安家在您个人手机本地中。我们绝无可能获取您的一丝隐私，请十分放心地将隐秘角落托付于此。</text>
+
+      <view class="alert-box">
+        <view class="alert-title">
+          <text>⚠️</text>
+          <text>安全备份须知</text>
+        </view>
+        <text class="alert-text">由于彻底斩断了云端，若您彻底删除了微信或完全清空了小程序的存储数据，日记将会随之永久丢失。强烈建议您先利用“导出日记”功能备份哟。</text>
+      </view>
     </view>
 
-    <view class="section glass shadow-lg">
-      <view class="section-title">
-        <text>关于我们</text>
-      </view>
-      <text class="paragraph">愿这款简单纯粹的小工具，能为你留住岁月里那些不愿被遗忘的瞬间。</text>
+    <!-- 底部寄语 -->
+    <view class="signature fade-in" style="animation-delay: 0.4s;">
+      <text class="heart">💌</text>
+      <text class="sig-text">愿为你留住岁月里 不愿被遗忘的瞬间</text>
     </view>
+
   </view>
 </view>

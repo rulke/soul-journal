@@ -1,7 +1,8 @@
+/* 完全重构的优雅帮助页样式 */
 .page {
   min-height: 100vh;
-  padding-bottom: 80rpx;
-  background-color: var(--primary);
+  padding-bottom: 120rpx;
+  /* 移除丑陋的单色背景，拥抱 app.wxss 全局设定的光斑层和高级灰 */
 }
 
 /* 导航栏 */
@@ -9,97 +10,214 @@
   height: 44px;
   display: flex;
   align-items: center;
-  padding: 0 32rpx;
+  padding: 0 40rpx;
   position: relative;
   z-index: 10;
 }
 
 .back-btn {
-  width: 64rpx;
-  height: 64rpx;
+  width: 80rpx;
+  height: 80rpx;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .back-arrow {
-  width: 20rpx;
-  height: 20rpx;
-  border-left: 4rpx solid #ffffff;
-  border-bottom: 4rpx solid #ffffff;
+  width: 24rpx;
+  height: 24rpx;
+  border-left: 5rpx solid var(--text-primary);
+  border-bottom: 5rpx solid var(--text-primary);
   transform: rotate(45deg);
-  margin-left: 8rpx;
+  border-radius: 4rpx; /* 微圆角更柔和 */
 }
 
+/* 顶部情感化标题区域 */
 .header {
-  padding: 80rpx 48rpx 40rpx;
-  background-color: var(--primary);
-  color: #fff;
+  padding: 40rpx 60rpx 60rpx;
 }
 
 .title {
   display: block;
-  font-size: 56rpx;
+  font-size: 52rpx;
   font-weight: 800;
-  color: #fff;
-  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
 }
 
 .subtitle {
-  display: block;
-  font-size: 26rpx;
+  display: flex;
+  align-items: center;
   margin-top: 16rpx;
-  opacity: 0.9;
-  font-weight: 500;
 }
 
+.subtitle-badge {
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 8rpx 20rpx;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* 内容流 */
 .content {
-  padding: 0 24rpx;
-  position: relative;
-  z-index: 2;
+  padding: 0 32rpx;
   display: flex;
   flex-direction: column;
   gap: 32rpx;
-  margin-top: -24rpx;
 }
 
-.section {
-  padding: 40rpx;
-  border-radius: 48rpx;
+/* 玻璃质感卡片深度打磨 */
+.helper-card {
+  padding: 48rpx;
+  border-radius: 56rpx;
+  background: var(--bg-card);
+  border: 1rpx solid var(--border-card);
+  box-shadow: 0 24rpx 64rpx rgba(0, 0, 0, 0.04);
 }
 
 .section-title {
   display: flex;
   align-items: center;
-  font-size: 32rpx;
-  font-weight: bold;
-  color: var(--text-primary);
-  margin-bottom: 24rpx;
+  margin-bottom: 32rpx;
+  gap: 16rpx;
 }
 
-.paragraph {
+.title-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 12rpx var(--primary-shadow);
+}
+
+.title-text {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+/* 优雅的列表描述 */
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20rpx;
+}
+
+.feature-emoji {
+  font-size: 32rpx;
+  width: 52rpx;
+  height: 52rpx;
+  background: var(--primary-light);
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+
+.feature-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.feature-name {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4rpx;
+}
+
+.feature-desc {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* 隐私卡片独特样式 */
+.privacy-badge {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(16, 185, 129, 0.1);
+  color: #10B981;
+  padding: 12rpx 24rpx;
+  border-radius: 32rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  margin-bottom: 24rpx;
+  gap: 8rpx;
+}
+
+.privacy-paragraph {
   display: block;
-  font-size: 28rpx;
+  font-size: 26rpx;
   color: var(--text-secondary);
   line-height: 1.8;
   margin-bottom: 24rpx;
 }
 
-.paragraph:last-child {
-  margin-bottom: 0;
+.alert-box {
+  background: rgba(249, 115, 22, 0.08);
+  border-left: 6rpx solid #F97316;
+  padding: 24rpx 32rpx;
+  border-radius: 16rpx 32rpx 32rpx 16rpx;
+  margin-top: 32rpx;
 }
 
-.highlight {
+.alert-title {
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
   font-weight: 700;
-  color: var(--primary);
+  color: #F97316;
+  margin-bottom: 8rpx;
+  gap: 12rpx;
 }
 
-.alert {
+.alert-text {
   font-size: 24rpx;
-  color: #ef4444;
-  background: rgba(239, 68, 68, 0.08);
-  padding: 20rpx 24rpx;
-  border-radius: 20rpx;
-  margin-top: 24rpx;
-  font-weight: 600;
+  color: rgba(249, 115, 22, 0.9);
+  line-height: 1.6;
+}
+
+/* 底部寄语 */
+.signature {
+  text-align: center;
+  padding: 60rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.heart {
+  font-size: 40rpx;
+  animation: heartbeat 2s infinite ease-in-out;
+}
+
+.sig-text {
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  10% { transform: scale(1.1); }
+  20% { transform: scale(1); }
+  30% { transform: scale(1.1); }
+  40% { transform: scale(1); }
+  100% { transform: scale(1); }
 }
