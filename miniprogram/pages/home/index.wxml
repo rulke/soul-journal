@@ -36,12 +36,7 @@
       <text class="section-title">最近日记</text>
     </view>
 
-    <scroll-view
-      scroll-y
-      class="timeline-scroll"
-      enhanced="{{true}}"
-      show-scrollbar="{{false}}"
-    >
+    <view class="timeline-scroll">
       <view class="timeline-list">
         <view
           wx:for="{{recentEntries}}"
@@ -93,7 +88,7 @@
           </view>
         </view>
       </view>
-    </scroll-view>
+    </view>
   </view>
 
   <!-- 浮动写日记按钮 - 当有日记时才显示，否则与空状态按钮重复 -->
