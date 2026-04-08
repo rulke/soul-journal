@@ -1,8 +1,8 @@
 {
   "miniprogramRoot": "./",
   "projectname": "soul-journal",
-  "description": "心语日记 — 一个优雅、宁静的个人日记空间",
-  "appid": "wx29e84bb67529f9a3",
+  "description": "心羽日记 — 一个优雅、宁静的个人日记空间",
+  "appid": "wx53ad463dc5deb779",
   "setting": {
     "urlCheck": false,
     "es6": true,

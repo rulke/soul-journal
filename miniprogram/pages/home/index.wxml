@@ -3,7 +3,7 @@
   <!-- 头部 -->
   <view class="header">
     <text class="header-title">日记</text>
-    <text class="header-sub">心语日记 Soul Journal</text>
+    <text class="header-sub">心羽日记 Soul Journal</text>
   </view>
 
   <!-- 空状态：引导卡片 -->

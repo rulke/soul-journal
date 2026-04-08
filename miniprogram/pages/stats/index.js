@@ -167,7 +167,7 @@ Component({
             html += `.content{font-size:15px;line-height:1.9;white-space:pre-wrap;color:#444;}`;
             html += `.footer{text-align:center;color:#ccc;font-size:12px;margin-top:40px;padding-top:20px;border-top:1px solid #eee;}`;
             html += '</style></head><body>';
-            html += `<h1>✨ 心语日记</h1>`;
+            html += `<h1>✨ 心羽日记</h1>`;
             html += `<p class="subtitle">Soul Journal · ${currentTheme.name}</p>`;
 
             const rangeText = this.data.exportStartDate && this.data.exportEndDate
@@ -186,7 +186,7 @@ Component({
                 html += '</div>';
             });
 
-            html += `<div class="footer">由心语日记 Soul Journal 导出</div>`;
+            html += `<div class="footer">由心羽日记 Soul Journal 导出</div>`;
             html += '</body></html>';
 
             const fs = wx.getFileSystemManager();
