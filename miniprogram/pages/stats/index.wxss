@@ -126,11 +126,22 @@
 .chart-area {
   height: 300rpx;
   width: 100%;
+  position: relative;
 }
 
 .mood-canvas {
   width: 100%;
   height: 100%;
+}
+
+/* 透明遮罩：覆盖 canvas 拦截触摸事件，让页面正常滚动 */
+.chart-touch-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
 }
 
 .chart-empty {
