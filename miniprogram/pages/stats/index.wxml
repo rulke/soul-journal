@@ -2,7 +2,12 @@
   <!-- 头部 -->
   <view class="header">
     <text class="header-title">我的</text>
-    <text class="header-sub">记录点滴，预见自己</text>
+    <view class="header-sub-row">
+      <text class="header-sub">记录点滴，预见自己</text>
+      <view class="mode-icon-only" bindtap="onToggleMode">
+        <view class="icon {{isDarkMode ? 'icon-moon' : 'icon-sun'}}"></view>
+      </view>
+    </view>
   </view>
 
   <view class="content">

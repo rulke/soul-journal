@@ -5,6 +5,8 @@
   flex-direction: column;
   position: relative;
   overflow: hidden;
+  background-color: var(--bg);
+  transition: background-color 0.3s ease;
 }
 
 .spa-page-wrapper {

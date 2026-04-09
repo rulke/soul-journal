@@ -52,6 +52,26 @@ const THEMES = [
 ];
 
 const THEME_KEY = 'soul_journal_theme';
+const MODE_KEY = 'soul_journal_mode';
+
+function getMode() {
+    let mode = wx.getStorageSync(MODE_KEY);
+    if (!mode) {
+        try {
+            mode = wx.getSystemInfoSync().theme || 'light';
+        } catch(e) {
+            mode = 'light';
+        }
+    }
+    return mode;
+}
+
+function toggleMode() {
+    const current = getMode();
+    const next = current === 'dark' ? 'light' : 'dark';
+    wx.setStorageSync(MODE_KEY, next);
+    return next;
+}
 
 /**
  * 获取当前持久化的主题详情
@@ -81,12 +101,44 @@ function setTheme(themeId) {
  */
 function getThemeStyleString() {
     const theme = getCurrentTheme();
+    const mode = getMode();
+    
+    let modeVars = '';
+    if (mode === 'dark') {
+        modeVars = `
+            --bg: #121212;
+            --bg-card: rgba(30, 30, 30, 0.95);
+            --bg-card-solid: #1e1e1e;
+            --border-card: rgba(255, 255, 255, 0.05);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-tertiary: #64748b;
+            --divider: #333333;
+            --header-bg: #1A1A1A;
+            --header-text: #f1f5f9;
+        `;
+    } else {
+        modeVars = `
+            --bg: #F5F6F8;
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --bg-card-solid: #ffffff;
+            --border-card: rgba(255, 255, 255, 0.8);
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --text-tertiary: #999999;
+            --divider: #eeeeee;
+            --header-bg: ${theme.primary};
+            --header-text: #ffffff;
+        `;
+    }
+
     return `
         --primary: ${theme.primary};
         --primary-light: ${theme.primaryLight};
         --primary-shadow: ${theme.primaryShadow};
         --chart-gradient-start: ${theme.gradientStart};
         --chart-gradient-end: ${theme.gradientEnd};
+        ${modeVars}
     `.replace(/\s+/g, ' ').trim();
 }
 
@@ -98,10 +150,12 @@ function getThemeStyleString() {
 function applyTheme(pageInstance) {
     if (!pageInstance) return;
     const theme = getCurrentTheme();
+    const mode = getMode();
     pageInstance.setData({
         themeStyle: getThemeStyleString(),
         themeColor: theme.primary,
-        currentThemeId: theme.id
+        currentThemeId: theme.id,
+        isDarkMode: mode === 'dark'
     });
 }
 
@@ -143,5 +197,7 @@ module.exports = {
     setTheme,
     getThemeStyleString,
     applyTheme,
-    updateAllThemes
+    updateAllThemes,
+    getMode,
+    toggleMode
 };

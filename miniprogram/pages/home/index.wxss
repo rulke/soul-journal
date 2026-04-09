@@ -18,15 +18,16 @@
 
 .header {
   padding: 48rpx 48rpx 24rpx;
-  background-color: var(--primary);
-  color: #ffffff;
+  background-color: var(--header-bg, var(--primary));
+  color: var(--header-text, #ffffff);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .header-title {
   display: block;
   font-size: 64rpx;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--header-text, #ffffff);
   letter-spacing: -0.03em;
 }
 
@@ -34,7 +35,8 @@
   display: block;
   font-size: 24rpx;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--header-text, #ffffff);
+  opacity: 0.8;
   margin-top: 4rpx;
 }
 

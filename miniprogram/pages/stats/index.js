@@ -46,6 +46,13 @@ Component({
             this._refreshStats();
         },
 
+        onToggleMode() {
+            theme.toggleMode();
+            theme.updateAllThemes();
+            // 重绘图表以适配可能改变的背景色及文本色
+            this._drawChart();
+        },
+
         onChangeTheme(e) {
             const themeId = e.currentTarget.dataset.id;
             theme.setTheme(themeId);

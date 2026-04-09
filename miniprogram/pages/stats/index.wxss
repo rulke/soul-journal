@@ -9,24 +9,54 @@
 
 .header {
   padding: 48rpx 48rpx 24rpx;
-  background-color: var(--primary);
-  color: #ffffff;
+  background-color: var(--header-bg, var(--primary));
+  color: var(--header-text, #ffffff);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  position: relative;
+}
+
+.header-sub-row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-top: 4rpx;
 }
 
 .header-title {
   display: block;
   font-size: 64rpx;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--header-text, #ffffff);
   letter-spacing: -0.03em;
 }
 
 .header-sub {
-  display: block;
   font-size: 24rpx;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.8);
-  margin-top: 4rpx;
+  color: var(--header-text, #ffffff);
+  opacity: 0.8;
+}
+
+.mode-icon-only {
+  position: absolute;
+  right: 48rpx;
+  bottom: 24rpx;
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mode-icon-only .icon {
+  font-size: 32rpx;
+  color: var(--header-text, #ffffff);
+  opacity: 0.9;
+  transition: transform 0.3s ease;
+}
+
+.mode-icon-only:active .icon {
+  transform: scale(0.9);
 }
 
 /* 内容区 */
