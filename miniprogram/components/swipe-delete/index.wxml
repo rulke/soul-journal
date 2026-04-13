@@ -1,0 +1,14 @@
+<view class="swipe-wrapper" style="border-radius: {{radius}}rpx;">
+  <view
+    class="swipe-inner"
+    style="transform: translateX({{swipeX}}px);"
+    bindtouchstart="onSwipeStart"
+    bindtouchmove="onSwipeMove"
+    bindtouchend="onSwipeEnd"
+  >
+    <slot></slot>
+  </view>
+  <view class="delete-action" style="border-radius: 0 {{radius}}rpx {{radius}}rpx 0;" bindtap="onDelete">
+    <text class="delete-text">删除</text>
+  </view>
+</view>

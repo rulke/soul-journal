@@ -1,3 +1,6 @@
 {
-  "component": true
+  "component": true,
+  "usingComponents": {
+    "swipe-delete": "../../components/swipe-delete/index"
+  }
 }

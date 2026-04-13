@@ -212,38 +212,6 @@
   gap: 20rpx;
 }
 
-.swipe-wrapper {
-  position: relative;
-  overflow: hidden;
-  border-radius: 32rpx;
-}
-
-.swipe-inner {
-  position: relative;
-  z-index: 2;
-  background: var(--bg);
-  transition: transform 0.2s ease;
-}
-
-.delete-action {
-  position: absolute;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  width: 160rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #FF4757;
-  border-radius: 0 32rpx 32rpx 0;
-}
-
-.delete-text {
-  color: #ffffff;
-  font-size: 28rpx;
-  font-weight: 600;
-}
-
 /* 时间线列表 */
 .timeline-list {
   padding: 0 32rpx 200rpx;
@@ -318,27 +286,6 @@
   margin-left: 16rpx;
   margin-bottom: 16rpx;
   overflow: hidden;
-}
-
-.timeline-card-wrapper .swipe-wrapper {
-  position: relative;
-}
-
-.timeline-card-wrapper .swipe-inner {
-  transition: transform 0.2s;
-}
-
-.timeline-card-wrapper .delete-action {
-  position: absolute;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  width: 150rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #FF4757;
-  border-radius: 0 32rpx 32rpx 0;
 }
 
 .timeline-card {

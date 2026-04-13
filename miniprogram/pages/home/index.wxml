@@ -60,31 +60,19 @@
 
           <!-- 右侧内容卡片 -->
           <view class="timeline-card-wrapper">
-            <view class="swipe-wrapper">
+            <swipe-delete item-id="{{item.id}}" bind:delete="onHardDelete">
               <view
-                class="swipe-inner"
-                style="transform: translateX({{item.swipeX || 0}}px);"
-                data-index="{{index}}"
-                bindtouchstart="onSwipeStart"
-                bindtouchmove="onSwipeMove"
-                bindtouchend="onSwipeEnd"
+                class="timeline-card glass shadow-md"
+                style="{{fmt.getPaperStyle(item.paper)}}"
+                data-id="{{item.id}}"
+                bindtap="{{item.isFlown ? '' : 'onViewEntry'}}"
+                bindlongpress="{{item.isFlown ? '' : 'onDeleteEntry'}}"
               >
-                <view
-                  class="timeline-card glass shadow-md"
-                  style="{{fmt.getPaperStyle(item.paper)}}"
-                  data-id="{{item.id}}"
-                  bindtap="{{item.isFlown ? '' : 'onViewEntry'}}"
-                  bindlongpress="{{item.isFlown ? '' : 'onDeleteEntry'}}"
-                >
-                  <text class="timeline-content" style="{{fmt.getFontStyle(item.fontColor)}}">{{item.content}}</text>
-                  <text class="timeline-time">{{item.time || ''}}</text>
-                  <text wx:if="{{item.isFlown}}" class="flown-badge">已放飞</text>
-                </view>
+                <text class="timeline-content" style="{{fmt.getFontStyle(item.fontColor)}}">{{item.content}}</text>
+                <text class="timeline-time">{{item.time || ''}}</text>
+                <text wx:if="{{item.isFlown}}" class="flown-badge">已放飞</text>
               </view>
-              <view class="delete-action" data-id="{{item.id}}" bindtap="onHardDelete">
-                <text class="delete-text">删除</text>
-              </view>
-            </view>
+            </swipe-delete>
           </view>
         </view>
       </view>

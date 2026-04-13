@@ -135,13 +135,13 @@ function addEntry(entry) {
         date: formatDateStr(now),
         time: String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'),
         weekday: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][now.getDay()],
-        title: entry.title,
+
         content: excerpt, // 仅在索引保留超短内容
         mood: entry.mood || 3,
         imagePath: entry.imagePath || '',
         fontSize: entry.fontSize || 32,
         fontColor: entry.fontColor || '#333333',
-        fontFamily: entry.fontFamily || 'default',
+
         paper: entry.paper || 'default',
         createdAt: now.toISOString(),
     };

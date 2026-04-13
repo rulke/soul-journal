@@ -301,7 +301,6 @@ Page({
             }
 
             storage.addEntry({
-                title: '',
                 content: this.data.content.trim(),
                 mood: this.data.mood,
                 imagePath: savedImagePath,
