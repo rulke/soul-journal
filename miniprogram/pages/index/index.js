@@ -50,5 +50,25 @@ Page({
         if (activeComp && typeof activeComp.onPageShow === 'function') {
             activeComp.onPageShow();
         }
+    },
+
+    /**
+     * 分享给好友
+     */
+    onShareAppMessage() {
+        return {
+            title: '心羽日记 — 愿为你留住岁月里，不愿被遗忘的瞬间',
+            path: '/pages/index/index',
+            imageUrl: '/images/share_cover.png' // 预留封面图路径
+        }
+    },
+    onShareTimeline() {
+        return {
+            title: '心羽日记 — 纯本地、极私密的随身日记本',
+            query: '',
+            imageUrl: '/images/share_cover.png' // 预留封面图路径
+        }
     }
+
 });
+
